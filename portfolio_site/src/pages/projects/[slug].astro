@@ -13,14 +13,14 @@ export async function getStaticPaths() {
   const { config, projects } = await getPortfolioData();
   const preferredProjectOrder = [
     'brox',
+    'rain-p2p-messenger',
+    'campus-suit',
     'silvator',
     'so-she-picks-ecommerce',
     'sentinels',
     'fairmatch',
     'ai-workflow-automation',
-    'rain-p2p-messenger',
     'devops-library',
-    'campus-suit',
   ];
   const orderedProjects = [...projects].sort((left, right) => {
     const leftIndex = preferredProjectOrder.indexOf(left.slug);
