@@ -176,6 +176,11 @@ export function getProjectHeroImage(project: Project): string {
   return project.project_images?.find((image) => image.image_url.trim().length > 0)?.image_url ?? '';
 }
 
+export function getProjectCardImage(project: Project): string {
+  const cardImage = project.card_image_url?.trim();
+  return cardImage || getProjectHeroImage(project);
+}
+
 export function validatePublishedExperiment(experiment: Experiment): void {
   const missing = [
     ['title', experiment.title],
@@ -211,6 +216,9 @@ function normalizeProject(project: Project): Project {
   return {
     ...project,
     image_url: project.image_url ? resolveAssetUrl(project.image_url) : project.image_url,
+    card_image_url: project.card_image_url
+      ? resolveAssetUrl(project.card_image_url)
+      : project.card_image_url,
     project_images: projectImages,
   };
 }

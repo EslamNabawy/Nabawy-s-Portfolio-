@@ -23,6 +23,7 @@ export type Project = {
   github_url: string | null;
   live_url: string | null;
   image_url: string | null;
+  card_image_url?: string | null;
   is_published: boolean;
   featured: boolean;
   display_order: number;

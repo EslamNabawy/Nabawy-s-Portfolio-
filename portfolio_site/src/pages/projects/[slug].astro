@@ -12,15 +12,15 @@ import { projectDetails } from '../../lib/project-details';
 export async function getStaticPaths() {
   const { config, projects } = await getPortfolioData();
   const preferredProjectOrder = [
+    'brox',
+    'silvator',
+    'so-she-picks-ecommerce',
     'sentinels',
     'fairmatch',
     'ai-workflow-automation',
-    'brox',
     'rain-p2p-messenger',
     'devops-library',
     'campus-suit',
-    'silvator',
-    'so-she-picks-ecommerce',
   ];
   const orderedProjects = [...projects].sort((left, right) => {
     const leftIndex = preferredProjectOrder.indexOf(left.slug);

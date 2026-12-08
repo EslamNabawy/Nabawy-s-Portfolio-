@@ -1,5 +1,5 @@
 ---
-import { getProjectHeroImage } from '../lib/portfolio-data';
+import { getProjectCardImage } from '../lib/portfolio-data';
 import type { Project, SiteThemeConfig } from '../lib/types';
 
 type ProjectCardStyle = NonNullable<SiteThemeConfig['projectCardStyle']>;
@@ -15,7 +15,7 @@ const { project, index = 0 } = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
-const heroImage = getProjectHeroImage(project);
+const heroImage = getProjectCardImage(project);
 const summary = project.short_description ?? project.description;
 const caseNumber = String(index + 1).padStart(2, '0');
 const stackLabel = project.tech_stack.slice(0, 3).join(' / ') || 'Project';

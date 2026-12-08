@@ -46,30 +46,6 @@ const campusSuitScreenAlts = [
   'CampusSuit grades screen',
 ];
 
-const broxDesktopScreenAlts = [
-  'Brox desktop live desk screen',
-  'Brox desktop live desk cart overlay',
-  'Brox desktop checkout confirmation',
-  'Brox desktop reservations list',
-  'Brox desktop reservation form dialog',
-  'Brox desktop rooms setup screen',
-  'Brox desktop meeting hub screen',
-  'Brox desktop inventory list screen',
-  'Brox desktop room map screen',
-  'Brox desktop finance and staff screen',
-  'Brox desktop dashboard overview',
-];
-
-const broxMobileScreenAlts = [
-  'Brox mobile navigation drawer',
-  'Brox mobile dashboard screen',
-  'Brox mobile analytics screen',
-  'Brox mobile finance and staff screen',
-  'Brox mobile reservations calendar screen',
-  'Brox mobile reservation form screen',
-  'Brox mobile settings screen',
-];
-
 const rainMobileScreenAlts = [
   'Rain mobile splash screen',
   'Rain mobile friends list screen',
@@ -88,20 +64,6 @@ const rainDesktopScreenAlts = [
   'Rain Windows desktop splash screen',
   'Rain Windows desktop friends and connection state screen',
   'Rain Windows desktop settings screen',
-];
-
-const silvatorMobileScreenAlts = [
-  'Silvator mobile sanctuary home with mood chips and quote recommendations',
-  'Silvator mobile quote feed filtered by mood state',
-  'Silvator mobile safe-space journal entry screen',
-  'Silvator mobile saved insights and mood heatmap screen',
-  'Silvator mobile profile and appearance settings screen',
-];
-
-const silvatorDesktopScreenAlts = [
-  'Silvator Windows desktop calm quote feed screen',
-  'Silvator Windows desktop love quote feed screen',
-  'Silvator Windows desktop saved quotes and insights screen',
 ];
 
 const project = (input: Omit<Project, 'is_published' | 'created_at' | 'updated_at'>): Project => ({
@@ -379,31 +341,23 @@ export const staticPortfolioData: StaticPortfolioData = {
         'Verified current context reports 531 Dart files under lib/src, 98 Dart test files, 520 widgets, local schema version 3, and local datasets for customers, sessions, reservations, rooms, consumables, finance, memberships, roles, and audit logs.',
       tech_stack: ['Flutter Desktop', 'Cubit/Bloc', 'Hive', 'GoRouter', 'EasyLocalization', 'Windows'],
       project_images: [
-        projectImage('brox-primary', 'brox', 'project-assets/brox/showcase.jpg', 'Brox screenshot-based desktop and mobile mockup'),
-        ...broxDesktopScreenAlts.map((altText, index) =>
+        projectImage('brox-cover', 'brox', 'project-assets/brox/cover.png', 'Brox project cover', 0),
+        ...Array.from({ length: 13 }, (_, index) =>
           projectImage(
-            `brox-desktop-screen-${String(index + 1).padStart(2, '0')}`,
+            `brox-screen-${String(index + 1).padStart(2, '0')}`,
             'brox',
-            `project-assets/brox/desktop/${String(index + 1).padStart(2, '0')}.jpg`,
-            altText,
+            `project-assets/brox/screens/${String(index + 1).padStart(2, '0')}.png`,
+            `Brox product screen ${index + 1}`,
             (index + 1) * 10,
-          ),
-        ),
-        ...broxMobileScreenAlts.map((altText, index) =>
-          projectImage(
-            `brox-mobile-screen-${String(index + 1).padStart(2, '0')}`,
-            'brox',
-            `project-assets/brox/mobile/${String(index + 1).padStart(2, '0')}.jpg`,
-            altText,
-            200 + (index + 1) * 10,
           ),
         ),
       ],
       github_url: null,
       live_url: null,
-      image_url: 'project-assets/brox/showcase.jpg',
+      image_url: 'project-assets/brox/cover.png',
+      card_image_url: 'project-assets/brox/card.png',
       featured: true,
-      display_order: 20,
+      display_order: 1,
     }),
     project({
       id: 'ai-workflow-automation',
@@ -491,13 +445,23 @@ export const staticPortfolioData: StaticPortfolioData = {
         'Built the customer-facing ordering flow, order state, and rewards behavior around simple mobile interactions.',
       tech_stack: ['Flutter', 'Backend Services', 'Responsive UI', 'E-Commerce', 'Order Management'],
       project_images: [
-        projectImage('so-she-picks-primary', 'so-she-picks-ecommerce', 'project-assets/so-she-picks.svg', 'So She Picks ordering app mockup'),
+        projectImage('so-she-picks-cover', 'so-she-picks-ecommerce', 'project-assets/so-she-picks-ecommerce/cover.png', 'So She Picks project cover', 0),
+        ...Array.from({ length: 4 }, (_, index) =>
+          projectImage(
+            `so-she-picks-screen-${String(index + 1).padStart(2, '0')}`,
+            'so-she-picks-ecommerce',
+            `project-assets/so-she-picks-ecommerce/screens/${String(index + 1).padStart(2, '0')}.png`,
+            `So She Picks app screen ${index + 1}`,
+            (index + 1) * 10,
+          ),
+        ),
       ],
       github_url: null,
       live_url: null,
-      image_url: 'project-assets/so-she-picks.svg',
+      image_url: 'project-assets/so-she-picks-ecommerce/cover.png',
+      card_image_url: 'project-assets/so-she-picks-ecommerce/card.png',
       featured: false,
-      display_order: 70,
+      display_order: 3,
     }),
     project({
       id: 'silvator',
@@ -515,42 +479,32 @@ export const staticPortfolioData: StaticPortfolioData = {
         'Visible feature set includes sanctuary mood selection, quote cards with actions, safe-space journal capture, saved moments, 30-day mood heatmap, text-size controls, theme controls, and mood-engine weights for author and tag matching.',
       tech_stack: ['Flutter', 'Dart', 'Responsive UI', 'Local Storage', 'Mood Tagging', 'AI-Assisted UI'],
       project_images: [
-        projectImage('silvator-primary', 'silvator', 'project-assets/silvator/showcase.jpg', 'Silvator screenshot-based Android and Windows mood app mockup'),
-        ...silvatorMobileScreenAlts.map((altText, index) =>
+        projectImage('silvator-cover', 'silvator', 'project-assets/silvator/cover.png', 'Silvator project cover', 0),
+        ...Array.from({ length: 3 }, (_, index) =>
           projectImage(
-            `silvator-mobile-screen-${String(index + 1).padStart(2, '0')}`,
+            `silvator-screen-${String(index + 1).padStart(2, '0')}`,
             'silvator',
-            `project-assets/silvator/mobile/${String(index + 1).padStart(2, '0')}.jpg`,
-            altText,
+            `project-assets/silvator/mobile/${String(index + 1).padStart(2, '0')}.png`,
+            `Silvator app screen ${index + 1}`,
             (index + 1) * 10,
           ),
         ),
-        ...silvatorDesktopScreenAlts.map((altText, index) =>
+        ...Array.from({ length: 11 }, (_, index) =>
           projectImage(
-            `silvator-desktop-screen-${String(index + 1).padStart(2, '0')}`,
+            `silvator-mascot-${String(index + 1).padStart(2, '0')}`,
             'silvator',
-            `project-assets/silvator/desktop/${String(index + 1).padStart(2, '0')}.jpg`,
-            altText,
-            120 + (index + 1) * 10,
+            `project-assets/silvator/mascots/${String(index + 1).padStart(2, '0')}.png`,
+            `Silvator mascot mood ${index + 1}`,
+            100 + (index + 1) * 10,
           ),
         ),
-        projectImage('silvator-mood-original', 'silvator', 'project-assets/silvator/original.webp', 'Silvator base mascot mood reference', 210),
-        projectImage('silvator-mood-love', 'silvator', 'project-assets/silvator/LOVE.webp', 'Silvator love mood mascot reference', 220),
-        projectImage('silvator-mood-stress', 'silvator', 'project-assets/silvator/STRESS.webp', 'Silvator stress mood mascot reference', 230),
-        projectImage('silvator-mood-sadness', 'silvator', 'project-assets/silvator/SAD.webp', 'Silvator sadness mood mascot reference', 240),
-        projectImage('silvator-mood-happiness', 'silvator', 'project-assets/silvator/happy.webp', 'Silvator happiness mood mascot reference', 250),
-        projectImage('silvator-mood-loneliness', 'silvator', 'project-assets/silvator/LONLEY.webp', 'Silvator loneliness mood mascot reference', 260),
-        projectImage('silvator-mood-confidence', 'silvator', 'project-assets/silvator/CONFEDINCE.webp', 'Silvator confidence mood mascot reference', 270),
-        projectImage('silvator-mood-anxiety', 'silvator', 'project-assets/silvator/anxiety.webp', 'Silvator anxiety mood mascot reference', 280),
-        projectImage('silvator-mood-anger', 'silvator', 'project-assets/silvator/ANGRY.webp', 'Silvator anger mood mascot reference', 290),
-        projectImage('silvator-mood-fear', 'silvator', 'project-assets/silvator/FEAR.webp', 'Silvator fear mood mascot reference', 300),
-        projectImage('silvator-mood-boredom', 'silvator', 'project-assets/silvator/BORED.webp', 'Silvator boredom mood mascot reference', 310),
       ],
       github_url: null,
       live_url: null,
-      image_url: 'project-assets/silvator/showcase.jpg',
+      image_url: 'project-assets/silvator/cover.png',
+      card_image_url: 'project-assets/silvator/card.png',
       featured: false,
-      display_order: 60,
+      display_order: 2,
     }),
   ],
   experiments: [

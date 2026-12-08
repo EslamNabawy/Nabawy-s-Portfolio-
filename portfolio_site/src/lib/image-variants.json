@@ -1,4 +1,68 @@
 {
+  "project-assets/brox/card.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/brox/card-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/card-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/brox/card-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/brox/card-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/card-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/brox/card-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/brox/cover.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/brox/cover-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/cover-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/cover-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/brox/cover-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/cover-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/cover-2400.webp"
+      ]
+    ]
+  },
   "project-assets/brox/desktop/01.jpg": {
     "width": 1400,
     "height": 743,
@@ -516,6 +580,454 @@
       [
         720,
         "_img/project-assets/brox/mobile/07-720.webp"
+      ]
+    ]
+  },
+  "project-assets/brox/screens/01.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/brox/screens/01-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/01-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/01-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/brox/screens/01-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/01-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/01-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/brox/screens/02.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/brox/screens/02-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/02-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/02-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/brox/screens/02-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/02-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/02-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/brox/screens/03.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/brox/screens/03-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/03-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/03-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/brox/screens/03-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/03-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/03-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/brox/screens/04.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/brox/screens/04-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/04-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/04-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/brox/screens/04-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/04-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/04-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/brox/screens/05.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/brox/screens/05-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/05-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/05-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/brox/screens/05-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/05-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/05-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/brox/screens/06.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/brox/screens/06-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/06-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/06-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/brox/screens/06-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/06-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/06-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/brox/screens/07.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/brox/screens/07-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/07-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/07-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/brox/screens/07-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/07-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/07-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/brox/screens/08.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/brox/screens/08-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/08-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/08-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/brox/screens/08-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/08-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/08-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/brox/screens/09.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/brox/screens/09-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/09-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/09-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/brox/screens/09-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/09-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/09-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/brox/screens/10.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/brox/screens/10-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/10-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/10-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/brox/screens/10-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/10-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/10-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/brox/screens/11.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/brox/screens/11-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/11-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/11-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/brox/screens/11-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/11-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/11-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/brox/screens/12.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/brox/screens/12-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/12-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/12-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/brox/screens/12-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/12-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/12-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/brox/screens/13.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/brox/screens/13-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/13-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/13-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/brox/screens/13-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/13-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/brox/screens/13-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/brox/screens/14.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/brox/screens/14-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/14-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/brox/screens/14-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/brox/screens/14-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/brox/screens/14-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/brox/screens/14-1920.webp"
       ]
     ]
   },
@@ -2151,6 +2663,70 @@
       ]
     ]
   },
+  "project-assets/silvator/card.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/silvator/card-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/silvator/card-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/silvator/card-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/silvator/card-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/silvator/card-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/silvator/card-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/silvator/cover.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/silvator/cover-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/silvator/cover-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/silvator/cover-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/silvator/cover-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/silvator/cover-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/silvator/cover-2400.webp"
+      ]
+    ]
+  },
   "project-assets/silvator/desktop/01.jpg": {
     "width": 1600,
     "height": 824,
@@ -2247,6 +2823,270 @@
       ]
     ]
   },
+  "project-assets/silvator/mascots/01.png": {
+    "width": 1200,
+    "height": 1200,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/01-640.avif"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/01-1200.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/01-640.webp"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/01-1200.webp"
+      ]
+    ]
+  },
+  "project-assets/silvator/mascots/02.png": {
+    "width": 1200,
+    "height": 1200,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/02-640.avif"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/02-1200.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/02-640.webp"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/02-1200.webp"
+      ]
+    ]
+  },
+  "project-assets/silvator/mascots/03.png": {
+    "width": 1200,
+    "height": 1200,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/03-640.avif"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/03-1200.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/03-640.webp"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/03-1200.webp"
+      ]
+    ]
+  },
+  "project-assets/silvator/mascots/04.png": {
+    "width": 1200,
+    "height": 1200,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/04-640.avif"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/04-1200.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/04-640.webp"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/04-1200.webp"
+      ]
+    ]
+  },
+  "project-assets/silvator/mascots/05.png": {
+    "width": 1200,
+    "height": 1200,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/05-640.avif"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/05-1200.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/05-640.webp"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/05-1200.webp"
+      ]
+    ]
+  },
+  "project-assets/silvator/mascots/06.png": {
+    "width": 1200,
+    "height": 1200,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/06-640.avif"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/06-1200.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/06-640.webp"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/06-1200.webp"
+      ]
+    ]
+  },
+  "project-assets/silvator/mascots/07.png": {
+    "width": 1200,
+    "height": 1200,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/07-640.avif"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/07-1200.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/07-640.webp"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/07-1200.webp"
+      ]
+    ]
+  },
+  "project-assets/silvator/mascots/08.png": {
+    "width": 1200,
+    "height": 1200,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/08-640.avif"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/08-1200.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/08-640.webp"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/08-1200.webp"
+      ]
+    ]
+  },
+  "project-assets/silvator/mascots/09.png": {
+    "width": 1200,
+    "height": 1200,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/09-640.avif"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/09-1200.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/09-640.webp"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/09-1200.webp"
+      ]
+    ]
+  },
+  "project-assets/silvator/mascots/10.png": {
+    "width": 1200,
+    "height": 1200,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/10-640.avif"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/10-1200.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/10-640.webp"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/10-1200.webp"
+      ]
+    ]
+  },
+  "project-assets/silvator/mascots/11.png": {
+    "width": 1200,
+    "height": 1200,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/11-640.avif"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/11-1200.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/silvator/mascots/11-640.webp"
+      ],
+      [
+        1200,
+        "_img/project-assets/silvator/mascots/11-1200.webp"
+      ]
+    ]
+  },
   "project-assets/silvator/mobile/01.jpg": {
     "width": 900,
     "height": 2000,
@@ -2268,6 +3108,38 @@
       [
         900,
         "_img/project-assets/silvator/mobile/01-900.webp"
+      ]
+    ]
+  },
+  "project-assets/silvator/mobile/01.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/silvator/mobile/01-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/silvator/mobile/01-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/silvator/mobile/01-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/silvator/mobile/01-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/silvator/mobile/01-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/silvator/mobile/01-2400.webp"
       ]
     ]
   },
@@ -2295,6 +3167,38 @@
       ]
     ]
   },
+  "project-assets/silvator/mobile/02.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/silvator/mobile/02-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/silvator/mobile/02-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/silvator/mobile/02-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/silvator/mobile/02-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/silvator/mobile/02-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/silvator/mobile/02-2400.webp"
+      ]
+    ]
+  },
   "project-assets/silvator/mobile/03.jpg": {
     "width": 900,
     "height": 2000,
@@ -2316,6 +3220,38 @@
       [
         900,
         "_img/project-assets/silvator/mobile/03-900.webp"
+      ]
+    ]
+  },
+  "project-assets/silvator/mobile/03.png": {
+    "width": 2400,
+    "height": 1500,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/silvator/mobile/03-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/silvator/mobile/03-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/silvator/mobile/03-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/silvator/mobile/03-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/silvator/mobile/03-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/silvator/mobile/03-2400.webp"
       ]
     ]
   },
@@ -2396,6 +3332,198 @@
       [
         1800,
         "_img/project-assets/silvator/showcase-1800.webp"
+      ]
+    ]
+  },
+  "project-assets/so-she-picks-ecommerce/card.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/so-she-picks-ecommerce/card-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/so-she-picks-ecommerce/card-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/so-she-picks-ecommerce/card-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/so-she-picks-ecommerce/card-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/so-she-picks-ecommerce/card-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/so-she-picks-ecommerce/card-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/so-she-picks-ecommerce/cover.png": {
+    "width": 2400,
+    "height": 1800,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/so-she-picks-ecommerce/cover-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/so-she-picks-ecommerce/cover-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/so-she-picks-ecommerce/cover-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/so-she-picks-ecommerce/cover-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/so-she-picks-ecommerce/cover-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/so-she-picks-ecommerce/cover-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/so-she-picks-ecommerce/screens/01.png": {
+    "width": 2400,
+    "height": 1800,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/so-she-picks-ecommerce/screens/01-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/so-she-picks-ecommerce/screens/01-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/so-she-picks-ecommerce/screens/01-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/so-she-picks-ecommerce/screens/01-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/so-she-picks-ecommerce/screens/01-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/so-she-picks-ecommerce/screens/01-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/so-she-picks-ecommerce/screens/02.png": {
+    "width": 2400,
+    "height": 1800,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/so-she-picks-ecommerce/screens/02-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/so-she-picks-ecommerce/screens/02-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/so-she-picks-ecommerce/screens/02-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/so-she-picks-ecommerce/screens/02-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/so-she-picks-ecommerce/screens/02-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/so-she-picks-ecommerce/screens/02-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/so-she-picks-ecommerce/screens/03.png": {
+    "width": 2400,
+    "height": 1800,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/so-she-picks-ecommerce/screens/03-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/so-she-picks-ecommerce/screens/03-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/so-she-picks-ecommerce/screens/03-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/so-she-picks-ecommerce/screens/03-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/so-she-picks-ecommerce/screens/03-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/so-she-picks-ecommerce/screens/03-2400.webp"
+      ]
+    ]
+  },
+  "project-assets/so-she-picks-ecommerce/screens/04.png": {
+    "width": 2400,
+    "height": 1800,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/so-she-picks-ecommerce/screens/04-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/so-she-picks-ecommerce/screens/04-1280.avif"
+      ],
+      [
+        2400,
+        "_img/project-assets/so-she-picks-ecommerce/screens/04-2400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/so-she-picks-ecommerce/screens/04-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/so-she-picks-ecommerce/screens/04-1280.webp"
+      ],
+      [
+        2400,
+        "_img/project-assets/so-she-picks-ecommerce/screens/04-2400.webp"
       ]
     ]
   },

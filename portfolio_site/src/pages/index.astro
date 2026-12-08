@@ -4,7 +4,7 @@ import HeroBlueprint from '../components/HeroBlueprint.astro';
 import SmartImage from '../components/SmartImage.astro';
 import MeshBackground from '../components/MeshBackground.astro';
 import { projectDetails } from '../lib/project-details';
-import { getPortfolioData, getProjectHeroImage } from '../lib/portfolio-data';
+import { getPortfolioData, getProjectCardImage } from '../lib/portfolio-data';
 import type { Project } from '../lib/types';
 import '../styles/portfolio-v2.css';
 
@@ -38,15 +38,15 @@ const contactActions = [
 }[];
 
 const preferredProjectOrder = [
+  'brox',
+  'silvator',
+  'so-she-picks-ecommerce',
   'sentinels',
   'fairmatch',
   'ai-workflow-automation',
-  'brox',
   'rain-p2p-messenger',
   'devops-library',
   'campus-suit',
-  'silvator',
-  'so-she-picks-ecommerce',
 ];
 
 const orderedProjects = [...projects].sort((left, right) => {
@@ -450,7 +450,7 @@ const icon = (name: string) => name;
 
       <div class="v2-project-grid">
         {orderedProjects.map((project, index) => {
-          const image = getProjectHeroImage(project);
+          const image = getProjectCardImage(project);
           const href = `${base}projects/${project.slug}/`;
           const isPrimary = ['sentinels', 'fairmatch', 'ai-workflow-automation', 'brox'].includes(project.slug);
           const isLarge = project.slug === 'brox';
