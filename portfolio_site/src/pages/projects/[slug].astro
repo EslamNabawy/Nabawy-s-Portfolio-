@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SmartImage from '../../components/SmartImage.astro';
+import ProjectHighlightIcon from '../../components/ProjectHighlightIcon.astro';
 import imageVariants from '../../lib/image-variants.json';
 import { getPortfolioData, getProjectHeroImage } from '../../lib/portfolio-data';
 import type { Project, SiteConfig } from '../../lib/types';
@@ -348,7 +349,7 @@ const projectSchema = {
           <div class="pd-highlight-list">
             {content.highlights.map((item) => (
               <article class="pd-highlight pd-reveal">
-                <span aria-hidden="true"></span>
+                <ProjectHighlightIcon title={item.title} />
                 <div>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
