@@ -1063,6 +1063,70 @@
       ]
     ]
   },
+  "project-assets/campus-suit/card.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/campus-suit/card-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/campus-suit/card-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/campus-suit/card-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/campus-suit/card-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/campus-suit/card-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/campus-suit/card-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/campus-suit/cover.png": {
+    "width": 1800,
+    "height": 1200,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/campus-suit/cover-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/campus-suit/cover-1280.avif"
+      ],
+      [
+        1800,
+        "_img/project-assets/campus-suit/cover-1800.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/campus-suit/cover-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/campus-suit/cover-1280.webp"
+      ],
+      [
+        1800,
+        "_img/project-assets/campus-suit/cover-1800.webp"
+      ]
+    ]
+  },
   "project-assets/campus-suit/screens/01.jpg": {
     "width": 487,
     "height": 1020,
@@ -1076,6 +1140,38 @@
       [
         487,
         "_img/project-assets/campus-suit/screens/01-487.webp"
+      ]
+    ]
+  },
+  "project-assets/campus-suit/screens/01.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/campus-suit/screens/01-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/campus-suit/screens/01-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/campus-suit/screens/01-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/campus-suit/screens/01-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/campus-suit/screens/01-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/campus-suit/screens/01-1920.webp"
       ]
     ]
   },
@@ -1095,6 +1191,38 @@
       ]
     ]
   },
+  "project-assets/campus-suit/screens/02.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/campus-suit/screens/02-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/campus-suit/screens/02-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/campus-suit/screens/02-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/campus-suit/screens/02-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/campus-suit/screens/02-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/campus-suit/screens/02-1920.webp"
+      ]
+    ]
+  },
   "project-assets/campus-suit/screens/03.jpg": {
     "width": 482,
     "height": 1012,
@@ -1108,6 +1236,38 @@
       [
         482,
         "_img/project-assets/campus-suit/screens/03-482.webp"
+      ]
+    ]
+  },
+  "project-assets/campus-suit/screens/03.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/campus-suit/screens/03-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/campus-suit/screens/03-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/campus-suit/screens/03-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/campus-suit/screens/03-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/campus-suit/screens/03-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/campus-suit/screens/03-1920.webp"
       ]
     ]
   },
@@ -1127,6 +1287,38 @@
       ]
     ]
   },
+  "project-assets/campus-suit/screens/04.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/campus-suit/screens/04-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/campus-suit/screens/04-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/campus-suit/screens/04-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/campus-suit/screens/04-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/campus-suit/screens/04-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/campus-suit/screens/04-1920.webp"
+      ]
+    ]
+  },
   "project-assets/campus-suit/screens/05.jpg": {
     "width": 478,
     "height": 1007,
@@ -1140,6 +1332,38 @@
       [
         478,
         "_img/project-assets/campus-suit/screens/05-478.webp"
+      ]
+    ]
+  },
+  "project-assets/campus-suit/screens/05.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/campus-suit/screens/05-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/campus-suit/screens/05-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/campus-suit/screens/05-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/campus-suit/screens/05-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/campus-suit/screens/05-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/campus-suit/screens/05-1920.webp"
       ]
     ]
   },
@@ -1348,6 +1572,38 @@
       [
         1600,
         "_img/project-assets/campus-suit/showcase-1600.webp"
+      ]
+    ]
+  },
+  "project-assets/campus-suit/square.png": {
+    "width": 1400,
+    "height": 1400,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/campus-suit/square-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/campus-suit/square-1280.avif"
+      ],
+      [
+        1400,
+        "_img/project-assets/campus-suit/square-1400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/campus-suit/square-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/campus-suit/square-1280.webp"
+      ],
+      [
+        1400,
+        "_img/project-assets/campus-suit/square-1400.webp"
       ]
     ]
   },
@@ -1572,6 +1828,262 @@
       [
         1600,
         "_img/project-assets/fairmatch/cover-1600.webp"
+      ]
+    ]
+  },
+  "project-assets/rain-p2p-messenger/card.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/rain-p2p-messenger/card-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/rain-p2p-messenger/card-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/rain-p2p-messenger/card-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/rain-p2p-messenger/card-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/rain-p2p-messenger/card-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/rain-p2p-messenger/card-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/rain-p2p-messenger/cover.png": {
+    "width": 1800,
+    "height": 1200,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/rain-p2p-messenger/cover-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/rain-p2p-messenger/cover-1280.avif"
+      ],
+      [
+        1800,
+        "_img/project-assets/rain-p2p-messenger/cover-1800.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/rain-p2p-messenger/cover-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/rain-p2p-messenger/cover-1280.webp"
+      ],
+      [
+        1800,
+        "_img/project-assets/rain-p2p-messenger/cover-1800.webp"
+      ]
+    ]
+  },
+  "project-assets/rain-p2p-messenger/desktop/01.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/rain-p2p-messenger/desktop/01-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/rain-p2p-messenger/desktop/01-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/rain-p2p-messenger/desktop/01-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/rain-p2p-messenger/desktop/01-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/rain-p2p-messenger/desktop/01-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/rain-p2p-messenger/desktop/01-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/rain-p2p-messenger/mobile/01.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/rain-p2p-messenger/mobile/01-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/rain-p2p-messenger/mobile/01-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/rain-p2p-messenger/mobile/01-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/rain-p2p-messenger/mobile/01-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/rain-p2p-messenger/mobile/01-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/rain-p2p-messenger/mobile/01-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/rain-p2p-messenger/mobile/02.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/rain-p2p-messenger/mobile/02-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/rain-p2p-messenger/mobile/02-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/rain-p2p-messenger/mobile/02-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/rain-p2p-messenger/mobile/02-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/rain-p2p-messenger/mobile/02-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/rain-p2p-messenger/mobile/02-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/rain-p2p-messenger/mobile/03.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/rain-p2p-messenger/mobile/03-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/rain-p2p-messenger/mobile/03-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/rain-p2p-messenger/mobile/03-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/rain-p2p-messenger/mobile/03-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/rain-p2p-messenger/mobile/03-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/rain-p2p-messenger/mobile/03-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/rain-p2p-messenger/mobile/04.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/rain-p2p-messenger/mobile/04-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/rain-p2p-messenger/mobile/04-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/rain-p2p-messenger/mobile/04-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/rain-p2p-messenger/mobile/04-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/rain-p2p-messenger/mobile/04-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/rain-p2p-messenger/mobile/04-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/rain-p2p-messenger/square.png": {
+    "width": 1400,
+    "height": 1400,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/rain-p2p-messenger/square-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/rain-p2p-messenger/square-1280.avif"
+      ],
+      [
+        1400,
+        "_img/project-assets/rain-p2p-messenger/square-1400.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/rain-p2p-messenger/square-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/rain-p2p-messenger/square-1280.webp"
+      ],
+      [
+        1400,
+        "_img/project-assets/rain-p2p-messenger/square-1400.webp"
       ]
     ]
   },

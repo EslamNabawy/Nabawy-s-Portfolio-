@@ -885,44 +885,15 @@
   flex-direction: column;
 }
 
-.v2-project-card-large {
-  grid-column: 1 / -1;
-}
-
-.v2-project-card-large > a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-}
-
-.v2-project-card-wide {
-  grid-column: 1 / -1;
-}
-
-.v2-project-card-wide > a {
-  display: grid;
-  grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.25fr);
-}
-
 .v2-project-media {
   position: relative;
   min-width: 0;
-  min-height: 240px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-bottom: 1px solid var(--v2-border);
   background:
     radial-gradient(ellipse at 55% 40%, rgba(0, 255, 200, 0.16), transparent 62%),
     var(--v2-surface);
-}
-
-.v2-project-card-large .v2-project-media,
-.v2-project-card-wide .v2-project-media {
-  min-height: 360px;
-  border-right: 1px solid var(--v2-border);
-  border-bottom: 0;
-}
-
-.v2-project-card-wide .v2-project-media {
-  min-height: 260px;
 }
 
 .v2-project-media::before {
@@ -975,21 +946,14 @@
 
 .v2-project-media img {
   position: absolute;
-  inset: 8%;
+  inset: 0;
   z-index: 1;
-  width: 84%;
-  height: 84%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 12px;
-  box-shadow: 0 28px 50px rgba(0, 0, 0, 0.42);
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
   object-fit: cover;
-}
-
-.v2-project-card-large .v2-project-media img,
-.v2-project-card-wide .v2-project-media img {
-  inset: 7%;
-  width: 86%;
-  height: 86%;
 }
 
 .v2-project-empty {
@@ -1009,15 +973,15 @@
   min-width: 0;
   flex: 1;
   flex-direction: column;
-  padding: clamp(22px, 2.4vw, 40px);
+  padding: clamp(16px, 1.7vw, 26px);
 }
 
 .v2-project-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
 .v2-project-meta span {
@@ -1060,38 +1024,16 @@
   font-size: 0.92rem;
   font-weight: 400;
   line-height: 1.72;
-}
-
-.v2-project-highlights {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  /* Pins highlights, chips and link together at the foot of the card, so a row
-     of cards shares one baseline however long each description runs. */
-  margin: auto 0 0;
-  padding-top: 18px;
-}
-
-.v2-project-highlights span {
-  display: flex;
-  gap: 10px;
-  color: var(--v2-muted);
-  font-size: 0.84rem;
-  line-height: 1.55;
-}
-
-.v2-project-highlights span::before {
-  flex: 0 0 auto;
-  color: var(--v2-green);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  content: '//';
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .v2-project-stack {
-  margin-top: 18px;
+  margin-top: 14px;
   border-top: 1px solid var(--v2-border);
-  padding-top: 18px;
+  padding-top: 14px;
 }
 
 .v2-experience {
@@ -1535,8 +1477,6 @@
 @media (width < 900px) {
   .v2-hero-inner,
   .v2-skills-layout,
-  .v2-project-card-large > a,
-  .v2-project-card-wide > a,
   .v2-timeline-item {
     grid-template-columns: 1fr;
   }
@@ -1570,13 +1510,6 @@
     width: 100%;
     align-self: center;
     filter: drop-shadow(0 10px 20px rgba(0, 255, 200, 0.16));
-  }
-
-  .v2-project-card-large .v2-project-media,
-  .v2-project-card-wide .v2-project-media {
-    border-right: 0;
-    border-bottom: 1px solid var(--v2-border);
-    min-height: 300px;
   }
 
   .v2-proof-strip {
@@ -1721,10 +1654,8 @@
     padding: 22px;
   }
 
-  .v2-project-media,
-  .v2-project-card-large .v2-project-media,
-  .v2-project-card-wide .v2-project-media {
-    min-height: 240px;
+  .v2-project-media {
+    min-height: 0;
   }
 }
 
@@ -1741,32 +1672,6 @@
   .v2-float-tag {
     animation: none;
   }
-}
-
-/* Responsive polish: keep cards stable while letting content breathe. */
-.v2-project-media {
-  display: grid;
-  aspect-ratio: 16 / 10;
-  min-height: 0;
-  place-items: center;
-  padding: 7%;
-}
-
-/* The frame wraps the picture itself, so any aspect ratio sits uncropped on the
-   tinted panel and no letterbox bars appear inside the border. */
-.v2-project-media img {
-  position: relative;
-  inset: auto;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.v2-project-card-large .v2-project-media,
-.v2-project-card-wide .v2-project-media {
-  aspect-ratio: 16 / 10;
 }
 
 @media (width >= 1440px) {
@@ -1804,26 +1709,6 @@
   .v2-hero-inner {
     gap: clamp(16px, 2.5vw, 24px);
   }
-
-  .v2-project-card-large .v2-project-media,
-  .v2-project-card-wide .v2-project-media {
-    min-height: 0;
-  }
-}
-
-/* Keep wide cards readable on laptop-sized desktop viewports. */
-@media (width > 900px) and (width <= 1200px) {
-  .v2-project-card-large > a,
-  .v2-project-card-wide > a {
-    grid-template-columns: 1fr;
-  }
-
-  .v2-project-card-large .v2-project-media,
-  .v2-project-card-wide .v2-project-media {
-    min-height: 0;
-    border-right: 0;
-    border-bottom: 1px solid var(--v2-border);
-  }
 }
 
 @media (width <= 560px) {
@@ -1858,10 +1743,8 @@
     padding-inline: 16px;
   }
 
-  .v2-project-media,
-  .v2-project-card-large .v2-project-media,
-  .v2-project-card-wide .v2-project-media {
-    aspect-ratio: 4 / 3;
+  .v2-project-media {
+    aspect-ratio: 16 / 9;
   }
 }
 

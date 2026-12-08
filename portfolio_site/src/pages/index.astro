@@ -114,57 +114,6 @@ const projectMeta = (project: Project) =>
 // month. The project page already states a real timeline; reuse it.
 const projectTimeline = (project: Project) => projectDetails[project.slug]?.timeline ?? null;
 
-const projectHighlights: Record<string, string[]> = {
-  'sentinels': [
-    'Detects anomalies with Isolation Forest and LightGBM, then groups an alert storm into one incident in a 120-second window.',
-    'A local-LLM ReAct agent over ChromaDB runbooks returns the root cause with evidence; Ansible applies the fix after one approval.',
-    '98% root-cause accuracy and a 0.9999 detection AUC, scored against Chaos Mesh faults logged as ground truth.',
-  ],
-  fairmatch: [
-    'n8n pipeline turns raw survey responses into 4 balanced teams of 6 with graded fairness rosters.',
-    'Skill gap 0.19 or less, zero hard-constraint violations, verified against a Python reference implementation.',
-  ],
-  'devops-library': [
-    'Structured tracks for Linux, Terraform, CI/CD, Kubernetes, Docker, and Ansible.',
-    'Guides, documentation, and downloadable resources organized as an extensible knowledge hub.',
-  ],
-  brox: [
-    'Offline-first operations console for desks, rooms, inventory, finance, staff, and memberships.',
-    'Role-gated workflows, audit logs, backup / restore, local diagnostics, and release packaging.',
-    'Built for repeated front-desk use rather than a one-screen demo.',
-  ],
-  'rain-p2p-messenger': [
-    'Private peer chat across Android and Windows with explicit friend, call, and file states.',
-    'Separates UI, persistence, realtime signaling, and WebRTC data / media transport.',
-  ],
-  'campus-suit': [
-    'Graduation project covering onboarding, courses, grades, profile flows, and live campus data.',
-    'Structured mobile screens built around clear student workflows.',
-  ],
-  silvator: [
-    'Mood-aware quote, journal, saved insight, and heatmap flows across mobile and desktop screens.',
-    'Local-first product surface focused on calm capture and reflection.',
-  ],
-  'ai-workflow-automation': [
-    'Automated customer-service response delivery across WhatsApp and Telegram.',
-    'Supabase memory, multi-provider AI routing, and safety gates keep conversations contextual and controlled.',
-  ],
-  'so-she-picks-ecommerce': [
-    'Mobile ordering flow with backend order handling and loyalty points.',
-    'Designed around straightforward browsing, checkout, and repeat-customer behavior.',
-  ],
-};
-
-const projectImageDimensions: Record<string, { width: number; height: number }> = {
-  'sentinels': { width: 1600, height: 1000 },
-    fairmatch: { width: 1600, height: 1000 },
-  'devops-library': { width: 1600, height: 1000 },
-  brox: { width: 1600, height: 1000 },
-  'rain-p2p-messenger': { width: 1800, height: 1125 },
-  'campus-suit': { width: 1600, height: 1000 },
-  silvator: { width: 1800, height: 1125 },
-};
-
 const skillCode = (category: string) => {
   const normalized = category.toLowerCase();
   if (normalized.includes('devops')) return 'OPS';
@@ -453,10 +402,6 @@ const icon = (name: string) => name;
           const image = getProjectCardImage(project);
           const href = `${base}projects/${project.slug}/`;
           const isPrimary = ['sentinels', 'fairmatch', 'ai-workflow-automation', 'brox'].includes(project.slug);
-          const isLarge = project.slug === 'brox';
-          const isWide = project.slug === 'so-she-picks-ecommerce';
-          const imageDimensions = projectImageDimensions[project.slug];
-          const highlights = projectHighlights[project.slug] ?? [project.impact ?? project.role ?? 'Built as a focused product experience.'];
 
           const additionalWorkHeading = !isPrimary && index === 4 ? (
             <div class="v2-project-divider" aria-label="Additional work" data-divider="true">
@@ -469,7 +414,7 @@ const icon = (name: string) => name;
             <Fragment>
               {additionalWorkHeading}
               <article
-                class:list={['v2-project-card', isPrimary && 'v2-project-card-primary', isLarge && 'v2-project-card-large', isWide && 'v2-project-card-wide']}
+                class:list={['v2-project-card', isPrimary && 'v2-project-card-primary']}
                 data-category={projectCategory(project.slug)}
                 data-tech-stack={JSON.stringify(project.tech_stack.map(s => s.toLowerCase()))}
               >
@@ -479,8 +424,6 @@ const icon = (name: string) => name;
                     <SmartImage
                       src={image}
                       alt={`${project.title} screenshot mockup`}
-                      width={imageDimensions?.width}
-                      height={imageDimensions?.height}
                       sizes="(min-width: 1280px) 30vw, (min-width: 700px) 45vw, 92vw"
                       loading={index === 0 ? 'eager' : 'lazy'}
                       fetchpriority={index === 0 ? 'high' : 'auto'}
@@ -498,13 +441,8 @@ const icon = (name: string) => name;
                   <h3>{project.title}</h3>
                   <p class="v2-project-role">{project.role ?? 'Software Engineer'}</p>
                   <p class="v2-project-description">{project.short_description ?? project.description}</p>
-                  <div class="v2-project-highlights">
-                    {highlights.slice(0, isLarge ? 3 : 2).map((highlight) => (
-                      <span>{highlight}</span>
-                    ))}
-                  </div>
                   <div class="v2-project-stack">
-                    {project.tech_stack.slice(0, 7).map((item) => (
+                    {project.tech_stack.slice(0, 4).map((item) => (
                       <button
                         type="button"
                         class="v2-tech-tag"
@@ -514,12 +452,12 @@ const icon = (name: string) => name;
                         {item}
                       </button>
                     ))}
-                    {project.tech_stack.length > 7 && (
+                    {project.tech_stack.length > 4 && (
                       <span
                         class="v2-tech-tag v2-tech-more"
-                        title={project.tech_stack.slice(7).join(', ')}
+                        title={project.tech_stack.slice(4).join(', ')}
                       >
-                        +{project.tech_stack.length - 7}
+                        +{project.tech_stack.length - 4}
                       </span>
                     )}
                   </div>

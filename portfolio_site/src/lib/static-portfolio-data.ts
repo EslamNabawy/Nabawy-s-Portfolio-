@@ -28,42 +28,22 @@ const projectImage = (
 });
 
 const campusSuitScreenAlts = [
-  'CampusSuit splash screen',
-  'CampusSuit onboarding welcome screen',
-  'CampusSuit course enrollment onboarding screen',
-  'CampusSuit grades tracking onboarding screen',
-  'CampusSuit login screen',
-  'CampusSuit loading state screen',
-  'CampusSuit student services dashboard screen',
-  'CampusSuit selected course details screen',
-  'CampusSuit selected courses summary screen',
-  'CampusSuit available courses enrollment screen',
-  'CampusSuit remove course confirmation dialog',
-  'CampusSuit add course confirmation dialog',
-  'CampusSuit add course warning dialog',
-  'CampusSuit account screen',
-  'CampusSuit edit account screen',
-  'CampusSuit grades screen',
+  'CampusSuit onboarding flow',
+  'CampusSuit login, home, and grades screens',
+  'CampusSuit course enrollment screen',
+  'CampusSuit validation dialogs',
+  'CampusSuit splash and account screens',
 ];
 
 const rainMobileScreenAlts = [
-  'Rain mobile splash screen',
-  'Rain mobile friends list screen',
-  'Rain mobile peer notification request dialog',
-  'Rain mobile accepted connection request state',
-  'Rain Android notification shade for peer connection request',
-  'Rain mobile direct chat with completed file transfer',
-  'Rain mobile voice call ended dialog over chat',
-  'Rain mobile video call ringing screen',
-  'Rain mobile video call ended dialog',
-  'Rain mobile peer search screen',
-  'Rain mobile settings and audio controls screen',
+  'Rain mobile launch, chats, and messaging screen',
+  'Rain mobile connection requests screen',
+  'Rain mobile voice and video calls screen',
+  'Rain mobile find and settings screen',
 ];
 
 const rainDesktopScreenAlts = [
-  'Rain Windows desktop splash screen',
-  'Rain Windows desktop friends and connection state screen',
-  'Rain Windows desktop settings screen',
+  'Rain Windows desktop experience',
 ];
 
 const project = (input: Omit<Project, 'is_published' | 'created_at' | 'updated_at'>): Project => ({
@@ -266,20 +246,22 @@ export const staticPortfolioData: StaticPortfolioData = {
         'Implemented core mobile flows, real-time data handling, and structured feature screens for campus users.',
       tech_stack: ['Flutter', 'Backend Services', 'REST APIs', 'BLoC', 'Cross-Platform UI'],
       project_images: [
-        projectImage('campus-suit-primary', 'campus-suit', 'project-assets/campus-suit/showcase.jpg', 'CampusSuit screenshot-based mobile app mockup'),
+        projectImage('campus-suit-cover', 'campus-suit', 'project-assets/campus-suit/cover.png', 'CampusSuit project cover', 0),
+        projectImage('campus-suit-square', 'campus-suit', 'project-assets/campus-suit/square.png', 'CampusSuit square product preview', 5),
         ...campusSuitScreenAlts.map((altText, index) =>
           projectImage(
             `campus-suit-screen-${String(index + 1).padStart(2, '0')}`,
             'campus-suit',
-            `project-assets/campus-suit/screens/${String(index + 1).padStart(2, '0')}.jpg`,
+            `project-assets/campus-suit/screens/${String(index + 1).padStart(2, '0')}.png`,
             altText,
-            (index + 1) * 10,
+            10 + (index + 1) * 10,
           ),
         ),
       ],
       github_url: null,
       live_url: null,
-      image_url: 'project-assets/campus-suit/showcase.jpg',
+      image_url: 'project-assets/campus-suit/cover.png',
+      card_image_url: 'project-assets/campus-suit/card.png',
       featured: false,
       display_order: 40,
     }),
@@ -299,29 +281,31 @@ export const staticPortfolioData: StaticPortfolioData = {
         'Current maintained targets are Android phones and Windows desktop. Working feature areas include username sign-in, friend search/requests/blocking, peer chat over WebRTC data channels, connection diagnostics, one-to-one file transfer, and one-to-one voice/video calls. Push call wakeups, group calls, and app-store packaging are not claimed.',
       tech_stack: ['Flutter', 'Riverpod', 'WebRTC', 'Realtime Signaling', 'Drift', 'Melos'],
       project_images: [
-        projectImage('rain-primary', 'rain-p2p-messenger', 'project-assets/rain/showcase.jpg', 'Rain screenshot-based Android and Windows mockup'),
+        projectImage('rain-cover', 'rain-p2p-messenger', 'project-assets/rain-p2p-messenger/cover.png', 'Rain project cover', 0),
+        projectImage('rain-square', 'rain-p2p-messenger', 'project-assets/rain-p2p-messenger/square.png', 'Rain square product preview', 5),
         ...rainMobileScreenAlts.map((altText, index) =>
           projectImage(
             `rain-mobile-screen-${String(index + 1).padStart(2, '0')}`,
             'rain-p2p-messenger',
-            `project-assets/rain/mobile/${String(index + 1).padStart(2, '0')}.jpg`,
+            `project-assets/rain-p2p-messenger/mobile/${String(index + 1).padStart(2, '0')}.png`,
             altText,
-            (index + 1) * 10,
+            10 + (index + 1) * 10,
           ),
         ),
         ...rainDesktopScreenAlts.map((altText, index) =>
           projectImage(
             `rain-desktop-screen-${String(index + 1).padStart(2, '0')}`,
             'rain-p2p-messenger',
-            `project-assets/rain/desktop/${String(index + 1).padStart(2, '0')}.jpg`,
+            `project-assets/rain-p2p-messenger/desktop/${String(index + 1).padStart(2, '0')}.png`,
             altText,
-            200 + (index + 1) * 10,
+            100 + (index + 1) * 10,
           ),
         ),
       ],
       github_url: null,
       live_url: null,
-      image_url: 'project-assets/rain/showcase.jpg',
+      image_url: 'project-assets/rain-p2p-messenger/cover.png',
+      card_image_url: 'project-assets/rain-p2p-messenger/card.png',
       featured: true,
       display_order: 30,
     }),
