@@ -1,4 +1,164 @@
 {
+  "project-assets/ai-workflow-automation/cover.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/ai-workflow-automation/cover-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/ai-workflow-automation/cover-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/ai-workflow-automation/cover-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/ai-workflow-automation/cover-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/ai-workflow-automation/cover-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/ai-workflow-automation/cover-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/ai-workflow-automation/screens/01.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/ai-workflow-automation/screens/01-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/ai-workflow-automation/screens/01-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/ai-workflow-automation/screens/01-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/ai-workflow-automation/screens/01-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/ai-workflow-automation/screens/01-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/ai-workflow-automation/screens/01-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/ai-workflow-automation/screens/02.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/ai-workflow-automation/screens/02-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/ai-workflow-automation/screens/02-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/ai-workflow-automation/screens/02-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/ai-workflow-automation/screens/02-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/ai-workflow-automation/screens/02-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/ai-workflow-automation/screens/02-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/ai-workflow-automation/screens/03.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/ai-workflow-automation/screens/03-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/ai-workflow-automation/screens/03-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/ai-workflow-automation/screens/03-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/ai-workflow-automation/screens/03-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/ai-workflow-automation/screens/03-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/ai-workflow-automation/screens/03-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/ai-workflow-automation/square.png": {
+    "width": 1600,
+    "height": 1600,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/ai-workflow-automation/square-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/ai-workflow-automation/square-1280.avif"
+      ],
+      [
+        1600,
+        "_img/project-assets/ai-workflow-automation/square-1600.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/ai-workflow-automation/square-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/ai-workflow-automation/square-1280.webp"
+      ],
+      [
+        1600,
+        "_img/project-assets/ai-workflow-automation/square-1600.webp"
+      ]
+    ]
+  },
   "project-assets/brox/card.png": {
     "width": 1920,
     "height": 1080,
@@ -1656,8 +1816,8 @@
     ]
   },
   "project-assets/devops-library/cover.png": {
-    "width": 1600,
-    "height": 1000,
+    "width": 1920,
+    "height": 1080,
     "avif": [
       [
         640,
@@ -1668,8 +1828,8 @@
         "_img/project-assets/devops-library/cover-1280.avif"
       ],
       [
-        1600,
-        "_img/project-assets/devops-library/cover-1600.avif"
+        1920,
+        "_img/project-assets/devops-library/cover-1920.avif"
       ]
     ],
     "webp": [
@@ -1682,8 +1842,200 @@
         "_img/project-assets/devops-library/cover-1280.webp"
       ],
       [
+        1920,
+        "_img/project-assets/devops-library/cover-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/devops-library/screens/01.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/devops-library/screens/01-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/devops-library/screens/01-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/devops-library/screens/01-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/devops-library/screens/01-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/devops-library/screens/01-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/devops-library/screens/01-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/devops-library/screens/02.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/devops-library/screens/02-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/devops-library/screens/02-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/devops-library/screens/02-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/devops-library/screens/02-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/devops-library/screens/02-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/devops-library/screens/02-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/devops-library/screens/03.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/devops-library/screens/03-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/devops-library/screens/03-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/devops-library/screens/03-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/devops-library/screens/03-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/devops-library/screens/03-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/devops-library/screens/03-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/devops-library/screens/04.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/devops-library/screens/04-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/devops-library/screens/04-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/devops-library/screens/04-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/devops-library/screens/04-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/devops-library/screens/04-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/devops-library/screens/04-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/devops-library/screens/05.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/devops-library/screens/05-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/devops-library/screens/05-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/devops-library/screens/05-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/devops-library/screens/05-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/devops-library/screens/05-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/devops-library/screens/05-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/devops-library/square.png": {
+    "width": 1600,
+    "height": 1600,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/devops-library/square-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/devops-library/square-1280.avif"
+      ],
+      [
         1600,
-        "_img/project-assets/devops-library/cover-1600.webp"
+        "_img/project-assets/devops-library/square-1600.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/devops-library/square-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/devops-library/square-1280.webp"
+      ],
+      [
+        1600,
+        "_img/project-assets/devops-library/square-1600.webp"
       ]
     ]
   },
@@ -1800,8 +2152,8 @@
     ]
   },
   "project-assets/fairmatch/cover.png": {
-    "width": 1600,
-    "height": 1000,
+    "width": 1920,
+    "height": 1080,
     "avif": [
       [
         640,
@@ -1812,8 +2164,8 @@
         "_img/project-assets/fairmatch/cover-1280.avif"
       ],
       [
-        1600,
-        "_img/project-assets/fairmatch/cover-1600.avif"
+        1920,
+        "_img/project-assets/fairmatch/cover-1920.avif"
       ]
     ],
     "webp": [
@@ -1826,8 +2178,104 @@
         "_img/project-assets/fairmatch/cover-1280.webp"
       ],
       [
+        1920,
+        "_img/project-assets/fairmatch/cover-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/fairmatch/screens/01.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/fairmatch/screens/01-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/fairmatch/screens/01-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/fairmatch/screens/01-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/fairmatch/screens/01-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/fairmatch/screens/01-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/fairmatch/screens/01-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/fairmatch/screens/02.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/fairmatch/screens/02-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/fairmatch/screens/02-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/fairmatch/screens/02-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/fairmatch/screens/02-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/fairmatch/screens/02-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/fairmatch/screens/02-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/fairmatch/square.png": {
+    "width": 1600,
+    "height": 1600,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/fairmatch/square-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/fairmatch/square-1280.avif"
+      ],
+      [
         1600,
-        "_img/project-assets/fairmatch/cover-1600.webp"
+        "_img/project-assets/fairmatch/square-1600.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/fairmatch/square-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/fairmatch/square-1280.webp"
+      ],
+      [
+        1600,
+        "_img/project-assets/fairmatch/square-1600.webp"
       ]
     ]
   },
@@ -2479,6 +2927,38 @@
       ]
     ]
   },
+  "project-assets/sentinels/cover.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/sentinels/cover-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/sentinels/cover-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/sentinels/cover-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/sentinels/cover-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/sentinels/cover-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/sentinels/cover-1920.webp"
+      ]
+    ]
+  },
   "project-assets/sentinels/demo/demo-01-dashboard-overview.png": {
     "width": 1920,
     "height": 810,
@@ -2660,6 +3140,102 @@
       [
         1920,
         "_img/project-assets/sentinels/demo/demo-06-resolved-and-assistant-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/sentinels/screens/01.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/sentinels/screens/01-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/sentinels/screens/01-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/sentinels/screens/01-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/sentinels/screens/01-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/sentinels/screens/01-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/sentinels/screens/01-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/sentinels/screens/02.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/sentinels/screens/02-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/sentinels/screens/02-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/sentinels/screens/02-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/sentinels/screens/02-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/sentinels/screens/02-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/sentinels/screens/02-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/sentinels/screens/03.png": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/sentinels/screens/03-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/sentinels/screens/03-1280.avif"
+      ],
+      [
+        1920,
+        "_img/project-assets/sentinels/screens/03-1920.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/sentinels/screens/03-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/sentinels/screens/03-1280.webp"
+      ],
+      [
+        1920,
+        "_img/project-assets/sentinels/screens/03-1920.webp"
       ]
     ]
   },
@@ -3172,6 +3748,38 @@
       [
         1920,
         "_img/project-assets/sentinels/slides/15-team-thank-you-1920.webp"
+      ]
+    ]
+  },
+  "project-assets/sentinels/square.png": {
+    "width": 1600,
+    "height": 1600,
+    "avif": [
+      [
+        640,
+        "_img/project-assets/sentinels/square-640.avif"
+      ],
+      [
+        1280,
+        "_img/project-assets/sentinels/square-1280.avif"
+      ],
+      [
+        1600,
+        "_img/project-assets/sentinels/square-1600.avif"
+      ]
+    ],
+    "webp": [
+      [
+        640,
+        "_img/project-assets/sentinels/square-640.webp"
+      ],
+      [
+        1280,
+        "_img/project-assets/sentinels/square-1280.webp"
+      ],
+      [
+        1600,
+        "_img/project-assets/sentinels/square-1600.webp"
       ]
     ]
   },
