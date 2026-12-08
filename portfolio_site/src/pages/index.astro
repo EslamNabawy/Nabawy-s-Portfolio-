@@ -322,9 +322,15 @@ const icon = (name: string) => name;
               Eslam Tarek
               <span>Nabawy</span>
             </h1>
-            <div class="v2-hero-art v2-hero-art--mobile">
-              <HeroBlueprint variant="compact" />
-            </div>
+            <button
+              class="v2-hero-art v2-hero-art--mobile v2-blueprint-control"
+              type="button"
+              data-blueprint-toggle
+              aria-label="Bring the blueprint layers together"
+              aria-pressed="false"
+            >
+              <HeroBlueprint variant="compact" aria-hidden="true" />
+            </button>
           </div>
           <p class="v2-hero-description">
             I build operations workflows and production software: Kubernetes, Docker, CI/CD,
@@ -344,11 +350,35 @@ const icon = (name: string) => name;
           </div>
         </div>
 
-        <div class="v2-hero-art v2-hero-art--desktop v2-reveal-r">
-          <HeroBlueprint />
-        </div>
+        <button
+          class="v2-hero-art v2-hero-art--desktop v2-blueprint-control v2-reveal-r"
+          type="button"
+          data-blueprint-toggle
+          aria-label="Bring the blueprint layers together"
+          aria-pressed="false"
+        >
+          <HeroBlueprint aria-hidden="true" />
+        </button>
       </div>
     </section>
+
+    <script>
+      const setupBlueprintControls = () => {
+        document.querySelectorAll<HTMLButtonElement>('[data-blueprint-toggle]').forEach((control) => {
+          if (control.dataset.ready === 'true') return;
+
+          control.addEventListener('click', () => {
+            const isPressed = control.getAttribute('aria-pressed') === 'true';
+            control.setAttribute('aria-pressed', String(!isPressed));
+          });
+
+          control.dataset.ready = 'true';
+        });
+      };
+
+      setupBlueprintControls();
+      document.addEventListener('astro:page-load', setupBlueprintControls);
+    </script>
 
 
     <section class="v2-section v2-skills" id="skills">
@@ -359,16 +389,6 @@ const icon = (name: string) => name;
       </div>
 
       <div class="v2-skills-layout">
-        <div class="v2-orbit" aria-hidden="true">
-          <div></div>
-          <div></div>
-          <div></div>
-          <i style="left:50%;top:0"></i>
-          <i style="left:93%;top:70%"></i>
-          <i style="left:12%;top:78%"></i>
-          <strong>{skillGroups.reduce((total, group) => total + group.items.length, 0)}<small>skills</small></strong>
-        </div>
-
         <div class="v2-skill-groups">
           {skillGroups.map((group) => (
             <article class="v2-skill-group" aria-labelledby={skillId(group.category)}>
