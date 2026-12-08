@@ -1161,8 +1161,9 @@
   position: fixed;
   inset: 0;
   z-index: 500;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: rgba(5, 6, 10, 0.98);
   padding: clamp(72px, 10vh, 112px) clamp(16px, 4vw, 64px) clamp(24px, 5vh, 56px);
   backdrop-filter: blur(12px);
@@ -1176,8 +1177,8 @@
   display: block;
   width: auto;
   height: auto;
-  max-width: min(1200px, 100%);
-  max-height: 100%;
+  max-width: min(1200px, calc(100vw - clamp(32px, 8vw, 128px)));
+  max-height: calc(100dvh - clamp(112px, 16vh, 176px));
   border: 1px solid var(--pd-border-strong);
   border-radius: 12px;
   background: #eef3f8;
@@ -1292,7 +1293,8 @@
   }
 
   .pd-lightbox img {
-    max-width: 100%;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 120px);
     border-radius: 8px;
   }
 

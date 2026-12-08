@@ -522,7 +522,6 @@ const supabaseAnonKey = import.meta.env.SUPABASE_ANON_KEY?.trim() ?? '';
   const root = document.querySelector('[data-supabase-url]');
   const supabaseUrl = root?.dataset.supabaseUrl || '';
   const supabaseAnonKey = root?.dataset.supabaseAnonKey || '';
-  const authStorageKey = 'portfolio-admin-session';
 
   const adminEmail = document.querySelector('#email');
   const adminPassword = document.querySelector('#password');
@@ -1186,7 +1185,6 @@ const supabaseAnonKey = import.meta.env.SUPABASE_ANON_KEY?.trim() ?? '';
     try {
       const data = await authRequest(email, password);
       state.session = data;
-      localStorage.setItem(authStorageKey, JSON.stringify(data));
       await refreshData();
     } catch (error) {
       setStatus(loginStatus, error.message, 'danger');
@@ -1221,7 +1219,6 @@ const supabaseAnonKey = import.meta.env.SUPABASE_ANON_KEY?.trim() ?? '';
     }
   });
   signoutButton?.addEventListener('click', async () => {
-    localStorage.removeItem(authStorageKey);
     state.session = null;
     state.isAdmin = false;
     showDashboard(false);
@@ -1584,20 +1581,7 @@ const supabaseAnonKey = import.meta.env.SUPABASE_ANON_KEY?.trim() ?? '';
 
   closeProjectModalButtons.forEach((button) => button.addEventListener('click', closeProjectForm));
 
-  const storedSession = (() => {
-    try {
-      return JSON.parse(localStorage.getItem(authStorageKey) || 'null');
-    } catch {
-      return null;
-    }
-  })();
-
-  if (storedSession?.access_token) {
-    state.session = storedSession;
-    refreshData().catch(() => showDashboard(false));
-  } else {
-    showDashboard(false);
-  }
+  showDashboard(false);
 
   setActiveTab('site-config');
 </script>

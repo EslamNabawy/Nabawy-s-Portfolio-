@@ -16,7 +16,6 @@ import { dirname, extname, join, posix, relative, resolve, sep } from 'node:path
 import sharp from 'sharp';
 
 const PUBLIC_DIR = resolve('public');
-const OUT_ROOT = resolve('public/_img');
 const MANIFEST = resolve('src/lib/image-variants.json');
 const SCAN_DIRS = ['project-assets', 'scene-assets'];
 const SOURCE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg']);

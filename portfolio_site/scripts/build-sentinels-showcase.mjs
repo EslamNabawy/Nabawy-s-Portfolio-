@@ -7,7 +7,7 @@
  * One-off asset generation; run it by hand when the source captures change:
  *   node scripts/build-sentinels-showcase.mjs
  */
-import { writeFile } from 'node:fs/promises';
+import { Buffer } from 'node:buffer';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 

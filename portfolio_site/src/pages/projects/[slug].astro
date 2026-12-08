@@ -57,12 +57,20 @@ const allImages = project.project_images ?? [];
 const heroAlt =
   allImages.find((image) => image.image_url === heroImage)?.alt_text ??
   `${project.title} project preview`;
-const primaryScreen = allImages.find((image) => image.image_url !== heroImage) ?? allImages[0] ?? null;
-const thumbImages = primaryScreen
-  ? allImages.filter((image) => image.id !== primaryScreen.id && image.image_url !== heroImage)
-  : allImages;
-// The hero shot is not repeated in the gallery, so count what the gallery actually shows.
-const galleryCount = thumbImages.length + (primaryScreen ? 1 : 0);
+const galleryImages = allImages.filter((image) => image.image_url !== heroImage);
+const isSilvator = project.slug === 'silvator';
+const screenImages = isSilvator
+  ? galleryImages.filter((image) => /\/(?:mobile|desktop)\//i.test(image.image_url))
+  : galleryImages;
+const mascotImages = isSilvator
+  ? galleryImages.filter((image) => !screenImages.includes(image))
+  : [];
+const primaryScreen = screenImages[0] ?? null;
+const thumbImages = screenImages.slice(1);
+const galleryCount = screenImages.length + mascotImages.length;
+const mediaLabel = isSilvator
+  ? `${screenImages.length} app screens · ${mascotImages.length} mascots`
+  : `${galleryCount} screenshots`;
 
 const fullSizeSrc = (url: string) => {
   const key = url.startsWith(base) ? url.slice(base.length) : url.replace(/^\/+/, '');
@@ -224,7 +232,7 @@ const projectSchema = {
               Team Explainer (PDF)
             </a>
           )}
-          {allImages.length > 0 && <a class="pd-btn pd-btn-line" href="#screens">Screenshots</a>}
+          {screenImages.length > 0 && <a class="pd-btn pd-btn-line" href="#screens">Screenshots</a>}
           <a class="pd-btn pd-btn-line" href="#details">Details</a>
         </div>
 
@@ -239,7 +247,7 @@ const projectSchema = {
           </div>
           <div>
             <span>Media</span>
-            <strong>{galleryCount} screenshots</strong>
+            <strong>{mediaLabel}</strong>
           </div>
         </div>
       </div>
@@ -261,7 +269,7 @@ const projectSchema = {
           )}
         </section>
 
-        {allImages.length > 0 && (
+        {screenImages.length > 0 && (
           <section class="pd-section pd-screens-section" id="screens">
             <p class="pd-section-tag pd-reveal">Screens</p>
             <h2 class="pd-section-title pd-reveal">Product screenshots</h2>
@@ -308,6 +316,32 @@ const projectSchema = {
           </section>
         )}
 
+        {mascotImages.length > 0 && (
+          <section class="pd-section pd-mascot-section" id="mascots">
+            <p class="pd-section-tag pd-reveal">Character system</p>
+            <h2 class="pd-section-title pd-reveal">Mascot moods</h2>
+            <div class="pd-screens-grid pd-mascot-grid pd-reveal">
+              {mascotImages.map((image, index) => (
+                <button
+                  class="pd-screen-thumb"
+                  type="button"
+                  data-full={fullSizeSrc(image.image_url)}
+                  data-alt={image.alt_text ?? `${project.title} mascot ${index + 1}`}
+                  aria-label={`Open ${image.alt_text ?? `${project.title} mascot ${index + 1}`} in full screen`}
+                >
+                  <SmartImage
+                    src={image.image_url}
+                    alt={image.alt_text ?? `${project.title} mascot ${index + 1}`}
+                    sizes="(min-width: 960px) 20vw, (min-width: 760px) 30vw, 92vw"
+                    loading="lazy"
+                  />
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section class="pd-section" id="highlights">
           <p class="pd-section-tag pd-reveal">Highlights</p>
           <h2 class="pd-section-title pd-reveal">What makes it notable</h2>
@@ -343,11 +377,10 @@ const projectSchema = {
           <h2 class="pd-section-title pd-reveal">How it is structured</h2>
 
           <div class="pd-arch-viz pd-reveal" role="region" aria-label="Interactive architecture diagram">
-            <div class="pd-arch-flow" role="list">
+            <div class="pd-arch-flow">
               {content.layers.map((layer, index) => (
                 <button
                   class="pd-arch-node"
-                  role="listitem"
                   type="button"
                   data-layer-index={index}
                   data-layer-name={layer.name}
@@ -386,7 +419,8 @@ const projectSchema = {
           <p class="pd-sidebar-label">Jump to</p>
           <div class="pd-side-nav">
             <a href="#overview" class="active">Overview</a>
-            {allImages.length > 0 && <a href="#screens">Screenshots</a>}
+            {screenImages.length > 0 && <a href="#screens">Screenshots</a>}
+            {mascotImages.length > 0 && <a href="#mascots">Mascots</a>}
             <a href="#highlights">Highlights</a>
             <a href="#engineering">Engineering</a>
             <a href="#architecture">Architecture</a>
@@ -597,17 +631,28 @@ const projectSchema = {
       const name = node.dataset.layerName ?? '';
       let items: string[] = [];
       try { items = JSON.parse(node.dataset.layerItems ?? '[]'); } catch { /* ignore */ }
-      detail!.innerHTML = `
-        <div class="pd-arch-detail-inner">
-          <span class="pd-arch-detail-label">${name}</span>
-          <div class="pd-arch-detail-chips">
-            ${items.map((item) => `<span class="pd-arch-chip">${item}</span>`).join('')}
-          </div>
-        </div>`;
+      const inner = document.createElement('div');
+      inner.className = 'pd-arch-detail-inner';
+      const label = document.createElement('span');
+      label.className = 'pd-arch-detail-label';
+      label.textContent = name;
+      const chips = document.createElement('div');
+      chips.className = 'pd-arch-detail-chips';
+      items.forEach((item) => {
+        const chip = document.createElement('span');
+        chip.className = 'pd-arch-chip';
+        chip.textContent = item;
+        chips.appendChild(chip);
+      });
+      inner.append(label, chips);
+      detail!.replaceChildren(inner);
     }
 
     function clearDetail() {
-      detail!.innerHTML = '<p class="pd-arch-detail-hint">Click a layer to inspect its components</p>';
+      const hint = document.createElement('p');
+      hint.className = 'pd-arch-detail-hint';
+      hint.textContent = 'Click a layer to inspect its components';
+      detail!.replaceChildren(hint);
     }
 
     nodes.forEach((node, index) => {
