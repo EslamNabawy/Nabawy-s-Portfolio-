@@ -1,5 +1,9 @@
 # Portfolio CMS Phased Plan
 
+> **Note (2026-12-09):** Phases 1–8 describe the retired Flutter admin dashboard. Its source
+> now lives outside this repository in the local `_archive` folder. The active admin is the
+> Astro page at `portfolio_site/src/pages/admin/`; the plans below still apply to that surface.
+
 ## Phase 1: CMS Completion
 
 Status: Complete.
