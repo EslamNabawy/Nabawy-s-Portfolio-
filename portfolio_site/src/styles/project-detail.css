@@ -587,25 +587,28 @@
 
 .pd-highlight-list {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 14px;
   margin-top: 24px;
 }
 
 .pd-highlight {
   display: flex;
-  gap: 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
   border: 1px solid var(--pd-border);
   border-radius: 12px;
   background: var(--pd-ink-2);
-  padding: 20px 22px;
+  padding: 18px;
   transition:
     border-color 180ms ease,
     transform 180ms ease;
 }
 
 .pd-highlight:hover {
-  border-color: rgba(0, 255, 200, 0.22);
-  transform: translateX(5px);
+  border-color: rgba(0, 255, 200, 0.24);
+  transform: translateY(-3px);
 }
 
 .pd-highlight-icon {
