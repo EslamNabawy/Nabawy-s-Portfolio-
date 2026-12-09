@@ -2149,6 +2149,74 @@ body.pd-lightbox-open {
   padding: clamp(116px, 13vw, 164px) clamp(20px, 4vw, 60px) 18px;
 }
 
+.pd-section-nav {
+  padding: 0 clamp(20px, 4vw, 60px) 16px;
+}
+
+.pd-section-nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  width: min(100%, 1400px);
+  margin: 0 auto;
+  padding: 10px 14px;
+  border: 1px solid var(--pd-border);
+  border-radius: 12px;
+  background: rgba(16, 18, 26, 0.72);
+  backdrop-filter: blur(10px);
+}
+
+.pd-section-nav-back {
+  color: var(--pd-green);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pd-section-nav-back:hover {
+  text-decoration: underline;
+}
+
+.pd-section-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pd-section-nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.pd-section-nav-links a {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--pd-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.pd-section-nav-links a:hover,
+.pd-section-nav-links a:focus-visible {
+  border-color: rgba(0, 255, 200, 0.35);
+  background: rgba(0, 255, 200, 0.09);
+  color: var(--pd-green);
+  outline: none;
+}
+
 .pd-hero-shell {
   display: block;
   min-height: 0;
