@@ -231,12 +231,13 @@
 .v2-hero-art--desktop {
   width: min(100%, clamp(380px, 34vw, 520px));
   justify-self: center;
+  padding-bottom: 18px;
 }
 
 .v2-hero-art--desktop .bp-root--full {
   width: auto;
   max-width: 100%;
-  max-height: calc(100svh - 175px);
+  max-height: calc(100svh - 220px);
 }
 
 .v2-hero-art--mobile {
