@@ -59,10 +59,24 @@ const countFor = (category: string) =>
                   <h3>{role.title}</h3>
                   <p class="v2-timeline-org">{role.organization}</p>
                 </div>
-                <span class="v2-timeline-status">{role.statusLabel}</span>
+                <div class="v2-timeline-header-actions">
+                  <span class="v2-timeline-status">{role.statusLabel}</span>
+                  <button
+                    type="button"
+                    class="v2-timeline-expand-btn"
+                    data-exp-toggle
+                    aria-expanded="false"
+                  >
+                    <span data-exp-toggle-label>Expand</span>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+                </div>
               </div>
 
-              <p class="v2-timeline-summary">{role.summary}</p>
+              <div class="v2-timeline-details" data-exp-details hidden>
+                <p class="v2-timeline-summary">{role.summary}</p>
 
               {role.highlights.length > 0 && (
                 <ul class="v2-timeline-list">
@@ -114,6 +128,7 @@ const countFor = (category: string) =>
                   </div>
                 </div>
               )}
+              </div>
             </div>
           </article>
         ))}
@@ -162,6 +177,23 @@ const countFor = (category: string) =>
     });
 
     apply('all');
+
+    const toggles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-exp-toggle]'));
+    toggles.forEach((btn) => {
+      if (btn.dataset.ready === 'true') return;
+      btn.dataset.ready = 'true';
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.v2-timeline-card');
+        const details = card?.querySelector<HTMLElement>('[data-exp-details]');
+        const label = btn.querySelector<HTMLElement>('[data-exp-toggle-label]');
+        if (!details) return;
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        const next = !expanded;
+        btn.setAttribute('aria-expanded', String(next));
+        details.hidden = !next;
+        if (label) label.textContent = next ? 'Collapse' : 'Expand';
+      });
+    });
   };
 
   setupExperience();

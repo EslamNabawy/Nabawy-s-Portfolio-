@@ -1264,6 +1264,55 @@
   gap: 10px 16px;
 }
 
+.v2-timeline-header-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.v2-timeline-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid rgba(0, 255, 200, 0.28);
+  border-radius: 999px;
+  background: rgba(0, 255, 200, 0.08);
+  color: var(--v2-green);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.v2-timeline-expand-btn:hover,
+.v2-timeline-expand-btn:focus-visible {
+  border-color: var(--v2-green);
+  background: rgba(0, 255, 200, 0.16);
+  outline: none;
+}
+
+.v2-timeline-expand-btn svg {
+  transition: transform 200ms ease;
+}
+
+.v2-timeline-expand-btn[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.v2-timeline-details {
+  margin-top: 12px;
+}
+
+.v2-timeline-details[hidden] {
+  display: none;
+}
+
 .v2-timeline-item h3 {
   margin: 0;
   color: #fff;
