@@ -27,172 +27,119 @@ const ariaLabel =
 type BlueprintSpec = {
   tag: string;
   spec: string;
-  tools: string[];
-  projects: { label: string; href: string; external?: boolean }[];
+  project?: { label: string; href: string; external?: boolean };
 };
 
 const blueprintData: Record<string, BlueprintSpec> = {
   all: {
     tag: 'ARCHITECTURE',
-    spec: 'Full-stack DevOps, AIOps & Product Architecture — hover or tap any layer, cube, or node.',
-    tools: ['Kubernetes', 'Docker', 'Jenkins', 'Argo CD', 'Prometheus', 'Python', 'n8n', 'Flutter'],
-    projects: [
-      { label: 'Sentinels', href: `${base}projects/sentinels/` },
-      { label: 'iVolve 26 Labs', href: 'https://github.com/EslamNabawy/iVolve-Tasks', external: true },
-      { label: 'Brox', href: `${base}projects/brox/` },
-    ],
+    spec: 'Hover or tap any layer, cube, or node to inspect.',
+    project: { label: 'Sentinels', href: `${base}projects/sentinels/` },
   },
   monitoring: {
-    tag: 'MONITORING · AIOPS',
-    spec: 'Prometheus, Alertmanager, Grafana, Loki, Tempo & OpenTelemetry — Chaos Mesh ground-truth scoring (98% RCA, 0.9999 AUC).',
-    tools: ['Prometheus', 'Alertmanager', 'Grafana', 'Loki', 'Tempo', 'OpenTelemetry', 'Chaos Mesh'],
-    projects: [
-      { label: 'Sentinels', href: `${base}projects/sentinels/` },
-      { label: 'iVolve 26 Labs', href: 'https://github.com/EslamNabawy/iVolve-Tasks', external: true },
-    ],
+    tag: 'MONITORING',
+    spec: 'Prometheus, Alertmanager, Grafana, Loki, Tempo & OpenTelemetry.',
+    project: { label: 'Sentinels', href: `${base}projects/sentinels/` },
   },
   application: {
-    tag: 'APPLICATION · UI',
-    spec: 'Cross-platform Flutter Desktop/Mobile, Astro, React & WebRTC interfaces with offline-first local persistence.',
-    tools: ['Flutter', 'Dart', 'Riverpod', 'BLoC', 'React', 'WebRTC', 'Hive', 'Drift'],
-    projects: [
-      { label: 'Brox', href: `${base}projects/brox/` },
-      { label: 'Rain P2P', href: `${base}projects/rain-p2p-messenger/` },
-      { label: 'CampusSuit', href: `${base}projects/campus-suit/` },
-    ],
+    tag: 'APPLICATION',
+    spec: 'Flutter Desktop/Mobile, Astro, React & WebRTC interfaces.',
+    project: { label: 'Brox', href: `${base}projects/brox/` },
   },
   services: {
-    tag: 'SERVICES · AI & DATA',
-    spec: 'FastAPI ML/RAG services (Isolation Forest, LightGBM, Ollama), n8n workflows, PostgreSQL, Supabase & Redis.',
-    tools: ['Python', 'FastAPI', 'Ollama', 'ChromaDB', 'n8n', 'PostgreSQL', 'Supabase', 'Redis'],
-    projects: [
-      { label: 'Omnichannel AI', href: `${base}projects/ai-workflow-automation/` },
-      { label: 'FairMatch', href: `${base}projects/fairmatch/` },
-      { label: 'Sentinels', href: `${base}projects/sentinels/` },
-    ],
+    tag: 'SERVICES',
+    spec: 'FastAPI ML/RAG (Isolation Forest, LightGBM, Ollama) & n8n.',
+    project: { label: 'Omnichannel AI', href: `${base}projects/ai-workflow-automation/` },
   },
   infrastructure: {
-    tag: 'INFRASTRUCTURE · GITOPS',
-    spec: '3-node kind/Calico Kubernetes clusters, multi-stage Docker (671→294 MB), Trivy (2,343→0 CVEs), Jenkins, Argo CD, Terraform & Ansible.',
-    tools: ['Kubernetes', 'kind', 'Calico', 'Docker', 'Jenkins', 'Argo CD', 'Trivy', 'Terraform', 'Ansible'],
-    projects: [
-      { label: 'iVolve 26 Labs', href: 'https://github.com/EslamNabawy/iVolve-Tasks', external: true },
-      { label: 'DevOps Library', href: `${base}projects/devops-library/` },
-    ],
+    tag: 'INFRASTRUCTURE',
+    spec: 'Kubernetes (kind, Calico), Docker, Jenkins, Argo CD, Terraform & Ansible.',
+    project: { label: 'iVolve 26 Labs', href: 'https://github.com/EslamNabawy/iVolve-Tasks', external: true },
   },
   'infra-compute': {
-    tag: 'INFRA · K8S CLUSTER',
-    spec: '3-node kind + Calico cluster running StatefulSet, ClusterIP, quotas, resource limits & NetworkPolicy.',
-    tools: ['Kubernetes', 'kind', 'Calico', 'StatefulSet', 'NetworkPolicy'],
-    projects: [{ label: 'iVolve 26 Labs', href: 'https://github.com/EslamNabawy/iVolve-Tasks', external: true }],
+    tag: 'K8S CLUSTER',
+    spec: '3-node kind + Calico cluster with StatefulSet & NetworkPolicy.',
+    project: { label: 'iVolve 26 Labs', href: 'https://github.com/EslamNabawy/iVolve-Tasks', external: true },
   },
   'infra-k8s': {
-    tag: 'INFRA · CI/CD & GITOPS',
-    spec: 'Jenkins shared-library pipelines with Trivy CVE gate (2,343→0) and Argo CD self-healing GitOps sync.',
-    tools: ['Jenkins', 'Argo CD', 'Trivy', 'GitHub Actions', 'CI/CD'],
-    projects: [{ label: 'iVolve 26 Labs', href: 'https://github.com/EslamNabawy/iVolve-Tasks', external: true }],
+    tag: 'CI/CD & GITOPS',
+    spec: 'Jenkins pipelines, Trivy CVE gates (2,343→0) & Argo CD sync.',
+    project: { label: 'iVolve 26 Labs', href: 'https://github.com/EslamNabawy/iVolve-Tasks', external: true },
   },
   'infra-storage': {
-    tag: 'INFRA · IAC & CONTAINERS',
-    spec: 'Idempotent Ansible roles (Docker, kubectl, Jenkins), Terraform IaC & multi-stage builds (671 MB→294 MB).',
-    tools: ['Terraform', 'Ansible', 'Docker', 'Linux', 'Bash'],
-    projects: [
-      { label: 'DevOps Library', href: `${base}projects/devops-library/` },
-      { label: 'iVolve 26 Labs', href: 'https://github.com/EslamNabawy/iVolve-Tasks', external: true },
-    ],
+    tag: 'IAC & CONTAINERS',
+    spec: 'Ansible roles, Terraform IaC & multi-stage builds (671→294 MB).',
+    project: { label: 'DevOps Library', href: `${base}projects/devops-library/` },
   },
   'svc-core': {
-    tag: 'SVC · SENTINELS AI',
-    spec: 'FastAPI ML & ReAct RAG core: Isolation Forest + LightGBM + ChromaDB + local Ollama ($0 API cost).',
-    tools: ['FastAPI', 'scikit-learn', 'LightGBM', 'Ollama', 'ChromaDB'],
-    projects: [{ label: 'Sentinels', href: `${base}projects/sentinels/` }],
+    tag: 'SENTINELS AI',
+    spec: 'Isolation Forest + LightGBM + ChromaDB + local Ollama ($0 cost).',
+    project: { label: 'Sentinels', href: `${base}projects/sentinels/` },
   },
   'svc-gateway': {
-    tag: 'SVC · N8N SOLVER',
-    spec: 'FairMatch 3-stage n8n workflow forming 4 balanced teams of 6 via multi-start lexicographic optimization.',
-    tools: ['n8n', 'JavaScript', 'Python', 'Google Sheets API'],
-    projects: [{ label: 'FairMatch', href: `${base}projects/fairmatch/` }],
+    tag: 'FAIRMATCH',
+    spec: 'n8n workflow forming 4 balanced teams via Python/JS optimization.',
+    project: { label: 'FairMatch', href: `${base}projects/fairmatch/` },
   },
   'svc-n8n': {
-    tag: 'SVC · OMNICHANNEL AI',
-    spec: 'WhatsApp & Telegram automation with Supabase conversation memory, Groq/Gemini/OpenRouter routing & safety gates.',
-    tools: ['n8n', 'Supabase', 'Groq', 'Gemini', 'OpenRouter'],
-    projects: [{ label: 'Omnichannel AI', href: `${base}projects/ai-workflow-automation/` }],
+    tag: 'OMNICHANNEL AI',
+    spec: 'WhatsApp & Telegram automation with Supabase & LLM routing.',
+    project: { label: 'Omnichannel AI', href: `${base}projects/ai-workflow-automation/` },
   },
   'svc-auth': {
-    tag: 'SVC · WEBRTC & DRIFT',
-    spec: 'Rain P2P realtime signaling, WebRTC data/media channels & local Drift SQLite persistence across Android & Windows.',
-    tools: ['WebRTC', 'Drift', 'Riverpod', 'Melos'],
-    projects: [{ label: 'Rain P2P', href: `${base}projects/rain-p2p-messenger/` }],
+    tag: 'WEBRTC & DRIFT',
+    spec: 'Rain P2P WebRTC signaling & offline Drift SQLite storage.',
+    project: { label: 'Rain P2P', href: `${base}projects/rain-p2p-messenger/` },
   },
   'svc-aiops': {
-    tag: 'SVC · CHAOS & ANSIBLE',
-    spec: 'Chaos Mesh fault injection ledger + approval-gated Ansible remediation playbooks and alert correlation.',
-    tools: ['Chaos Mesh', 'Ansible', 'Redis', 'n8n'],
-    projects: [{ label: 'Sentinels', href: `${base}projects/sentinels/` }],
+    tag: 'CHAOS & ANSIBLE',
+    spec: 'Chaos Mesh fault injection & approval-gated Ansible remediation.',
+    project: { label: 'Sentinels', href: `${base}projects/sentinels/` },
   },
   'app-chrome': {
-    tag: 'APP · DESKTOP & WEB',
-    spec: 'Offline-first desktop operations console (531 Dart files, 98 tests) & static engineering sites.',
-    tools: ['Flutter Desktop', 'GoRouter', 'Cubit/Bloc', 'Hive'],
-    projects: [{ label: 'Brox', href: `${base}projects/brox/` }],
+    tag: 'DESKTOP & WEB',
+    spec: 'Offline-first Flutter Desktop apps & responsive web interfaces.',
+    project: { label: 'Brox', href: `${base}projects/brox/` },
   },
   'app-banner': {
-    tag: 'APP · BROX CONSOLE',
-    spec: 'Offline-first coworking & front-desk operations app: sessions, memberships, inventory, finance & audit logs.',
-    tools: ['Flutter Desktop', 'Hive', 'EasyLocalization', 'Windows'],
-    projects: [{ label: 'Brox', href: `${base}projects/brox/` }],
+    tag: 'BROX CONSOLE',
+    spec: 'Coworking & front-desk operations console with Hive storage.',
+    project: { label: 'Brox', href: `${base}projects/brox/` },
   },
   'app-card-1': {
-    tag: 'APP · RAIN P2P',
-    spec: 'Private Android & Windows peer messenger with WebRTC chat, file transfer, voice & video calls.',
-    tools: ['Flutter', 'WebRTC', 'Riverpod', 'Drift'],
-    projects: [{ label: 'Rain P2P', href: `${base}projects/rain-p2p-messenger/` }],
+    tag: 'RAIN P2P',
+    spec: 'Private Android & Windows WebRTC messenger and file transfer.',
+    project: { label: 'Rain P2P', href: `${base}projects/rain-p2p-messenger/` },
   },
   'app-card-2': {
-    tag: 'APP · CAMPUSSUIT',
-    spec: 'B.Sc. graduation project (Excellent): cross-platform campus events, grades & course enrollment app.',
-    tools: ['Flutter', 'BLoC', 'REST APIs'],
-    projects: [{ label: 'CampusSuit', href: `${base}projects/campus-suit/` }],
+    tag: 'CAMPUSSUIT',
+    spec: 'Cross-platform Flutter campus events & enrollment app.',
+    project: { label: 'CampusSuit', href: `${base}projects/campus-suit/` },
   },
   'app-card-3': {
-    tag: 'APP · SILVATOR & SHOP',
-    spec: 'Mood companion UI (Android/Windows) & So She Picks e-commerce ordering with loyalty points.',
-    tools: ['Flutter', 'Dart', 'Local Storage', 'Responsive UI'],
-    projects: [
-      { label: 'Silvator', href: `${base}projects/silvator/` },
-      { label: 'So She Picks', href: `${base}projects/so-she-picks-ecommerce/` },
-    ],
+    tag: 'SILVATOR & SHOP',
+    spec: 'Mood companion UI & So She Picks e-commerce ordering.',
+    project: { label: 'Silvator', href: `${base}projects/silvator/` },
   },
   'mon-latency': {
-    tag: 'OBS · 0.9999 AUC',
-    spec: 'Unsupervised Isolation Forest anomaly detection + LightGBM fault classifier (100% fault-type accuracy).',
-    tools: ['Isolation Forest', 'LightGBM', 'OpenTelemetry', 'Prometheus'],
-    projects: [{ label: 'Sentinels', href: `${base}projects/sentinels/` }],
+    tag: '0.9999 AUC',
+    spec: 'Isolation Forest + LightGBM fault classification (100% accuracy).',
+    project: { label: 'Sentinels', href: `${base}projects/sentinels/` },
   },
   'mon-anomaly': {
-    tag: 'OBS · 98% RCA',
-    spec: 'Alert storm correlation (8 alerts → 1 incident) + ReAct RAG over ChromaDB runbooks (< 10ms match).',
-    tools: ['Alertmanager', 'ChromaDB', 'Loki', 'Tempo'],
-    projects: [{ label: 'Sentinels', href: `${base}projects/sentinels/` }],
+    tag: '98% RCA',
+    spec: 'Alert storm correlation & RAG over ChromaDB runbooks (<10 ms).',
+    project: { label: 'Sentinels', href: `${base}projects/sentinels/` },
   },
   'mon-live': {
-    tag: 'OBS · LIVE TELEMETRY',
-    spec: 'Real-time metrics, logs & traces across 10-microservice Online Boutique & 3-node iVolve workloads.',
-    tools: ['Prometheus', 'Alertmanager', 'Grafana', 'OpenTelemetry'],
-    projects: [
-      { label: 'Sentinels', href: `${base}projects/sentinels/` },
-      { label: 'iVolve 26 Labs', href: 'https://github.com/EslamNabawy/iVolve-Tasks', external: true },
-    ],
+    tag: 'LIVE TELEMETRY',
+    spec: 'Metrics, logs & traces across Kubernetes microservices.',
+    project: { label: 'Sentinels', href: `${base}projects/sentinels/` },
   },
   'section-cut': {
-    tag: 'BLUEPRINT · 2026 CV',
-    spec: 'B.Sc. Computer Science (90.40%, Rank 9th) · NTI AIOps Track (420h) · iVolve DevOps Accelerator (26 Labs).',
-    tools: ['DevOps', 'AIOps', 'SRE', 'Flutter', 'n8n'],
-    projects: [
-      { label: 'Experience', href: `${base}experience/` },
-      { label: 'Skills', href: `${base}skills/` },
-    ],
+    tag: '2026 PROFILE',
+    spec: 'B.Sc. CS (90.40%) · NTI AIOps (420h) · iVolve DevOps (26 Labs).',
+    project: { label: 'Experience', href: `${base}experience/` },
   },
 };
 
@@ -814,48 +761,36 @@ const initialSpec = blueprintData.all;
         <strong class="bp-hud-tag" data-bp-hud-tag>{initialSpec.tag}</strong>
       </div>
 
-      <div class="bp-hud-controls">
-        <div class="bp-hud-tabs" role="group" aria-label="Filter blueprint layers">
-          <button type="button" class="bp-hud-tab is-active" data-bp-tab="all">All</button>
-          <button type="button" class="bp-hud-tab" data-bp-tab="monitoring">Mon</button>
-          <button type="button" class="bp-hud-tab" data-bp-tab="application">App</button>
-          <button type="button" class="bp-hud-tab" data-bp-tab="services">Svc</button>
-          <button type="button" class="bp-hud-tab" data-bp-tab="infrastructure">Infra</button>
-        </div>
-
-        <button
-          class="bp-hud-btn"
-          type="button"
-          data-bp-explode
-          aria-pressed="false"
-          aria-label="Separate blueprint layers"
-        >
-          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="12 2 2 7 12 12 22 7 12 2" />
-            <polyline points="2 12 12 17 22 12" />
-            <polyline points="2 17 12 22 22 17" />
-          </svg>
-          <span data-bp-explode-label>Expand</span>
-        </button>
-      </div>
+      <button
+        class="bp-hud-btn"
+        type="button"
+        data-bp-explode
+        aria-pressed="false"
+        aria-label="Separate blueprint layers"
+      >
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 12 12 17 22 12" />
+          <polyline points="2 17 12 22 22 17" />
+        </svg>
+        <span data-bp-explode-label>Expand</span>
+      </button>
     </div>
 
-    <p class="bp-hud-spec" data-bp-hud-spec>{initialSpec.spec}</p>
-
-    <div class="bp-hud-chips" data-bp-hud-chips>
-      {initialSpec.tools.map((tool) => (
-        <span class="bp-hud-chip">{tool}</span>
-      ))}
-      {initialSpec.projects.map((proj) => (
-        <a
-          class="bp-hud-project"
-          href={proj.href}
-          target={proj.external ? '_blank' : undefined}
-          rel={proj.external ? 'noopener noreferrer' : undefined}
-        >
-          {proj.label} <span aria-hidden="true">{proj.external ? '↗' : '→'}</span>
-        </a>
-      ))}
+    <div class="bp-hud-bottom">
+      <p class="bp-hud-spec" data-bp-hud-spec>{initialSpec.spec}</p>
+      <span class="bp-hud-link-slot" data-bp-hud-link>
+        {initialSpec.project && (
+          <a
+            class="bp-hud-project"
+            href={initialSpec.project.href}
+            target={initialSpec.project.external ? '_blank' : undefined}
+            rel={initialSpec.project.external ? 'noopener noreferrer' : undefined}
+          >
+            {initialSpec.project.label} <span aria-hidden="true">{initialSpec.project.external ? '↗' : '→'}</span>
+          </a>
+        )}
+      </span>
     </div>
   </div>
 </div>
@@ -1039,94 +974,53 @@ const initialSpec = blueprintData.all;
     filter: brightness(1.45) drop-shadow(0 0 5px rgba(0, 255, 200, 0.45));
   }
 
-  /* Rich Architecture Inspector HUD — fixed height so hovering/clicking never shifts layout */
+  /* Compact Architecture Inspector HUD — fixed height so hovering/clicking never shifts layout */
   .bp-hud {
     display: grid;
-    grid-template-rows: auto auto 1fr;
-    align-content: start;
-    gap: 8px;
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 6px;
     width: 100%;
     max-width: 100%;
-    height: 186px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(0, 255, 200, 0.28) transparent;
-    padding: 12px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 12px;
-    background: rgba(16, 18, 26, 0.82);
-    backdrop-filter: blur(12px);
+    height: 76px;
+    padding: 9px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background: rgba(16, 18, 26, 0.78);
+    backdrop-filter: blur(10px);
   }
 
   .bp-hud-top {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
   }
 
   .bp-hud-readout {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     min-width: 0;
   }
 
   .bp-hud-dot {
     flex: none;
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 999px;
     background: #00ffc8;
-    box-shadow: 0 0 10px rgba(0, 255, 200, 0.75);
+    box-shadow: 0 0 8px rgba(0, 255, 200, 0.7);
   }
 
   .bp-hud-tag {
     color: #00ffc8;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.66rem;
+    font-size: 0.64rem;
     font-weight: 800;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-  }
-
-  .bp-hud-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .bp-hud-tabs {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    padding: 2px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 7px;
-    background: rgba(10, 11, 15, 0.55);
-  }
-
-  .bp-hud-tab {
-    border: 0;
-    border-radius: 5px;
-    background: transparent;
-    color: #7a8aaa;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.58rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    padding: 4px 6px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background-color 150ms ease, color 150ms ease;
-  }
-
-  .bp-hud-tab:hover,
-  .bp-hud-tab.is-active {
-    background: rgba(0, 255, 200, 0.14);
-    color: #00ffc8;
+    white-space: nowrap;
   }
 
   .bp-hud-btn {
@@ -1134,14 +1028,14 @@ const initialSpec = blueprintData.all;
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    min-height: 26px;
-    padding: 4px 9px;
-    border: 1px solid rgba(0, 255, 200, 0.28);
-    border-radius: 7px;
-    background: rgba(0, 255, 200, 0.08);
+    min-height: 24px;
+    padding: 3px 8px;
+    border: 1px solid rgba(0, 255, 200, 0.25);
+    border-radius: 6px;
+    background: rgba(0, 255, 200, 0.07);
     color: #00ffc8;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.6rem;
+    font-size: 0.58rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1157,46 +1051,47 @@ const initialSpec = blueprintData.all;
     outline: none;
   }
 
-  .bp-hud-spec {
-    margin: 0;
-    color: #b5c3e0;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
-    font-size: 0.78rem;
-    line-height: 1.48;
-  }
-
-  .bp-hud-chips {
+  .bp-hud-bottom {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    align-self: start;
-    gap: 5px;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
   }
 
-  :global(.bp-hud-chip) {
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.035);
-    color: #8a9abb;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.58rem;
-    font-weight: 600;
-    padding: 2px 8px;
+  .bp-hud-spec {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    color: #9fadca;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 0.74rem;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bp-hud-link-slot {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
   }
 
   :global(.bp-hud-project) {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    border: 1px solid rgba(0, 255, 200, 0.34);
+    border: 1px solid rgba(0, 255, 200, 0.3);
     border-radius: 999px;
-    background: rgba(0, 255, 200, 0.09);
+    background: rgba(0, 255, 200, 0.08);
     color: #00ffc8 !important;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.58rem;
+    font-size: 0.56rem;
     font-weight: 800;
     padding: 2px 8px;
     text-decoration: none;
+    white-space: nowrap;
     transition: background-color 150ms ease, border-color 150ms ease;
   }
 
@@ -1421,27 +1316,6 @@ const initialSpec = blueprintData.all;
     display: none;
   }
 
-  @media (width < 560px) {
-    .bp-hud {
-      height: 224px;
-      padding: 9px 10px;
-      gap: 7px;
-    }
-
-    .bp-hud-tag {
-      font-size: 0.6rem;
-    }
-
-    .bp-hud-spec {
-      font-size: 0.74rem;
-    }
-
-    .bp-hud-tab {
-      font-size: 0.54rem;
-      padding: 3px 5px;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .bp-root,
     .bp-dr,
@@ -1484,8 +1358,7 @@ const initialSpec = blueprintData.all;
   type SpecEntry = {
     tag: string;
     spec: string;
-    tools: string[];
-    projects: { label: string; href: string; external?: boolean }[];
+    project?: { label: string; href: string; external?: boolean };
   };
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1506,14 +1379,13 @@ const initialSpec = blueprintData.all;
     const glow = root?.querySelector<SVGCircleElement>('.bp-cursor-glow');
     const hudTag = stage.querySelector<HTMLElement>('[data-bp-hud-tag]');
     const hudSpec = stage.querySelector<HTMLElement>('[data-bp-hud-spec]');
-    const hudChips = stage.querySelector<HTMLElement>('[data-bp-hud-chips]');
+    const hudLink = stage.querySelector<HTMLElement>('[data-bp-hud-link]');
     const explodeBtn = stage.querySelector<HTMLButtonElement>('[data-bp-explode]');
     const explodeLabel = stage.querySelector<HTMLElement>('[data-bp-explode-label]');
 
     const layers = Array.from(stage.querySelectorAll<SVGElement>('[data-bp-layer]'));
     const callouts = Array.from(stage.querySelectorAll<SVGElement>('[data-bp-target]'));
     const details = Array.from(stage.querySelectorAll<SVGElement>('[data-bp-detail]'));
-    const tabs = Array.from(stage.querySelectorAll<HTMLButtonElement>('[data-bp-tab]'));
 
     let pinnedKey: string | null = null;
     let pinnedLayer: string | null = null;
@@ -1524,26 +1396,20 @@ const initialSpec = blueprintData.all;
       if (!entry) return;
       if (hudTag) hudTag.textContent = entry.tag;
       if (hudSpec) hudSpec.textContent = entry.spec;
-      if (hudChips) {
-        const frag = document.createDocumentFragment();
-        entry.tools.forEach((tool) => {
-          const span = document.createElement('span');
-          span.className = 'bp-hud-chip';
-          span.textContent = tool;
-          frag.appendChild(span);
-        });
-        entry.projects.forEach((proj) => {
+      if (hudLink) {
+        if (entry.project) {
           const a = document.createElement('a');
           a.className = 'bp-hud-project';
-          a.href = proj.href;
-          if (proj.external) {
+          a.href = entry.project.href;
+          if (entry.project.external) {
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
           }
-          a.textContent = `${proj.label} ${proj.external ? '↗' : '→'}`;
-          frag.appendChild(a);
-        });
-        hudChips.replaceChildren(frag);
+          a.textContent = `${entry.project.label} ${entry.project.external ? '↗' : '→'}`;
+          hudLink.replaceChildren(a);
+        } else {
+          hudLink.replaceChildren();
+        }
       }
     };
 
@@ -1556,10 +1422,6 @@ const initialSpec = blueprintData.all;
       });
       callouts.forEach((callout) => {
         callout.classList.toggle('is-active', callout.dataset.bpTarget === activeLayer);
-      });
-      const tabKey = activeLayer ?? 'all';
-      tabs.forEach((tab) => {
-        tab.classList.toggle('is-active', tab.dataset.bpTab === tabKey);
       });
     };
 
@@ -1666,22 +1528,6 @@ const initialSpec = blueprintData.all;
         if (event.key !== 'Enter' && event.key !== ' ') return;
         event.preventDefault();
         toggleDetail(event);
-      });
-    });
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const key = tab.dataset.bpTab ?? 'all';
-        pinnedDetailEl = null;
-        details.forEach((d) => d.classList.remove('is-selected'));
-        if (key === 'all') {
-          pinnedLayer = null;
-          pinnedKey = null;
-        } else {
-          pinnedLayer = key;
-          pinnedKey = key;
-        }
-        restorePinnedOrDefault();
       });
     });
 

@@ -236,7 +236,7 @@
 .v2-hero-art--desktop .bp-root--full {
   width: auto;
   max-width: 100%;
-  max-height: calc(100svh - 245px);
+  max-height: calc(100svh - 175px);
 }
 
 .v2-hero-art--mobile {
@@ -2461,7 +2461,7 @@
   }
 
   .v2-hero-art--desktop .bp-root--full {
-    max-height: calc(100svh - 280px);
+    max-height: calc(100svh - 210px);
   }
 
   .v2-section-head h1,
