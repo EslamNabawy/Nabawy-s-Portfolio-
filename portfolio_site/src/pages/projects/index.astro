@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MeshBackground from '../../components/MeshBackground.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import ProjectsExplorer from '../../components/ProjectsExplorer.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { getPortfolioData } from '../../lib/portfolio-data';
+import '../../styles/portfolio-v2.css';
+
+const { config, projects } = await getPortfolioData();
+---
+
+<BaseLayout
+  title={`Projects | ${config.name}`}
+  description="Selected software, DevOps, AIOps, and automation projects by Eslam Tarek Nabawy."
+>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" class="v2-portfolio v2-page" tabindex="-1">
+    <MeshBackground />
+    <SiteNav />
+
+    <section class="v2-section" id="projects" aria-labelledby="projects-title">
+      <div class="v2-section-head">
+        <p class="v2-section-tag">Projects</p>
+        <h1 id="projects-title">Selected Projects</h1>
+      </div>
+
+      <ProjectsExplorer projects={projects} />
+    </section>
+
+    <ContactSection config={config} />
+    <SiteFooter />
+  </main>
+</BaseLayout>

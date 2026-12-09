@@ -25,13 +25,23 @@ const requireHtml = (html, marker, label) => {
   ['name="twitter:card" content="summary_large_image"', 'Twitter card metadata'],
   ['type="application/ld+json"', 'structured data'],
   ['class="skip-link" href="#main-content"', 'skip link'],
-  ['class="v2-nav-hire" href="#contact"', 'Hire Me contact anchor'],
+  ['class="site-nav-cta" href="#contact"', 'Get In Touch contact anchor'],
+  ['data-carousel', 'homepage project carousel'],
   ['https://drive.google.com/drive/folders/', 'required Google Drive resume URL'],
 ].forEach(([marker, label]) => requireHtml(home, marker, label));
 
 requireHtml(admin, '<meta name="robots" content="noindex, nofollow">', 'admin noindex metadata');
 
-['favicon.svg', 'robots.txt', 'site.webmanifest', 'sitemap.xml', 'projects/brox/index.html'].forEach(requireFile);
+['favicon.svg', 'robots.txt', 'site.webmanifest', 'sitemap.xml', 'projects/brox/index.html', 'projects/index.html', 'experience/index.html', 'education/index.html', 'skills/index.html'].forEach(requireFile);
+
+const requireAbsent = (html, marker, label) => {
+  if (html.includes(marker)) failures.push(`Unexpected ${label}: ${marker}`);
+};
+
+requireAbsent(home, 'Production-grade software, shown clearly', 'retired projects heading');
+requireAbsent(home, 'v2-project-grid', 'full project grid kept off the homepage');
+requireAbsent(home, 'v2-timeline', 'experience timeline kept off the homepage');
+requireAbsent(home, 'v2-more-grid', 'education grid kept off the homepage');
 
 const publicHrefPattern = /(?:href|src)="([^"#]+)"/g;
 for (const match of home.matchAll(publicHrefPattern)) {

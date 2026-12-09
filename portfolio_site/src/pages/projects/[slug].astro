@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SmartImage from '../../components/SmartImage.astro';
+import SiteNav from '../../components/SiteNav.astro';
 import ProjectHighlightIcon from '../../components/ProjectHighlightIcon.astro';
 import imageVariants from '../../lib/image-variants.json';
 import { getPortfolioData, getProjectHeroImage } from '../../lib/portfolio-data';
+import { orderProjects } from '../../lib/projects';
 import type { Project, ProjectImage, SiteConfig } from '../../lib/types';
 import '../../styles/project-detail.css';
 
@@ -11,28 +13,7 @@ import { projectDetails } from '../../lib/project-details';
 
 export async function getStaticPaths() {
   const { config, projects } = await getPortfolioData();
-  const preferredProjectOrder = [
-    'brox',
-    'spellcast',
-    'rain-p2p-messenger',
-    'campus-suit',
-    'silvator',
-    'so-she-picks-ecommerce',
-    'sentinels',
-    'fairmatch',
-    'ai-workflow-automation',
-    'devops-library',
-  ];
-  const orderedProjects = [...projects].sort((left, right) => {
-    const leftIndex = preferredProjectOrder.indexOf(left.slug);
-    const rightIndex = preferredProjectOrder.indexOf(right.slug);
-    const normalizedLeft = leftIndex === -1 ? Number.MAX_SAFE_INTEGER : leftIndex;
-    const normalizedRight = rightIndex === -1 ? Number.MAX_SAFE_INTEGER : rightIndex;
-    if (normalizedLeft !== normalizedRight) {
-      return normalizedLeft - normalizedRight;
-    }
-    return left.display_order - right.display_order;
-  });
+  const orderedProjects = orderProjects(projects);
 
   return orderedProjects.map((project, index) => ({
     params: { slug: project.slug },
@@ -205,16 +186,7 @@ const projectSchema = {
     <canvas id="pd-bg-canvas" aria-hidden="true"></canvas>
     <div class="pd-progress" id="pd-progress" aria-hidden="true"></div>
 
-    <header class="pd-header">
-      <nav class="pd-nav" aria-label="Project navigation">
-        <a class="pd-nav-logo" href={base}>eslam<em>.dev</em></a>
-        <a class="pd-nav-back" href={`${base}#projects`} aria-label="Back to all projects">
-          <span aria-hidden="true">&larr;</span>
-          All Projects
-        </a>
-        <a class="pd-nav-hire" href={`${base}#contact`}>Get In Touch</a>
-      </nav>
-    </header>
+    <SiteNav />
 
     <section class:list={['pd-hero', `pd-tint-${project.slug}`]} id="project-hero">
       <div class="pd-hero-shell">

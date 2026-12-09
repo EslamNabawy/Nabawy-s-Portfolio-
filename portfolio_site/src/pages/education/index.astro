@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MeshBackground from '../../components/MeshBackground.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import EducationGrid from '../../components/EducationGrid.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { getPortfolioData } from '../../lib/portfolio-data';
+import '../../styles/portfolio-v2.css';
+
+const { config } = await getPortfolioData();
+---
+
+<BaseLayout
+  title={`Education & Community | ${config.name}`}
+  description="Education, certifications, and community leadership of Eslam Tarek Nabawy."
+>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" class="v2-portfolio v2-page" tabindex="-1">
+    <MeshBackground />
+    <SiteNav />
+
+    <section class="v2-section" id="education" aria-labelledby="education-title">
+      <div class="v2-section-head">
+        <p class="v2-section-tag">Education &amp; Community</p>
+        <h1 id="education-title">Beyond the code</h1>
+      </div>
+
+      <EducationGrid />
+    </section>
+
+    <ContactSection config={config} />
+    <SiteFooter />
+  </main>
+</BaseLayout>

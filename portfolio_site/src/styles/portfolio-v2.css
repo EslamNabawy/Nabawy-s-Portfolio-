@@ -416,7 +416,7 @@
 .v2-hero,
 .v2-section,
 .v2-contact {
-  scroll-margin-top: 36px;
+  scroll-margin-top: 92px;
 }
 
 .v2-btn-fill:hover {
@@ -580,7 +580,8 @@
   margin-bottom: 64px;
 }
 
-.v2-section-head h2 {
+.v2-section-head h2,
+.v2-section-head h1 {
   margin-top: 14px;
   color: #fff;
   font-size: clamp(2rem, 3.5vw, 3.2rem);
@@ -2019,4 +2020,91 @@
   .v2-project-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+/* ─── Standalone pages & shared state helpers ─── */
+
+.v2-page {
+  padding-top: 68px;
+}
+
+.v2-tone-spell::before {
+  background: radial-gradient(ellipse at 45% 45%, rgba(155, 109, 255, 0.32), transparent 70%);
+}
+
+.v2-project-card[hidden],
+.v2-timeline-item[hidden] {
+  display: none;
+}
+
+.v2-project-empty-state {
+  border: 1px dashed var(--v2-border-strong);
+  border-radius: var(--v2-radius-md);
+  padding: clamp(28px, 5vw, 48px);
+  color: var(--v2-muted);
+  text-align: center;
+}
+
+.v2-project-empty-state p {
+  margin: 0;
+}
+
+/* Experience filter pills share the projects pill language. */
+.v2-timeline-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(20px, 2.5vw, 32px);
+}
+
+.v2-exp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--v2-border);
+  border-radius: 20px;
+  background: var(--v2-ink-2);
+  color: var(--v2-dim);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.v2-exp-pill:hover {
+  border-color: rgba(0, 255, 200, 0.3);
+  color: var(--v2-text);
+}
+
+.v2-exp-pill:focus-visible {
+  outline: 2px solid var(--v2-green);
+  outline-offset: 2px;
+}
+
+.v2-exp-pill[aria-selected='true'] {
+  border-color: var(--v2-green);
+  background: rgba(0, 255, 200, 0.1);
+  color: var(--v2-green);
+  box-shadow: 0 0 16px rgba(0, 255, 200, 0.15);
+}
+
+.v2-exp-pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0 5px;
+}
+
+.v2-exp-pill[aria-selected='true'] .v2-exp-pill-count {
+  background: rgba(0, 255, 200, 0.22);
 }

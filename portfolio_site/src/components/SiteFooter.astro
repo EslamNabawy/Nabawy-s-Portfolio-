@@ -1,0 +1,11 @@
+---
+interface Props {
+  note?: string;
+}
+const { note } = Astro.props;
+---
+
+<footer class="v2-footer">
+  <p>© 2026 <em>Eslam Tarek Nabawy</em></p>
+  <p>{note ?? 'Software Engineer · DevOps & AIOps · Egypt'} · <em>Built with intent</em></p>
+</footer>

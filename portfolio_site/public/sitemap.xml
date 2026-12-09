@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://eslamnabawy.github.io/Nabawy-s-Portfolio-/</loc></url>
+  <url><loc>https://eslamnabawy.github.io/Nabawy-s-Portfolio-/projects/</loc></url>
+  <url><loc>https://eslamnabawy.github.io/Nabawy-s-Portfolio-/experience/</loc></url>
+  <url><loc>https://eslamnabawy.github.io/Nabawy-s-Portfolio-/education/</loc></url>
+  <url><loc>https://eslamnabawy.github.io/Nabawy-s-Portfolio-/skills/</loc></url>
   <url><loc>https://eslamnabawy.github.io/Nabawy-s-Portfolio-/projects/sentinels/</loc></url>
   <url><loc>https://eslamnabawy.github.io/Nabawy-s-Portfolio-/projects/fairmatch/</loc></url>
   <url><loc>https://eslamnabawy.github.io/Nabawy-s-Portfolio-/projects/devops-library/</loc></url>
@@ -10,5 +14,6 @@
   <url><loc>https://eslamnabawy.github.io/Nabawy-s-Portfolio-/projects/silvator/</loc></url>
   <url><loc>https://eslamnabawy.github.io/Nabawy-s-Portfolio-/projects/ai-workflow-automation/</loc></url>
   <url><loc>https://eslamnabawy.github.io/Nabawy-s-Portfolio-/projects/so-she-picks-ecommerce/</loc></url>
+  <url><loc>https://eslamnabawy.github.io/Nabawy-s-Portfolio-/projects/spellcast/</loc></url>
   <url><loc>https://eslamnabawy.github.io/Nabawy-s-Portfolio-/lab/</loc></url>
 </urlset>

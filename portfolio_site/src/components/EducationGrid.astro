@@ -1,0 +1,43 @@
+---
+const cards = [
+  {
+    tag: 'Education',
+    title: 'Bachelor of Computer Science',
+    detail:
+      'Akhbar El-Yom Academy · Oct 2020 - Jul 2024 · Grade 90.40%, ranked 9th in class. Graduation project: CampusSuit (Excellent).',
+  },
+  {
+    tag: 'Certification',
+    title: 'AIOps Engineer Track (I021)',
+    detail:
+      'National Telecommunication Institute · 420 hours · Jul 2026 - Present. AIOps, Kubernetes observability, ML anomaly detection, SRE practices.',
+  },
+  {
+    tag: 'Community',
+    title: 'GDSC Flutter Head',
+    detail:
+      'Led the Flutter team from Oct 2022 - Oct 2023; organized workshops and supported NextGen and Google I/O Extended.',
+  },
+  {
+    tag: 'Problem Solving',
+    title: 'ICPC Core Team',
+    detail:
+      'Core team member from Jun 2020 - Oct 2023; supported contests and competitive-programming training.',
+  },
+  {
+    tag: 'Languages & Status',
+    title: 'Arabic · English',
+    detail: 'Arabic (Native) · English (Upper-Intermediate) · Military service completed.',
+  },
+];
+---
+
+<div class="v2-more-grid">
+  {cards.map((card) => (
+    <article>
+      <p>{card.tag}</p>
+      <h3>{card.title}</h3>
+      <span>{card.detail}</span>
+    </article>
+  ))}
+</div>

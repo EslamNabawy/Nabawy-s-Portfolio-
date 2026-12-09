@@ -1,0 +1,184 @@
+---
+/**
+ * Single navigation for every page. The center group keeps page links together
+ * (Skills included) and the contact CTA stays isolated on the right.
+ *
+ * Route links are marked active on the server with aria-current; on the
+ * homepage the inline script replaces that with a scroll-spy state for
+ * Home / Projects / Contact.
+ */
+import '../styles/site-nav.css';
+
+const rawBase = import.meta.env.BASE_URL || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
+const path = Astro.url.pathname;
+const relativePath = (path.startsWith(base) ? path.slice(base.length) : path)
+  .replace(/^\/+/, '')
+  .replace(/index\.html$/, '')
+  .replace(/\/+$/, '');
+
+const isHome = relativePath === '';
+const isProjects = relativePath === 'projects' || relativePath.startsWith('projects/');
+const isExperience = relativePath === 'experience';
+const isEducation = relativePath === 'education';
+const isSkills = relativePath === 'skills';
+
+const links = [
+  {
+    id: 'home',
+    label: 'Home',
+    href: isHome ? '#hero' : base,
+    active: isHome,
+    spy: isHome ? 'hero' : undefined,
+  },
+  {
+    id: 'projects',
+    label: 'Projects',
+    href: isHome ? '#projects' : `${base}projects/`,
+    active: isProjects,
+    spy: isHome ? 'projects' : undefined,
+  },
+  {
+    id: 'experience',
+    label: 'Experience',
+    href: `${base}experience/`,
+    active: isExperience,
+  },
+  {
+    id: 'education',
+    label: 'Education',
+    href: `${base}education/`,
+    active: isEducation,
+  },
+  {
+    id: 'skills',
+    label: 'Skills',
+    href: `${base}skills/`,
+    active: isSkills,
+  },
+  {
+    id: 'contact',
+    label: 'Contact',
+    href: isHome ? '#contact' : `${base}#contact`,
+    active: false,
+    spy: isHome ? 'contact' : undefined,
+  },
+];
+
+const contactHref = isHome ? '#contact' : `${base}#contact`;
+---
+
+<header class="site-nav" data-site-nav>
+  <a class="site-nav-logo" href={base} aria-label="Eslam.dev — home">eslam<em>.dev</em></a>
+
+  <button
+    class="site-nav-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="site-nav-links"
+    aria-label="Open navigation"
+  >
+    <span class="site-nav-toggle-bar" aria-hidden="true"></span>
+    <span class="site-nav-toggle-bar" aria-hidden="true"></span>
+    <span class="site-nav-toggle-bar" aria-hidden="true"></span>
+  </button>
+
+  <nav class="site-nav-links" id="site-nav-links" aria-label="Primary navigation">
+    {links.map((link) => (
+      <a
+        class:list={['site-nav-link', link.id === 'contact' && 'site-nav-link--contact']}
+        href={link.href}
+        aria-current={link.active ? 'location' : undefined}
+        data-spy={link.spy}
+      >
+        {link.label}
+      </a>
+    ))}
+  </nav>
+
+  <a class="site-nav-cta" href={contactHref}>Get In Touch</a>
+</header>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-site-nav]');
+  const toggle = nav?.querySelector<HTMLButtonElement>('.site-nav-toggle');
+  const links = nav?.querySelector<HTMLElement>('#site-nav-links');
+
+  if (nav && toggle && links && nav.dataset.ready !== 'true') {
+    nav.dataset.ready = 'true';
+
+    const setOpen = (open: boolean) => {
+      nav.dataset.open = String(open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    };
+
+    toggle.addEventListener('click', () => setOpen(nav.dataset.open !== 'true'));
+    links.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('click', (event) => {
+      if (nav.dataset.open === 'true' && !nav.contains(event.target as Node)) setOpen(false);
+    });
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.dataset.open === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    window.addEventListener(
+      'scroll',
+      () => nav.toggleAttribute('data-scrolled', window.scrollY > 12),
+      { passive: true },
+    );
+    nav.toggleAttribute('data-scrolled', window.scrollY > 12);
+  }
+
+  // Scroll-spy only applies on the homepage, where Home / Projects / Contact
+  // point at sections instead of routes.
+  const spyLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.site-nav-link[data-spy]'));
+  if (spyLinks.length > 0) {
+    const sections = spyLinks
+      .map((link) => document.getElementById(link.dataset.spy ?? ''))
+      .filter((section): section is HTMLElement => section !== null);
+
+    const setActive = (id: string) => {
+      spyLinks.forEach((link) => {
+        if (link.dataset.spy === id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    // One source of truth: the section crossing a band just below the navbar.
+    // The observer only nudges a recalculation, so jumps and fast scrolls can
+    // never leave a stale section highlighted.
+    const syncFromScroll = () => {
+      const marker = window.innerHeight * 0.32;
+      let current = sections[0];
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= marker) current = section;
+      });
+      if (current) setActive(current.id);
+    };
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        ticking = false;
+        syncFromScroll();
+      });
+    };
+
+    const observer = new IntersectionObserver(syncFromScroll, {
+      rootMargin: '-20% 0px -55% 0px',
+      threshold: 0,
+    });
+
+    sections.forEach((section) => observer.observe(section));
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    syncFromScroll();
+  }
+</script>

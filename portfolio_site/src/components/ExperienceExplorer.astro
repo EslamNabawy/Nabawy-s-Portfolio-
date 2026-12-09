@@ -1,0 +1,138 @@
+---
+import { timelineRoles } from '../lib/timeline-roles';
+
+const filters = [
+  { id: 'all', label: 'All Roles' },
+  { id: 'engineering', label: 'Engineering' },
+  { id: 'teaching', label: 'Teaching' },
+  { id: 'community', label: 'Leadership' },
+];
+
+const countFor = (category: string) =>
+  category === 'all' ? timelineRoles.length : timelineRoles.filter((role) => role.category === category).length;
+---
+
+<div class="v2-timeline-filters" role="tablist" aria-label="Filter experience by domain">
+  {filters.map((filter, index) => (
+    <button
+      type="button"
+      class="v2-exp-pill"
+      role="tab"
+      aria-selected={index === 0 ? 'true' : 'false'}
+      data-exp-filter={filter.id}
+    >
+      <span>{filter.label}</span>
+      <span class="v2-exp-pill-count">{countFor(filter.id)}</span>
+    </button>
+  ))}
+</div>
+
+<div class="v2-timeline" role="region" aria-label="Career and Leadership Timeline">
+  {timelineRoles.map((role) => (
+    <article class="v2-timeline-item" data-exp-category={role.category}>
+      <div class="v2-timeline-left">
+        <span class="v2-timeline-category">{role.categoryLabel}</span>
+        <span class="v2-timeline-period">{role.period}</span>
+        <small class="v2-timeline-location">{role.location}</small>
+      </div>
+      <div class="v2-timeline-content">
+        <div class="v2-timeline-header">
+          <div>
+            <h3>{role.title}</h3>
+            <p class="v2-timeline-org">{role.organization}</p>
+          </div>
+          <div class="v2-timeline-badges">
+            <span class="v2-timeline-status">{role.statusLabel}</span>
+            <span class="v2-timeline-metric">{role.metricsBadge}</span>
+          </div>
+        </div>
+        <p class="v2-timeline-summary">{role.summary}</p>
+
+        <button
+          type="button"
+          class="v2-timeline-toggle"
+          aria-expanded="false"
+          aria-controls={`exp-drawer-${role.id}`}
+        >
+          <span class="v2-toggle-text">Show Details &amp; Stack</span>
+          <svg class="v2-toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <div class="v2-timeline-drawer" id={`exp-drawer-${role.id}`} hidden>
+          <div class="v2-drawer-inner">
+            <div class="v2-drawer-section">
+              <span class="v2-drawer-title">Key Responsibilities &amp; Delivery</span>
+              <ul class="v2-drawer-list">
+                {role.highlights.map((highlight) => (
+                  <li>{highlight}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="v2-drawer-section">
+              <span class="v2-drawer-title">Technologies &amp; Tools</span>
+              <div class="v2-drawer-tags">
+                {role.techStack.map((tech) => (
+                  <span class="v2-drawer-tag">{tech}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
+
+<script>
+  const setupExperience = () => {
+    const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-exp-filter]'));
+    const items = Array.from(document.querySelectorAll<HTMLElement>('.v2-timeline-item'));
+    if (pills.length === 0 || items.length === 0) return;
+
+    const apply = (category: string) => {
+      items.forEach((item) => {
+        item.hidden = category !== 'all' && item.dataset.expCategory !== category;
+      });
+      pills.forEach((pill) => {
+        const active = pill.dataset.expFilter === category;
+        pill.setAttribute('aria-selected', String(active));
+        pill.tabIndex = active ? 0 : -1;
+      });
+    };
+
+    pills.forEach((pill, index) => {
+      pill.addEventListener('click', () => apply(pill.dataset.expFilter ?? 'all'));
+      pill.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        const nextIndex =
+          event.key === 'ArrowRight' ? (index + 1) % pills.length : (index - 1 + pills.length) % pills.length;
+        pills[nextIndex].focus();
+        apply(pills[nextIndex].dataset.expFilter ?? 'all');
+      });
+      pill.tabIndex = index === 0 ? 0 : -1;
+    });
+
+    apply('all');
+
+    document.querySelectorAll<HTMLButtonElement>('.v2-timeline-toggle').forEach((toggle) => {
+      if (toggle.dataset.ready === 'true') return;
+      toggle.dataset.ready = 'true';
+
+      toggle.addEventListener('click', () => {
+        const drawer = document.getElementById(toggle.getAttribute('aria-controls') ?? '');
+        if (!drawer) return;
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        drawer.hidden = expanded;
+        const label = toggle.querySelector('.v2-toggle-text');
+        if (label) label.textContent = expanded ? 'Show Details & Stack' : 'Hide Details & Stack';
+      });
+    });
+  };
+
+  setupExperience();
+  document.addEventListener('astro:page-load', setupExperience);
+</script>

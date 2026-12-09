@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MeshBackground from '../../components/MeshBackground.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import ExperienceExplorer from '../../components/ExperienceExplorer.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { getPortfolioData } from '../../lib/portfolio-data';
+import '../../styles/portfolio-v2.css';
+
+const { config } = await getPortfolioData();
+---
+
+<BaseLayout
+  title={`Experience | ${config.name}`}
+  description="Engineering, AIOps training, teaching, and community leadership experience of Eslam Tarek Nabawy."
+>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" class="v2-portfolio v2-page" tabindex="-1">
+    <MeshBackground />
+    <SiteNav />
+
+    <section class="v2-section v2-experience" id="experience" aria-labelledby="experience-title">
+      <div class="v2-section-head">
+        <p class="v2-section-tag">Experience, Training &amp; Leadership</p>
+        <h1 id="experience-title">Where the work happened</h1>
+        <span>AIOps training, freelance delivery, teaching, mentoring, and community leadership that back the engineering.</span>
+      </div>
+
+      <ExperienceExplorer />
+    </section>
+
+    <ContactSection config={config} />
+    <SiteFooter />
+  </main>
+</BaseLayout>

@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MeshBackground from '../components/MeshBackground.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { getPortfolioData } from '../lib/portfolio-data';
 import '../styles/portfolio-v2.css';
 import '../styles/skills-page.css';
@@ -55,22 +57,7 @@ const skillGroups = skills.length > 0 ? skills : fallbackSkills;
   <a class="skip-link" href="#skills-content">Skip to skills</a>
   <main id="skills-content" class="v2-portfolio skills-page" tabindex="-1">
     <MeshBackground />
-    <header class="v2-header">
-      <nav class="v2-nav" aria-label="Primary navigation">
-        <a class="v2-nav-logo" href={base}>eslam<em>.dev</em></a>
-        <button class="v2-nav-toggle" type="button" aria-expanded="false" aria-controls="skills-nav-links" aria-label="Open navigation">
-          <span aria-hidden="true">Menu</span><span class="sr-only">Toggle navigation</span>
-        </button>
-        <div class="v2-nav-links" id="skills-nav-links">
-          <a href={base}>Home</a>
-          <a href={`${base}#projects`}>Projects</a>
-          <a href={`${base}#experience`}>Experience</a>
-          <a href={`${base}#contact`}>Contact</a>
-        </div>
-        <a class="v2-nav-skills" href={`${base}skills/`} aria-current="page">Skills</a>
-        {config.email && <a class="v2-nav-hire" href={`${base}#contact`}>Get In Touch</a>}
-      </nav>
-    </header>
+    <SiteNav />
 
     <section class="skills-page-hero" aria-labelledby="skills-title">
       <div class="skills-page-kicker"><span></span> Capability map / 2026</div>
@@ -114,28 +101,6 @@ const skillGroups = skills.length > 0 ? skills : fallbackSkills;
       <a class="v2-btn v2-btn-fill" href={`${base}#projects`}>See the work <span aria-hidden="true">↗</span></a>
     </section>
 
-    <footer class="v2-footer">
-      <p>© 2026 <em>Eslam Tarek Nabawy</em></p>
-      <p>Software Engineer · DevOps &amp; AIOps · Egypt · <em>Built with intent</em></p>
-    </footer>
+    <SiteFooter />
   </main>
 </BaseLayout>
-
-<script>
-  const nav = document.querySelector('.skills-page .v2-nav') as HTMLElement | null;
-  const toggle = document.querySelector('.skills-page .v2-nav-toggle') as HTMLButtonElement | null;
-  const links = document.querySelector('#skills-nav-links') as HTMLElement | null;
-  if (nav && toggle && links) {
-    nav.dataset.ready = 'true';
-    const setOpen = (open: boolean) => {
-      nav.dataset.open = String(open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    };
-    toggle.addEventListener('click', () => setOpen(nav.dataset.open !== 'true'));
-    links.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
-    window.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') setOpen(false);
-    });
-  }
-</script>

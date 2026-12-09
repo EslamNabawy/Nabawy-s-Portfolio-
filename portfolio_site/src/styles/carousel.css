@@ -1,0 +1,308 @@
+/* Homepage project carousel. Reuses the v2 card typography and tone palette. */
+
+.v2-carousel {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.v2-carousel-viewport {
+  overflow: hidden;
+  border: 1px solid var(--v2-border);
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 55%),
+    var(--v2-ink-2);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.2);
+  touch-action: pan-y;
+}
+
+.v2-carousel-viewport:focus-visible {
+  border-color: rgba(0, 255, 200, 0.5);
+  outline: 2px solid rgba(0, 255, 200, 0.35);
+  outline-offset: 3px;
+}
+
+.v2-carousel-track {
+  display: flex;
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.v2-carousel-slide {
+  min-width: 100%;
+  flex: 0 0 100%;
+}
+
+.v2-slide-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  min-height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.v2-slide-media {
+  position: relative;
+  min-height: 330px;
+  overflow: hidden;
+  border-right: 1px solid var(--v2-border);
+  background: #0b0f17;
+}
+
+.v2-slide-media::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: 0.35;
+  pointer-events: none;
+  content: '';
+}
+
+.v2-slide-card:hover .v2-slide-media::before {
+  opacity: 0.6;
+}
+
+.v2-slide-media .v2-slide-image,
+.v2-slide-media img {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.v2-slide-card:hover .v2-slide-media img {
+  transform: scale(1.025);
+}
+
+.v2-slide-empty {
+  display: grid;
+  height: 100%;
+  min-height: 330px;
+  place-items: center;
+  color: var(--v2-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.v2-slide-index {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(8, 10, 15, 0.72);
+  padding: 5px 11px;
+  color: #e4eaf6;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(10px);
+}
+
+.v2-slide-index i {
+  color: var(--v2-muted);
+  font-style: normal;
+}
+
+.v2-slide-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: clamp(24px, 3.6vw, 44px);
+}
+
+.v2-slide-body h3 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.v2-slide-summary {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--v2-muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.v2-slide-body .v2-project-cta {
+  margin-top: 4px;
+}
+
+.v2-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.v2-carousel-btn {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--v2-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--v2-text);
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.v2-carousel-btn:hover,
+.v2-carousel-btn:focus-visible {
+  border-color: rgba(0, 255, 200, 0.45);
+  background: rgba(0, 255, 200, 0.08);
+  color: var(--v2-green);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.v2-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.v2-carousel-dot {
+  width: 7px;
+  height: 7px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    width 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease;
+}
+
+.v2-carousel-dot:hover,
+.v2-carousel-dot:focus-visible {
+  background: rgba(0, 255, 200, 0.55);
+  outline: none;
+}
+
+.v2-carousel-dot[aria-selected='true'] {
+  width: 22px;
+  background: var(--v2-green);
+  box-shadow: 0 0 10px rgba(0, 255, 200, 0.45);
+}
+
+.v2-carousel-count {
+  min-width: 74px;
+  color: var(--v2-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+.v2-carousel-foot {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.v2-carousel-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(0, 255, 200, 0.35);
+  color: var(--v2-green);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding-bottom: 4px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: border-color 180ms ease;
+}
+
+.v2-carousel-all span {
+  transition: transform 180ms ease;
+}
+
+.v2-carousel-all:hover,
+.v2-carousel-all:focus-visible {
+  border-color: var(--v2-green);
+  outline: none;
+}
+
+.v2-carousel-all:hover span {
+  transform: translateX(3px);
+}
+
+@media (width < 820px) {
+  .v2-slide-card {
+    grid-template-columns: 1fr;
+  }
+
+  .v2-slide-media {
+    min-height: 230px;
+    border-right: 0;
+    border-bottom: 1px solid var(--v2-border);
+  }
+
+  .v2-slide-empty {
+    min-height: 230px;
+  }
+
+  .v2-slide-body {
+    padding: 24px;
+  }
+}
+
+@media (width < 560px) {
+  .v2-carousel-controls {
+    gap: 10px;
+  }
+
+  .v2-carousel-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .v2-carousel-dots {
+    gap: 5px;
+  }
+
+  .v2-carousel-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .v2-carousel-dot[aria-selected='true'] {
+    width: 16px;
+  }
+
+  .v2-carousel-count {
+    min-width: 60px;
+    font-size: 0.62rem;
+  }
+}

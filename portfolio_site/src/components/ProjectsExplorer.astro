@@ -1,0 +1,144 @@
+---
+import SmartImage from './SmartImage.astro';
+import { getProjectCardImage } from '../lib/portfolio-data';
+import { orderProjects, projectCategory, projectTone } from '../lib/projects';
+import { projectDetails } from '../lib/project-details';
+import type { Project } from '../lib/types';
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const orderedProjects = orderProjects(projects);
+const countFor = (category: string) =>
+  category === 'all'
+    ? orderedProjects.length
+    : orderedProjects.filter((project) => projectCategory(project.slug) === category).length;
+
+const filters = [
+  { id: 'all', label: 'All Work' },
+  { id: 'devops-aiops', label: 'DevOps & AIOps' },
+  { id: 'cross-platform', label: 'Cross-Platform' },
+  { id: 'ai-automation', label: 'AI & Automation' },
+  { id: 'systems-web', label: 'Systems & Web' },
+];
+---
+
+<div class="v2-filter-bar" role="tablist" aria-label="Filter projects by domain">
+  {filters.map((filter, index) => (
+    <button
+      type="button"
+      class="v2-filter-pill"
+      role="tab"
+      aria-selected={index === 0 ? 'true' : 'false'}
+      data-filter={filter.id}
+    >
+      <span>{filter.label}</span>
+      <span class="v2-filter-pill-count">{countFor(filter.id)}</span>
+    </button>
+  ))}
+</div>
+
+<div class="v2-project-grid" data-project-grid>
+  {orderedProjects.map((project, index) => {
+    const image = getProjectCardImage(project);
+    const detail = projectDetails[project.slug];
+    const href = `${base}projects/${project.slug}/`;
+    const isPrimary = ['sentinels', 'fairmatch', 'ai-workflow-automation', 'brox'].includes(project.slug);
+
+    return (
+      <article
+        class:list={['v2-project-card', isPrimary && 'v2-project-card-primary']}
+        data-category={projectCategory(project.slug)}
+      >
+        <a href={href} aria-label={`View ${project.title} case study`}>
+          <div class:list={['v2-project-media', `v2-tone-${projectTone(project.slug)}`]}>
+            {image ? (
+              <SmartImage
+                src={image}
+                alt={`${project.title} screenshot mockup`}
+                sizes="(min-width: 1280px) 30vw, (min-width: 700px) 45vw, 92vw"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                fetchpriority={index === 0 ? 'high' : 'auto'}
+              />
+            ) : (
+              <div class="v2-project-empty">Preview pending</div>
+            )}
+          </div>
+          <div class="v2-project-body">
+            <div class="v2-project-meta">
+              <span>{detail?.category ?? 'Software Product'}</span>
+              {detail?.timeline && <small>{detail.timeline}</small>}
+            </div>
+            <h3>{project.title}</h3>
+            <p class="v2-project-role">{project.role ?? 'Software Engineer'}</p>
+            <p class="v2-project-description">{project.short_description ?? project.description}</p>
+            <div class="v2-project-stack">
+              {project.tech_stack.slice(0, 4).map((item) => (
+                <span class="v2-tech-tag">{item}</span>
+              ))}
+              {project.tech_stack.length > 4 && (
+                <span class="v2-tech-tag v2-tech-more" title={project.tech_stack.slice(4).join(', ')}>
+                  +{project.tech_stack.length - 4}
+                </span>
+              )}
+            </div>
+            <span class="v2-project-cta">View case study<i aria-hidden="true">&#8594;</i></span>
+          </div>
+        </a>
+      </article>
+    );
+  })}
+</div>
+
+<div class="v2-project-empty-state" data-project-empty hidden>
+  <p>No projects in this category yet.</p>
+</div>
+
+<script>
+  const setupProjectFilters = () => {
+    const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.v2-filter-pill'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.v2-project-card'));
+    const emptyState = document.querySelector<HTMLElement>('[data-project-empty]');
+    if (pills.length === 0 || cards.length === 0) return;
+
+    const apply = (category: string) => {
+      let visible = 0;
+      cards.forEach((card) => {
+        const match = category === 'all' || card.dataset.category === category;
+        card.hidden = !match;
+        if (match) visible += 1;
+      });
+
+      pills.forEach((pill) => {
+        const active = pill.dataset.filter === category;
+        pill.setAttribute('aria-selected', String(active));
+        pill.tabIndex = active ? 0 : -1;
+      });
+
+      if (emptyState) emptyState.hidden = visible !== 0;
+    };
+
+    pills.forEach((pill, index) => {
+      pill.addEventListener('click', () => apply(pill.dataset.filter ?? 'all'));
+      pill.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        const nextIndex =
+          event.key === 'ArrowRight' ? (index + 1) % pills.length : (index - 1 + pills.length) % pills.length;
+        pills[nextIndex].focus();
+        apply(pills[nextIndex].dataset.filter ?? 'all');
+      });
+      pill.tabIndex = index === 0 ? 0 : -1;
+    });
+
+    apply(pills.find((pill) => pill.getAttribute('aria-selected') === 'true')?.dataset.filter ?? 'all');
+  };
+
+  setupProjectFilters();
+  document.addEventListener('astro:page-load', setupProjectFilters);
+</script>

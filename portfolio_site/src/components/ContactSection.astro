@@ -1,0 +1,61 @@
+---
+import type { SiteConfig } from '../lib/types';
+
+interface Props {
+  config: SiteConfig;
+}
+
+const { config } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const resumeHref = config.resume_url ?? `${base}Eslam's%20Resume.pdf`;
+
+const phoneHref = config.phone ? `tel:${config.phone.replace(/[^\d+]/g, '')}` : null;
+const contactActions = [
+  { label: 'Email', href: config.email ? `mailto:${config.email}` : null, icon: 'mail' },
+  {
+    label: 'Resume',
+    href: resumeHref,
+    icon: 'file',
+    download: /^https?:\/\//i.test(resumeHref) ? undefined : 'Eslam Tarek Nabawy Resume.pdf',
+    target: /^https?:\/\//i.test(resumeHref) ? '_blank' : undefined,
+    rel: /^https?:\/\//i.test(resumeHref) ? 'noopener noreferrer' : undefined,
+  },
+  { label: 'Phone', href: phoneHref, icon: 'phone' },
+  { label: 'GitHub', href: config.github_url, icon: 'github' },
+  { label: 'LinkedIn', href: config.linkedin_url, icon: 'linkedin' },
+].filter((item) => item.href) as {
+  label: string;
+  href: string;
+  icon: string;
+  download?: string;
+  target?: string;
+  rel?: string;
+}[];
+---
+
+<section class="v2-contact" id="contact">
+  <div class="v2-contact-glow"></div>
+  <div class="v2-contact-inner">
+    <p class="v2-section-tag">Get In Touch</p>
+    <h2>Let's build <em>something useful</em></h2>
+    <span>Open to software engineering, DevOps, and AIOps roles, freelance builds, and practical automation work across Kubernetes, CI/CD, observability, and n8n.</span>
+    <p class="v2-contact-availability"><strong>Based in Egypt</strong><span>Available for thoughtful engineering and operations conversations.</span></p>
+    <div class="v2-contact-links">
+      {contactActions.map((item) => (
+        <a
+          class:list={['v2-contact-link', item.label === 'Email' && 'v2-contact-link-primary']}
+          href={item.href}
+          download={item.download}
+          target={item.target}
+          rel={item.rel}
+          aria-label={`${item.label}${item.label === 'Resume' ? ' from Google Drive' : ''}`}
+        >
+          <span>{item.icon}</span>
+          {item.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

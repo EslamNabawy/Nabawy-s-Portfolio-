@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroBlueprint from '../components/HeroBlueprint.astro';
-import SmartImage from '../components/SmartImage.astro';
 import MeshBackground from '../components/MeshBackground.astro';
-import { projectDetails } from '../lib/project-details';
-import { getPortfolioData, getProjectCardImage } from '../lib/portfolio-data';
-import type { Project } from '../lib/types';
+import SiteNav from '../components/SiteNav.astro';
+import ProjectCarousel from '../components/ProjectCarousel.astro';
+import ContactSection from '../components/ContactSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getPortfolioData } from '../lib/portfolio-data';
 import '../styles/portfolio-v2.css';
 
 const { config, projects } = await getPortfolioData();
@@ -13,176 +14,6 @@ const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 const resumeHref = config.resume_url ?? `${base}Eslam's%20Resume.pdf`;
-
-const phoneHref = config.phone ? `tel:${config.phone.replace(/[^\d+]/g, '')}` : null;
-const contactActions = [
-  { label: 'Email', href: config.email ? `mailto:${config.email}` : null, icon: 'mail' },
-  {
-    label: 'Resume',
-    href: resumeHref,
-    icon: 'file',
-    download: /^https?:\/\//i.test(resumeHref) ? undefined : 'Eslam Tarek Nabawy Resume.pdf',
-    target: /^https?:\/\//i.test(resumeHref) ? '_blank' : undefined,
-    rel: /^https?:\/\//i.test(resumeHref) ? 'noopener noreferrer' : undefined,
-  },
-  { label: 'Phone', href: phoneHref, icon: 'phone' },
-  { label: 'GitHub', href: config.github_url, icon: 'github' },
-  { label: 'LinkedIn', href: config.linkedin_url, icon: 'linkedin' },
-].filter((item) => item.href) as {
-  label: string;
-  href: string;
-  icon: string;
-  download?: string;
-  target?: string;
-  rel?: string;
-}[];
-
-const preferredProjectOrder = [
-  'brox',
-  'rain-p2p-messenger',
-  'campus-suit',
-  'silvator',
-  'so-she-picks-ecommerce',
-  'sentinels',
-  'fairmatch',
-  'ai-workflow-automation',
-  'devops-library',
-];
-
-const orderedProjects = [...projects].sort((left, right) => {
-  const leftIndex = preferredProjectOrder.indexOf(left.slug);
-  const rightIndex = preferredProjectOrder.indexOf(right.slug);
-  const normalizedLeft = leftIndex === -1 ? Number.MAX_SAFE_INTEGER : leftIndex;
-  const normalizedRight = rightIndex === -1 ? Number.MAX_SAFE_INTEGER : rightIndex;
-  if (normalizedLeft !== normalizedRight) {
-    return normalizedLeft - normalizedRight;
-  }
-  return left.display_order - right.display_order;
-});
-
-const projectTone = (project: Project) =>
-  ({
-    'sentinels': 'aiops',
-    fairmatch: 'fairmatch',
-    'devops-library': 'devops',
-    brox: 'brox',
-    'rain-p2p-messenger': 'rain',
-    'campus-suit': 'campus',
-    silvator: 'silvator',
-    'ai-workflow-automation': 'ai',
-    'so-she-picks-ecommerce': 'shop',
-  })[project.slug] ?? 'default';
-
-const projectMeta = (project: Project) =>
-  projectDetails[project.slug]?.category ?? 'Software Product';
-
-// Every project carried the same updated_at, so every card showed the same
-// month. The project page already states a real timeline; reuse it.
-const projectTimeline = (project: Project) => projectDetails[project.slug]?.timeline ?? null;
-
-const projectCategory = (slug: string) => {
-  if (['brox', 'rain-p2p-messenger', 'silvator'].includes(slug)) return 'cross-platform';
-  if (['ai-workflow-automation', 'fairmatch'].includes(slug)) return 'ai-automation';
-  if (['sentinels', 'devops-library'].includes(slug)) return 'devops-aiops';
-  return 'systems-web';
-};
-
-const timelineRoles = [
-  {
-    id: 'nti-aiops-track',
-    category: 'engineering',
-    categoryLabel: 'AIOps Training & Certification',
-    title: 'AIOps Engineer Track (I021)',
-    organization: 'National Telecommunication Institute (NTI)',
-    period: 'Jul 2026 — Present',
-    location: '420 hours · Egypt',
-    statusLabel: 'In Progress',
-    summary: 'Completing the 420-hour NTI AIOps Engineer Track while building an AIOps capstone that injects Kubernetes faults, collects resulting telemetry, and evaluates AI-generated root cause analysis against known ground truth.',
-    highlights: [
-      'AIOps platforms, Kubernetes and cloud observability, ML-based anomaly detection, and SRE practices.',
-      'Capstone pipeline: fault injection, alert correlation, AI-driven investigation, and scored RCA evaluation.',
-      'Runs the cluster, observability stack, and self-hosted Ollama models on a single WSL2 machine.',
-      'Also covers communication, leadership, presentation, and project management modules.'
-    ],
-    techStack: ['Kubernetes', 'Docker', 'WSL2', 'Prometheus', 'Grafana', 'Python', 'Ollama', 'Chaos Engineering'],
-    metricsBadge: '🛰 420-hour AIOps track'
-  },
-  {
-    id: 'freelance-software-developer',
-    category: 'engineering',
-    categoryLabel: 'Engineering & Delivery',
-    title: 'Freelance Software Developer',
-    organization: 'Self-Employed / Client Work',
-    period: 'Nov 2022 — Present',
-    location: 'Remote · 6th October City, Egypt',
-    statusLabel: 'Active',
-    summary: 'Designing, engineering, and shipping production-grade cross-platform Flutter applications, local storage engines, and automated AI backend workflows for client products.',
-    highlights: [
-      'Built and shipped 6+ desktop & mobile applications (Brox, Rain P2P, Silvator, So She Picks).',
-      'Engineered offline-first architecture using Hive and Drift SQLite engines with role-gated admin workflows.',
-      'Constructed automated AI backend pipelines with n8n, Supabase conversation memory, and safety gates.',
-      'Managed end-to-end client release cycles, version packaging, and GitHub Actions CI/CD deployment workflows.'
-    ],
-    techStack: ['Flutter', 'Dart', 'BLoC', 'Riverpod', 'Hive', 'Drift', 'n8n', 'Supabase', 'GitHub Actions'],
-    metricsBadge: '⚡ 6+ Production Products Shipped'
-  },
-  {
-    id: 'programming-instructor',
-    category: 'teaching',
-    categoryLabel: 'Teaching & Mentoring',
-    title: 'Programming Instructor',
-    organization: 'Private Coaching & Academic Mentoring',
-    period: 'Feb 2022 — Present',
-    location: '6th October City, Egypt',
-    statusLabel: 'Active Mentor',
-    summary: 'Designing structured computer science curricula for university and school students covering fundamentals, object-oriented design, data structures, algorithms, and mobile development.',
-    highlights: [
-      'Authored hands-on training modules in C++, Python, Dart, and object-oriented architecture patterns.',
-      'Conducted weekly live code reviews, debugging workshops, and algorithm problem-solving sessions.',
-      'Guided student capstone projects from software requirement specs to working mobile prototypes.'
-    ],
-    techStack: ['C++', 'Python', 'Dart', 'OOP', 'Data Structures', 'Algorithms', 'Software Design'],
-    metricsBadge: '🎓 50+ Students Mentored'
-  },
-  {
-    id: 'gdsc-flutter-head',
-    category: 'community',
-    categoryLabel: 'Tech Leadership',
-    title: 'Flutter Head — Google Developer Student Club',
-    organization: 'GDSC (Google Developer Student Club)',
-    period: 'Oct 2022 — Oct 2023',
-    location: 'Akhbar El-Yom Academy',
-    statusLabel: 'Completed Term',
-    summary: 'Led the Flutter engineering track, organizing technical workshops, mentoring student developers, and co-hosting regional Google tech community events.',
-    highlights: [
-      'Organized and delivered a 6-week Flutter bootcamp covering UI primitives, state management, and API consumption.',
-      'Co-organized regional tech community events including Google I/O Extended and NextGen developer meetups.',
-      'Established student peer-review groups that built 4 open-source community app projects.'
-    ],
-    techStack: ['Flutter', 'Dart', 'Technical Mentoring', 'Public Speaking', 'Community Leadership'],
-    metricsBadge: '🚀 80+ Campus Developers Trained'
-  },
-  {
-    id: 'icpc-core-team',
-    category: 'community',
-    categoryLabel: 'Competitive Programming',
-    title: 'ICPC Core Team Member',
-    organization: 'International Collegiate Programming Contest',
-    period: 'Jun 2020 — Oct 2023',
-    location: 'Akhbar El-Yom Academy',
-    statusLabel: 'Completed Term',
-    summary: 'Competed in algorithmic problem-solving contests while training university peers in graph theory, dynamic programming, and data structures.',
-    highlights: [
-      'Solved 300+ algorithmic problems across Codeforces, LeetCode, and competitive platforms.',
-      'Organized mock problem-solving contests and taught graph traversal, greedy algorithms, and data structure optimizations.',
-      'Helped prepare student teams for the Egyptian Collegiate Programming Contest (ECPC) qualifications.'
-    ],
-    techStack: ['C++', 'Algorithms', 'Graph Theory', 'Dynamic Programming', 'Competitive Math'],
-    metricsBadge: '🏆 300+ Algorithmic Problems Solved'
-  }
-];
-
-const icon = (name: string) => name;
 ---
 
 <BaseLayout title={`${config.name} | Portfolio`} description={config.headline}>
@@ -191,31 +22,7 @@ const icon = (name: string) => name;
     <MeshBackground />
     <div class="v2-progress" id="v2-progress" aria-hidden="true"></div>
 
-    <header class="v2-header">
-      <nav class="v2-nav" aria-label="Primary navigation">
-        <a class="v2-nav-logo" href={base}>eslam<em>.dev</em></a>
-        <button
-          class="v2-nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="primary-links"
-          aria-label="Open navigation"
-        >
-          <span aria-hidden="true">Menu</span>
-          <span class="sr-only">Toggle navigation</span>
-        </button>
-        <div class="v2-nav-links" id="primary-links">
-          <a href="#hero">Home</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <a class="v2-nav-skills" href={`${base}skills/`}>Skills</a>
-        {config.email && (
-          <a class="v2-nav-hire" href="#contact">Get In Touch</a>
-        )}
-      </nav>
-    </header>
+    <SiteNav />
 
     <section class="v2-hero" id="hero">
       <div class="v2-hero-inner">
@@ -266,395 +73,47 @@ const icon = (name: string) => name;
       </div>
     </section>
 
-    <script>
-      const setupBlueprintControls = () => {
-        document.querySelectorAll<HTMLButtonElement>('[data-blueprint-toggle]').forEach((control) => {
-          if (control.dataset.ready === 'true') return;
+    <ProjectCarousel projects={projects} />
 
-          control.addEventListener('click', () => {
-            const isPressed = control.getAttribute('aria-pressed') === 'true';
-            control.setAttribute('aria-pressed', String(!isPressed));
-          });
+    <ContactSection config={config} />
 
-          control.dataset.ready = 'true';
-        });
-      };
-
-      setupBlueprintControls();
-      document.addEventListener('astro:page-load', setupBlueprintControls);
-    </script>
-
-
-    <section class="v2-section" id="projects">
-      <div class="v2-section-head">
-        <p class="v2-section-tag">Projects</p>
-        <h2>Production-grade software, shown clearly</h2>
-        <span>Selected work leads with Sentinels, FairMatch, AI support automation, and Brox. Additional work remains available below for broader context.</span>
-      </div>
-
-      <div class="v2-filter-bar" role="tablist" aria-label="Filter projects by domain">
-        <button type="button" class="v2-filter-pill" role="tab" aria-selected="true" data-filter="all">
-          <span>All Work</span>
-          <span class="v2-filter-pill-count">{orderedProjects.length}</span>
-        </button>
-        <button type="button" class="v2-filter-pill" role="tab" aria-selected="false" data-filter="devops-aiops">
-          <span>DevOps &amp; AIOps</span>
-          <span class="v2-filter-pill-count">{orderedProjects.filter(p => ['sentinels', 'devops-library'].includes(p.slug)).length}</span>
-        </button>
-        <button type="button" class="v2-filter-pill" role="tab" aria-selected="false" data-filter="cross-platform">
-          <span>Cross-Platform</span>
-          <span class="v2-filter-pill-count">{orderedProjects.filter(p => ['brox', 'rain-p2p-messenger', 'silvator'].includes(p.slug)).length}</span>
-        </button>
-        <button type="button" class="v2-filter-pill" role="tab" aria-selected="false" data-filter="ai-automation">
-          <span>AI &amp; Automation</span>
-          <span class="v2-filter-pill-count">{orderedProjects.filter(p => ['ai-workflow-automation', 'fairmatch'].includes(p.slug)).length}</span>
-        </button>
-        <button type="button" class="v2-filter-pill" role="tab" aria-selected="false" data-filter="systems-web">
-          <span>Systems &amp; Web</span>
-          <span class="v2-filter-pill-count">{orderedProjects.filter(p => ['campus-suit', 'so-she-picks-ecommerce'].includes(p.slug)).length}</span>
-        </button>
-      </div>
-
-      <div class="v2-project-grid">
-        {orderedProjects.map((project, index) => {
-          const image = getProjectCardImage(project);
-          const href = `${base}projects/${project.slug}/`;
-          const isPrimary = ['sentinels', 'fairmatch', 'ai-workflow-automation', 'brox'].includes(project.slug);
-
-          return (
-            <article
-              class:list={['v2-project-card', isPrimary && 'v2-project-card-primary']}
-              data-category={projectCategory(project.slug)}
-              data-tech-stack={JSON.stringify(project.tech_stack.map(s => s.toLowerCase()))}
-            >
-              <a href={href} aria-label={`View ${project.title} case study`}>
-                <div class:list={['v2-project-media', `v2-tone-${projectTone(project)}`]}>
-                  {image ? (
-                    <SmartImage
-                      src={image}
-                      alt={`${project.title} screenshot mockup`}
-                      sizes="(min-width: 1280px) 30vw, (min-width: 700px) 45vw, 92vw"
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      fetchpriority={index === 0 ? 'high' : 'auto'}
-                    />
-                  ) : (
-                    <div class="v2-project-empty">Preview pending</div>
-                  )}
-                </div>
-                <div class="v2-project-body">
-                  <div class="v2-project-meta">
-                    <span>{projectMeta(project)}</span>
-                    {projectTimeline(project) && <small>{projectTimeline(project)}</small>}
-                    <small class="v2-project-match-badge" hidden></small>
-                  </div>
-                  <h3>{project.title}</h3>
-                  <p class="v2-project-role">{project.role ?? 'Software Engineer'}</p>
-                  <p class="v2-project-description">{project.short_description ?? project.description}</p>
-                  <div class="v2-project-stack">
-                    {project.tech_stack.slice(0, 4).map((item) => (
-                      <span class="v2-tech-tag">
-                        {item}
-                      </span>
-                    ))}
-                    {project.tech_stack.length > 4 && (
-                      <span
-                        class="v2-tech-tag v2-tech-more"
-                        title={project.tech_stack.slice(4).join(', ')}
-                      >
-                        +{project.tech_stack.length - 4}
-                      </span>
-                    )}
-                  </div>
-                  <span class="v2-project-cta">View case study<i aria-hidden="true">&#8594;</i></span>
-                </div>
-              </a>
-            </article>
-          );
-        })}
-      </div>
-    </section>
-
-    <section class="v2-section v2-experience" id="experience">
-      <div class="v2-section-head">
-        <p class="v2-section-tag">Experience, Training &amp; Leadership</p>
-        <h2>Where the work happened</h2>
-        <span>AIOps training, freelance delivery, teaching, mentoring, and community leadership that back the engineering.</span>
-      </div>
-
-      <div class="v2-timeline-filters" role="tablist" aria-label="Filter experience by domain">
-        <button type="button" class="v2-exp-pill" role="tab" aria-selected="true" data-exp-filter="all">
-          <span>All Roles</span>
-          <span class="v2-exp-pill-count">{timelineRoles.length}</span>
-        </button>
-        <button type="button" class="v2-exp-pill" role="tab" aria-selected="false" data-exp-filter="engineering">
-          <span>Engineering</span>
-          <span class="v2-exp-pill-count">{timelineRoles.filter(r => r.category === 'engineering').length}</span>
-        </button>
-        <button type="button" class="v2-exp-pill" role="tab" aria-selected="false" data-exp-filter="teaching">
-          <span>Teaching</span>
-          <span class="v2-exp-pill-count">{timelineRoles.filter(r => r.category === 'teaching').length}</span>
-        </button>
-        <button type="button" class="v2-exp-pill" role="tab" aria-selected="false" data-exp-filter="community">
-          <span>Leadership</span>
-          <span class="v2-exp-pill-count">{timelineRoles.filter(r => r.category === 'community').length}</span>
-        </button>
-      </div>
-
-      <div class="v2-timeline" role="region" aria-label="Career and Leadership Timeline">
-        {timelineRoles.map((role) => (
-          <article
-            class="v2-timeline-item"
-            data-exp-category={role.category}
-          >
-            <div class="v2-timeline-left">
-              <span class="v2-timeline-category">{role.categoryLabel}</span>
-              <span class="v2-timeline-period">{role.period}</span>
-              <small class="v2-timeline-location">{role.location}</small>
-            </div>
-            <div class="v2-timeline-content">
-              <div class="v2-timeline-header">
-                <div>
-                  <h3>{role.title}</h3>
-                  <p class="v2-timeline-org">{role.organization}</p>
-                </div>
-                <div class="v2-timeline-badges">
-                  <span class="v2-timeline-status">{role.statusLabel}</span>
-                  <span class="v2-timeline-metric">{role.metricsBadge}</span>
-                </div>
-              </div>
-              <p class="v2-timeline-summary">{role.summary}</p>
-
-              <button
-                type="button"
-                class="v2-timeline-toggle"
-                aria-expanded="false"
-                aria-controls={`exp-drawer-${role.id}`}
-              >
-                <span class="v2-toggle-text">Show Details & Stack</span>
-                <svg class="v2-toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </button>
-
-              <div class="v2-timeline-drawer" id={`exp-drawer-${role.id}`} hidden>
-                <div class="v2-drawer-inner">
-                  <div class="v2-drawer-section">
-                    <span class="v2-drawer-title">Key Responsibilities & Delivery</span>
-                    <ul class="v2-drawer-list">
-                      {role.highlights.map((h) => (
-                        <li>{h}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div class="v2-drawer-section">
-                    <span class="v2-drawer-title">Technologies & Tools</span>
-                    <div class="v2-drawer-tags">
-                      {role.techStack.map((tech) => (
-                        <span class="v2-drawer-tag">{tech}</span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section class="v2-section" id="more">
-      <div class="v2-section-head">
-        <p class="v2-section-tag">Education & Community</p>
-        <h2>Beyond the code</h2>
-      </div>
-      <div class="v2-more-grid">
-        <article>
-          <p>Education</p>
-          <h3>Bachelor of Computer Science</h3>
-          <span>Akhbar El-Yom Academy · Oct 2020 - Jul 2024 · Grade 90.40%, ranked 9th in class. Graduation project: CampusSuit (Excellent).</span>
-        </article>
-        <article>
-          <p>Certification</p>
-          <h3>AIOps Engineer Track (I021)</h3>
-          <span>National Telecommunication Institute · 420 hours · Jul 2026 - Present. AIOps, Kubernetes observability, ML anomaly detection, SRE practices.</span>
-        </article>
-        <article>
-          <p>Community</p>
-          <h3>GDSC Flutter Head</h3>
-          <span>Led the Flutter team from Oct 2022 - Oct 2023; organized workshops and supported NextGen and Google I/O Extended.</span>
-        </article>
-        <article>
-          <p>Problem Solving</p>
-          <h3>ICPC Core Team</h3>
-          <span>Core team member from Jun 2020 - Oct 2023; supported contests and competitive-programming training.</span>
-        </article>
-        <article>
-          <p>Languages &amp; Status</p>
-          <h3>Arabic · English</h3>
-          <span>Arabic (Native) · English (Upper-Intermediate) · Military service completed.</span>
-        </article>
-      </div>
-    </section>
-
-    <section class="v2-contact" id="contact">
-      <div class="v2-contact-glow"></div>
-      <div class="v2-contact-inner">
-        <p class="v2-section-tag">Get In Touch</p>
-        <h2>Let's build <em>something useful</em></h2>
-        <span>Open to software engineering, DevOps, and AIOps roles, freelance builds, and practical automation work across Kubernetes, CI/CD, observability, and n8n.</span>
-        <p class="v2-contact-availability"><strong>Based in Egypt</strong><span>Available for thoughtful engineering and operations conversations.</span></p>
-        <div class="v2-contact-links">
-          {contactActions.map((item) => (
-            <a
-              class:list={['v2-contact-link', item.label === 'Email' && 'v2-contact-link-primary']}
-              href={item.href}
-              download={item.download}
-              target={item.target}
-              rel={item.rel}
-              aria-label={`${item.label}${item.label === 'Resume' ? ' from Google Drive' : ''}`}
-            >
-              <span>{icon(item.icon)}</span>
-              {item.label}
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <footer class="v2-footer">
-      <p>© 2026 <em>Eslam Tarek Nabawy</em></p>
-      <p>Software Engineer · DevOps &amp; AIOps · Egypt · <em>Built with intent</em></p>
-    </footer>
+    <SiteFooter />
   </main>
 </BaseLayout>
 
 <script>
-  const progress = document.getElementById('v2-progress');
-  const updateProgress = () => {
-    if (!progress) return;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+  const setupBlueprintControls = () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-blueprint-toggle]').forEach((control) => {
+      if (control.dataset.ready === 'true') return;
+
+      control.addEventListener('click', () => {
+        const isPressed = control.getAttribute('aria-pressed') === 'true';
+        control.setAttribute('aria-pressed', String(!isPressed));
+      });
+
+      control.dataset.ready = 'true';
+    });
   };
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  updateProgress();
 
-  const nav = document.querySelector('.v2-nav') as HTMLElement | null;
-  const navToggle = document.querySelector('.v2-nav-toggle') as HTMLButtonElement | null;
-  const navLinks = document.querySelector('#primary-links') as HTMLElement | null;
-  if (nav && navToggle && navLinks) {
-    nav.dataset.ready = 'true';
+  const setupProgress = () => {
+    const bar = document.getElementById('v2-progress');
+    if (!bar) return;
 
-    const setNavOpen = (open: boolean) => {
-      nav.dataset.open = String(open);
-      navToggle.setAttribute('aria-expanded', String(open));
-      navToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    const update = () => {
+      const root = document.documentElement;
+      const max = root.scrollHeight - root.clientHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(root.scrollTop / max, 1) : 0})`;
     };
 
-    navToggle.addEventListener('click', () => setNavOpen(nav.dataset.open !== 'true'));
-    navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setNavOpen(false)));
-    document.addEventListener('click', (event) => {
-      if (!nav.contains(event.target as Node)) setNavOpen(false);
-    });
-    window.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && nav.dataset.open === 'true') {
-        setNavOpen(false);
-        navToggle.focus();
-      }
-    });
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  };
 
-    const sectionLinks = [...navLinks.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
-    const sections = sectionLinks
-      .map((link) => document.querySelector(link.getAttribute('href') || ''))
-      .filter((section): section is HTMLElement => section instanceof HTMLElement);
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
-        sectionLinks.forEach((link) => {
-          const active = link.getAttribute('href') === `#${visible.target.id}`;
-          if (active) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
-      },
-      { rootMargin: '-28% 0px -58% 0px', threshold: [0.1, 0.35, 0.6] },
-    );
-    sections.forEach((section) => sectionObserver.observe(section));
-
-    window.addEventListener(
-      'scroll',
-      () => nav.toggleAttribute('data-scrolled', window.scrollY > 12),
-      { passive: true },
-    );
-
-    const filterPills = Array.from(document.querySelectorAll<HTMLButtonElement>('.v2-filter-pill'));
-    const projectCards = Array.from(document.querySelectorAll<HTMLElement>('.v2-project-card'));
-
-    if (filterPills.length > 0 && projectCards.length > 0) {
-      filterPills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-          const filter = pill.dataset.filter || 'all';
-
-          filterPills.forEach((p) => p.setAttribute('aria-selected', String(p === pill)));
-
-          projectCards.forEach((card) => {
-            const category = card.dataset.category;
-            const match = filter === 'all' || category === filter;
-            if (match) {
-              card.removeAttribute('data-filtered');
-            } else {
-              card.setAttribute('data-filtered', 'hidden');
-            }
-          });
-
-        });
-      });
-    }
-
-    // ── Interactive Timeline Explorer Handlers ──────────────────────────────
-    const expPills = Array.from(document.querySelectorAll<HTMLButtonElement>('.v2-exp-pill'));
-    const timelineItems = Array.from(document.querySelectorAll<HTMLElement>('.v2-timeline-item'));
-
-    if (expPills.length > 0 && timelineItems.length > 0) {
-      expPills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-          const filter = pill.dataset.expFilter || 'all';
-
-          expPills.forEach((p) => p.setAttribute('aria-selected', String(p === pill)));
-
-          timelineItems.forEach((item) => {
-            const cat = item.dataset.expCategory;
-            const match = filter === 'all' || cat === filter;
-            if (match) {
-              item.removeAttribute('data-filtered-hidden');
-            } else {
-              item.setAttribute('data-filtered-hidden', 'true');
-            }
-          });
-        });
-      });
-    }
-
-    const timelineToggles = Array.from(document.querySelectorAll<HTMLButtonElement>('.v2-timeline-toggle'));
-    timelineToggles.forEach((toggle) => {
-      toggle.addEventListener('click', () => {
-        const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
-        const targetId = toggle.getAttribute('aria-controls');
-        const drawer = targetId ? document.getElementById(targetId) : null;
-        const toggleText = toggle.querySelector('.v2-toggle-text');
-
-        toggle.setAttribute('aria-expanded', String(!isExpanded));
-        if (toggleText) {
-          toggleText.textContent = isExpanded ? 'Show Details & Stack' : 'Hide Details';
-        }
-
-        if (drawer) {
-          drawer.hidden = isExpanded;
-          drawer.classList.toggle('is-open', !isExpanded);
-        }
-      });
-    });
-  }
-
+  setupBlueprintControls();
+  setupProgress();
+  document.addEventListener('astro:page-load', () => {
+    setupBlueprintControls();
+    setupProgress();
+  });
 </script>
