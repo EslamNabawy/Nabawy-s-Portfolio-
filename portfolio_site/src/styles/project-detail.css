@@ -586,13 +586,14 @@
 }
 
 .pd-highlight-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 14px;
   margin-top: 24px;
 }
 
 .pd-highlight {
+  flex: 1 1 280px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
