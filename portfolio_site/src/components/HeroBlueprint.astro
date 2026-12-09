@@ -22,6 +22,7 @@ interface Props {
 
 const { variant = 'full', class: className, style, label, ...rest } = Astro.props;
 const isCompact = variant === 'compact';
+const glassId = (name: string) => `${name}-${isCompact ? 'c' : 'f'}`;
 const ariaLabel =
   label ??
   (isCompact
@@ -38,9 +39,28 @@ const ariaLabel =
   style={style}
   {...rest}
 >
+  <defs>
+    <linearGradient id={glassId('bp-glass-app')} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00ffc8" stop-opacity="0.1" />
+      <stop offset="1" stop-color="#00ffc8" stop-opacity="0.015" />
+    </linearGradient>
+    <linearGradient id={glassId('bp-glass-svc')} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00ffc8" stop-opacity="0.075" />
+      <stop offset="1" stop-color="#00ffc8" stop-opacity="0.01" />
+    </linearGradient>
+    <linearGradient id={glassId('bp-glass-infra')} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00ffc8" stop-opacity="0.055" />
+      <stop offset="1" stop-color="#00ffc8" stop-opacity="0.008" />
+    </linearGradient>
+    <radialGradient id={glassId('bp-cursor-glow')}>
+      <stop offset="0" stop-color="#00ffc8" stop-opacity="0.2" />
+      <stop offset="0.5" stop-color="#00ffc8" stop-opacity="0.07" />
+      <stop offset="1" stop-color="#00ffc8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
   {!isCompact && (
     <Fragment>
-      <g class="bp-fd" style="--d:0.00s">
+      <g class="bp-fd bp-grid" style="--d:0.00s">
       <line x1="20.0" y1="20.0" x2="20.0" y2="700.0" stroke="#00ffc8" stroke-width="0.5" stroke-opacity="0.04"/>
       <line x1="40.0" y1="20.0" x2="40.0" y2="700.0" stroke="#00ffc8" stroke-width="0.5" stroke-opacity="0.04"/>
       <line x1="60.0" y1="20.0" x2="60.0" y2="700.0" stroke="#00ffc8" stroke-width="0.5" stroke-opacity="0.04"/>
@@ -134,7 +154,7 @@ const ariaLabel =
       <line x1="280.8" y1="609.2" x2="280.8" y2="625.2" stroke="#1fb394" stroke-width="0.5" stroke-opacity="0.45"/>
       <polygon points="149.4,527.0 262.0,592.0 262.0,608.0 149.4,543.0" fill="#080808" fill-opacity="0.92" stroke="#00ffc8" stroke-width="0.9" stroke-opacity="0.7020000000000001" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.35s"/>
       <polygon points="374.6,527.0 262.0,592.0 262.0,608.0 374.6,543.0" fill="#080808" fill-opacity="0.92" stroke="#00ffc8" stroke-width="0.9" stroke-opacity="0.7020000000000001" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.35s"/>
-      <polygon points="262.0,462.0 374.6,527.0 262.0,592.0 149.4,527.0" fill="#080808" fill-opacity="0.82" stroke="#00ffc8" stroke-width="0.9" stroke-opacity="0.78" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.35s"/>
+      <polygon points="262.0,462.0 374.6,527.0 262.0,592.0 149.4,527.0" fill={`url(#${glassId('bp-glass-infra')})`} stroke="#00ffc8" stroke-width="0.9" stroke-opacity="0.78" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.35s"/>
       <line x1="168.2" y1="537.8" x2="168.2" y2="553.8" stroke="#1fb394" stroke-width="0.5" stroke-opacity="0.45"/>
       <line x1="355.8" y1="537.8" x2="355.8" y2="553.8" stroke="#1fb394" stroke-width="0.5" stroke-opacity="0.45"/>
       <line x1="186.9" y1="548.7" x2="186.9" y2="564.7" stroke="#1fb394" stroke-width="0.5" stroke-opacity="0.45"/>
@@ -149,6 +169,12 @@ const ariaLabel =
       <line x1="318.3" y1="494.5" x2="205.7" y2="559.5" stroke="#1fb394" stroke-width="0.5" stroke-opacity="0.28"/>
       <line x1="346.4" y1="510.8" x2="233.9" y2="575.8" stroke="#1fb394" stroke-width="0.5" stroke-opacity="0.28"/>
       <line x1="205.7" y1="494.5" x2="318.3" y2="559.5" stroke="#1fb394" stroke-width="0.5" stroke-opacity="0.28"/>
+      <circle class="bp-led" cx="168.2" cy="594.6" r="1.15" fill="#00ffc8" style="--i:0"/>
+      <circle class="bp-led" cx="186.9" cy="605.5" r="1.15" fill="#00ffc8" style="--i:2"/>
+      <circle class="bp-led" cx="205.7" cy="616.3" r="1.15" fill="#00ffc8" style="--i:1"/>
+      <circle class="bp-led" cx="224.5" cy="627.1" r="1.15" fill="#00ffc8" style="--i:3"/>
+      <circle class="bp-led" cx="243.2" cy="638.0" r="1.15" fill="#00ffc8" style="--i:0"/>
+      <circle class="bp-led" cx="280.8" cy="638.0" r="1.15" fill="#00ffc8" style="--i:2"/>
       </g>
       <g class="bp-fd" style="--d:0.70s">
       <line x1="262.0" y1="527.0" x2="262.0" y2="393.0" stroke="#00ffc8" stroke-width="1.1" stroke-opacity="0.95" class="bp-dr" pathLength="1" style="--d:0.70s"/>
@@ -162,7 +188,7 @@ const ariaLabel =
       <g class="bp-fd bp-layer bp-layer--services" style="--d:0.95s">
       <polygon points="149.4,393.0 262.0,458.0 262.0,465.0 149.4,400.0" fill="#080808" fill-opacity="0.92" stroke="#00ffc8" stroke-width="1.1" stroke-opacity="0.81" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
       <polygon points="374.6,393.0 262.0,458.0 262.0,465.0 374.6,400.0" fill="#080808" fill-opacity="0.92" stroke="#00ffc8" stroke-width="1.1" stroke-opacity="0.81" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
-      <polygon points="262.0,328.0 374.6,393.0 262.0,458.0 149.4,393.0" fill="#080808" fill-opacity="0.82" stroke="#00ffc8" stroke-width="1.1" stroke-opacity="0.9" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
+      <polygon points="262.0,328.0 374.6,393.0 262.0,458.0 149.4,393.0" fill={`url(#${glassId('bp-glass-svc')})`} stroke="#00ffc8" stroke-width="1.1" stroke-opacity="0.9" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
       <line x1="276.1" y1="336.1" x2="163.5" y2="401.1" stroke="#1fb394" stroke-width="0.4" stroke-opacity="0.12"/>
       <line x1="247.9" y1="336.1" x2="360.5" y2="401.1" stroke="#1fb394" stroke-width="0.4" stroke-opacity="0.12"/>
       <line x1="290.1" y1="344.2" x2="177.6" y2="409.2" stroke="#1fb394" stroke-width="0.4" stroke-opacity="0.12"/>
@@ -181,32 +207,52 @@ const ariaLabel =
       <polyline points="273.3,386.5 298.0,372.2 322.8,386.5" fill="none" stroke="#00ffc8" stroke-width="0.8" stroke-opacity="0.85" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
       <polyline points="250.7,399.5 226.0,413.8 201.2,399.5" fill="none" stroke="#00ffc8" stroke-width="0.8" stroke-opacity="0.85" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
       <polyline points="273.3,399.5 298.0,413.8 273.3,428.1" fill="none" stroke="#00ffc8" stroke-width="0.8" stroke-opacity="0.85" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
+      <g class="bp-svc-cube" style="--i:0">
       <polygon points="239.5,393.0 262.0,406.0 262.0,380.0 239.5,367.0" fill="#00ffc8" fill-opacity="0.039" stroke="#00ffc8" stroke-width="1.2" stroke-opacity="0.85" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
       <polygon points="284.5,393.0 262.0,406.0 262.0,380.0 284.5,367.0" fill="#00ffc8" fill-opacity="0.09100000000000001" stroke="#00ffc8" stroke-width="1.2" stroke-opacity="0.85" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
       <polygon points="262.0,354.0 284.5,367.0 262.0,380.0 239.5,367.0" fill="#00ffc8" fill-opacity="0.156" stroke="#00ffc8" stroke-width="1.2" stroke-opacity="1" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
+      <polyline class="bp-bevel" points="239.5,367.0 262.0,354.0 284.5,367.0" fill="none" stroke="#bafff0" stroke-width="0.6" stroke-opacity="0.5" stroke-linejoin="round"/>
+      </g>
+      <g class="bp-svc-cube" style="--i:1">
       <polygon points="239.5,351.4 262.0,364.4 262.0,348.4 239.5,335.4" fill="#00ffc8" fill-opacity="0.03" stroke="#00ffc8" stroke-width="0.9" stroke-opacity="0.6375" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
       <polygon points="284.5,351.4 262.0,364.4 262.0,348.4 284.5,335.4" fill="#00ffc8" fill-opacity="0.07" stroke="#00ffc8" stroke-width="0.9" stroke-opacity="0.6375" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
       <polygon points="262.0,322.4 284.5,335.4 262.0,348.4 239.5,335.4" fill="#00ffc8" fill-opacity="0.12" stroke="#00ffc8" stroke-width="0.9" stroke-opacity="0.75" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
+      <polyline class="bp-bevel" points="239.5,335.4 262.0,322.4 284.5,335.4" fill="none" stroke="#bafff0" stroke-width="0.55" stroke-opacity="0.42" stroke-linejoin="round"/>
+      </g>
+      <g class="bp-svc-cube" style="--i:2">
       <polygon points="311.5,393.0 334.1,406.0 334.1,394.0 311.5,381.0" fill="#00ffc8" fill-opacity="0.03" stroke="#00ffc8" stroke-width="0.9" stroke-opacity="0.6375" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
       <polygon points="356.6,393.0 334.1,406.0 334.1,394.0 356.6,381.0" fill="#00ffc8" fill-opacity="0.07" stroke="#00ffc8" stroke-width="0.9" stroke-opacity="0.6375" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
       <polygon points="334.1,368.0 356.6,381.0 334.1,394.0 311.5,381.0" fill="#00ffc8" fill-opacity="0.12" stroke="#00ffc8" stroke-width="0.9" stroke-opacity="0.75" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
+      <polyline class="bp-bevel" points="311.5,381.0 334.1,368.0 356.6,381.0" fill="none" stroke="#bafff0" stroke-width="0.55" stroke-opacity="0.42" stroke-linejoin="round"/>
+      </g>
+      <g class="bp-svc-cube" style="--i:3">
       <polygon points="167.4,393.0 189.9,406.0 189.9,392.0 167.4,379.0" fill="#00ffc8" fill-opacity="0.03" stroke="#00ffc8" stroke-width="0.9" stroke-opacity="0.6375" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
       <polygon points="212.5,393.0 189.9,406.0 189.9,392.0 212.5,379.0" fill="#00ffc8" fill-opacity="0.07" stroke="#00ffc8" stroke-width="0.9" stroke-opacity="0.6375" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
       <polygon points="189.9,366.0 212.5,379.0 189.9,392.0 167.4,379.0" fill="#00ffc8" fill-opacity="0.12" stroke="#00ffc8" stroke-width="0.9" stroke-opacity="0.75" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
+      <polyline class="bp-bevel" points="167.4,379.0 189.9,366.0 212.5,379.0" fill="none" stroke="#bafff0" stroke-width="0.55" stroke-opacity="0.42" stroke-linejoin="round"/>
+      </g>
+      <g class="bp-svc-cube" style="--i:4">
       <polygon points="239.5,434.6 262.0,447.6 262.0,429.6 239.5,416.6" fill="#00ffc8" fill-opacity="0.03" stroke="#00ffc8" stroke-width="0.9" stroke-opacity="0.6375" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
       <polygon points="284.5,434.6 262.0,447.6 262.0,429.6 284.5,416.6" fill="#00ffc8" fill-opacity="0.07" stroke="#00ffc8" stroke-width="0.9" stroke-opacity="0.6375" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
       <polygon points="262.0,403.6 284.5,416.6 262.0,429.6 239.5,416.6" fill="#00ffc8" fill-opacity="0.12" stroke="#00ffc8" stroke-width="0.9" stroke-opacity="0.75" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:0.95s"/>
+      <polyline class="bp-bevel" points="239.5,416.6 262.0,403.6 284.5,416.6" fill="none" stroke="#bafff0" stroke-width="0.55" stroke-opacity="0.42" stroke-linejoin="round"/>
+      </g>
       </g>
       <g class="bp-fd" style="--d:1.25s">
       <line x1="262.0" y1="393.0" x2="262.0" y2="243.0" stroke="#00ffc8" stroke-width="1.1" stroke-opacity="0.95" class="bp-dr" pathLength="1" style="--d:1.25s"/>
       <line x1="205.7" y1="393.0" x2="205.7" y2="243.0" stroke="#00ffc8" stroke-width="0.8" stroke-opacity="0.7" stroke-dasharray="4 3"/>
       <line x1="318.3" y1="393.0" x2="318.3" y2="243.0" stroke="#00ffc8" stroke-width="0.8" stroke-opacity="0.7" stroke-dasharray="4 3"/>
       </g>
+      <g class="bp-flow" aria-hidden="true">
+        <circle class="bp-flow-dot" cx="0" cy="0" r="2.2" style="--i:0; --flow-path:path('M 262 527 L 262 243')"/>
+        <circle class="bp-flow-dot" cx="0" cy="0" r="1.7" style="--i:1; --flow-path:path('M 205.7 527 L 205.7 243')"/>
+        <circle class="bp-flow-dot" cx="0" cy="0" r="1.7" style="--i:2; --flow-path:path('M 318.3 527 L 318.3 243')"/>
+      </g>
       <g class="bp-layer bp-layer--application">
       <g class="bp-fd" style="--d:1.50s">
       <polygon points="149.4,243.0 262.0,308.0 262.0,315.0 149.4,250.0" fill="#080808" fill-opacity="0.92" stroke="#00ffc8" stroke-width="1.1" stroke-opacity="0.9" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:1.50s"/>
       <polygon points="374.6,243.0 262.0,308.0 262.0,315.0 374.6,250.0" fill="#080808" fill-opacity="0.92" stroke="#00ffc8" stroke-width="1.1" stroke-opacity="0.9" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:1.50s"/>
-      <polygon points="262.0,178.0 374.6,243.0 262.0,308.0 149.4,243.0" fill="#080808" fill-opacity="0.82" stroke="#00ffc8" stroke-width="1.4000000000000001" stroke-opacity="1" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:1.50s"/>
+      <polygon points="262.0,178.0 374.6,243.0 262.0,308.0 149.4,243.0" fill={`url(#${glassId('bp-glass-app')})`} stroke="#00ffc8" stroke-width="1.4000000000000001" stroke-opacity="1" stroke-linejoin="round" class="bp-dr" pathLength="1" style="--d:1.50s"/>
       <line x1="276.1" y1="186.1" x2="163.5" y2="251.1" stroke="#1fb394" stroke-width="0.4" stroke-opacity="0.14"/>
       <line x1="247.9" y1="186.1" x2="360.5" y2="251.1" stroke="#1fb394" stroke-width="0.4" stroke-opacity="0.14"/>
       <line x1="290.1" y1="194.2" x2="177.6" y2="259.2" stroke="#1fb394" stroke-width="0.4" stroke-opacity="0.14"/>
@@ -260,6 +306,8 @@ const ariaLabel =
       <line x1="303.7" y1="160.0" x2="307.0" y2="162.0" stroke="#1fb394" stroke-width="0.7" stroke-opacity="0.8"/>
       <line x1="303.7" y1="144.0" x2="307.0" y2="146.0" stroke="#1fb394" stroke-width="0.7" stroke-opacity="0.8"/>
       <polyline points="303.7,180.0 312.7,175.2 321.7,185.5 330.7,172.6 339.7,183.9 348.7,171.0 357.7,184.2 366.7,174.5" fill="none" stroke="#00ffc8" stroke-width="1.1" stroke-opacity="1" stroke-linejoin="round" class="bp-dr bp-detail-motion" pathLength="1" style="--d:1.90s"/>
+      <line class="bp-monitor-sweep" x1="303.7" y1="140.0" x2="303.7" y2="196.0" stroke="#00ffc8" stroke-width="1.1" stroke-opacity="0.5"/>
+      <circle class="bp-monitor-live" cx="366.7" cy="174.5" r="2.3" fill="#00ffc8" fill-opacity="1"/>
       <line x1="303.7" y1="146.0" x2="367.8" y2="183.1" stroke="#1fb394" stroke-width="0.7" stroke-opacity="0.7" stroke-dasharray="3 3"/>
       </g>
       </g>
@@ -288,11 +336,15 @@ const ariaLabel =
       </g>
       <g class="bp-fd" style="--d:2.40s">
       <line x1="187.7" y1="492.1" x2="336.3" y2="577.9" stroke="#1fb394" stroke-width="0.8" stroke-opacity="0.9" stroke-dasharray="10 3 2 3"/>
-      <circle cx="171.7" cy="492.1" r="8.5" fill="#080808" stroke="#00ffc8" stroke-width="1"/>
+      <circle class="bp-anchor bp-anchor--a" data-mesh-anchor cx="171.7" cy="492.1" r="8.5" fill="#080808" stroke="#00ffc8" stroke-width="1"/>
       <text x="171.7" y="495.7" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#00ffc8" fill-opacity="1" text-anchor="middle" letter-spacing="0">A</text>
       <line x1="187.7" y1="492.1" x2="180.2" y2="492.1" stroke="#1fb394" stroke-width="0.8" stroke-opacity="0.9"/>
-      <circle cx="352.3" cy="577.9" r="8.5" fill="#080808" stroke="#00ffc8" stroke-width="1"/>
+      <circle class="bp-anchor bp-anchor--a" data-mesh-anchor cx="352.3" cy="577.9" r="8.5" fill="#080808" stroke="#00ffc8" stroke-width="1"/>
       <text x="352.3" y="581.5" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#00ffc8" fill-opacity="1" text-anchor="middle" letter-spacing="0">A</text>
+      <circle class="bp-anchor bp-anchor--corner" data-mesh-anchor cx="149.4" cy="243.0" r="1.9" fill="#00ffc8" fill-opacity="0.6" style="--i:0"/>
+      <circle class="bp-anchor bp-anchor--corner" data-mesh-anchor cx="374.6" cy="243.0" r="1.9" fill="#00ffc8" fill-opacity="0.6" style="--i:1"/>
+      <circle class="bp-anchor bp-anchor--corner" data-mesh-anchor cx="149.4" cy="527.0" r="1.9" fill="#00ffc8" fill-opacity="0.6" style="--i:2"/>
+      <circle class="bp-anchor bp-anchor--corner" data-mesh-anchor cx="374.6" cy="527.0" r="1.9" fill="#00ffc8" fill-opacity="0.6" style="--i:3"/>
       <line x1="336.3" y1="577.9" x2="343.8" y2="577.9" stroke="#1fb394" stroke-width="0.8" stroke-opacity="0.9"/>
       <line x1="149.4" y1="621.0" x2="262.0" y2="686.0" stroke="#00ffc8" stroke-width="0.8" stroke-opacity="0.9" class="bp-dr" pathLength="1" style="--d:2.40s"/>
       <line x1="145.4" y1="613.0" x2="153.4" y2="629.0" stroke="#00ffc8" stroke-width="0.8" stroke-opacity="0.9"/>
@@ -362,7 +414,7 @@ const ariaLabel =
       <polygon points="140.0,374.0 223.1,422.0 140.0,470.0 56.9,422.0" fill="#080808" fill-opacity="0.85" stroke="#00ffc8" stroke-width="1.6" stroke-opacity="0.55" stroke-linejoin="round"/>
       <polygon points="56.9,396.0 140.0,444.0 140.0,459.0 56.9,411.0" fill="#080808" fill-opacity="0.92" stroke="#00ffc8" stroke-width="1.6" stroke-opacity="0.68" stroke-linejoin="round"/>
       <polygon points="223.1,396.0 140.0,444.0 140.0,459.0 223.1,411.0" fill="#080808" fill-opacity="0.92" stroke="#00ffc8" stroke-width="1.6" stroke-opacity="0.68" stroke-linejoin="round"/>
-      <polygon points="140.0,348.0 223.1,396.0 140.0,444.0 56.9,396.0" fill="#080808" fill-opacity="0.85" stroke="#00ffc8" stroke-width="1.6" stroke-opacity="0.8" stroke-linejoin="round"/>
+      <polygon points="140.0,348.0 223.1,396.0 140.0,444.0 56.9,396.0" fill={`url(#${glassId('bp-glass-infra')})`} stroke="#00ffc8" stroke-width="1.6" stroke-opacity="0.8" stroke-linejoin="round"/>
       <line x1="160.8" y1="360.0" x2="77.6" y2="408.0" stroke="#1fb394" stroke-width="0.9" stroke-opacity="0.35"/>
       <line x1="181.6" y1="372.0" x2="98.4" y2="420.0" stroke="#1fb394" stroke-width="0.9" stroke-opacity="0.35"/>
       <line x1="202.4" y1="384.0" x2="119.2" y2="432.0" stroke="#1fb394" stroke-width="0.9" stroke-opacity="0.35"/>
@@ -373,7 +425,7 @@ const ariaLabel =
       <g class="bp-layer bp-layer--services">
       <polygon points="56.9,298.0 140.0,346.0 140.0,352.0 56.9,304.0" fill="#080808" fill-opacity="0.92" stroke="#00ffc8" stroke-width="1.6" stroke-opacity="0.8075" stroke-linejoin="round"/>
       <polygon points="223.1,298.0 140.0,346.0 140.0,352.0 223.1,304.0" fill="#080808" fill-opacity="0.92" stroke="#00ffc8" stroke-width="1.6" stroke-opacity="0.8075" stroke-linejoin="round"/>
-      <polygon points="140.0,250.0 223.1,298.0 140.0,346.0 56.9,298.0" fill="#080808" fill-opacity="0.85" stroke="#00ffc8" stroke-width="1.6" stroke-opacity="0.95" stroke-linejoin="round"/>
+      <polygon points="140.0,250.0 223.1,298.0 140.0,346.0 56.9,298.0" fill={`url(#${glassId('bp-glass-svc')})`} stroke="#00ffc8" stroke-width="1.6" stroke-opacity="0.95" stroke-linejoin="round"/>
       <polyline points="131.7,293.2 114.2,283.1 130.9,273.5" fill="none" stroke="#00ffc8" stroke-width="1.3" stroke-opacity="0.85" stroke-linejoin="round"/>
       <polyline points="148.3,293.2 165.8,283.1 182.4,292.7" fill="none" stroke="#00ffc8" stroke-width="1.3" stroke-opacity="0.85" stroke-linejoin="round"/>
       <polyline points="131.7,302.8 114.2,312.9 97.6,303.3" fill="none" stroke="#00ffc8" stroke-width="1.3" stroke-opacity="0.85" stroke-linejoin="round"/>
@@ -404,7 +456,7 @@ const ariaLabel =
       <g class="bp-layer bp-layer--application">
       <polygon points="56.9,148.0 140.0,196.0 140.0,202.0 56.9,154.0" fill="#080808" fill-opacity="0.92" stroke="#00ffc8" stroke-width="1.6" stroke-opacity="0.85" stroke-linejoin="round"/>
       <polygon points="223.1,148.0 140.0,196.0 140.0,202.0 223.1,154.0" fill="#080808" fill-opacity="0.92" stroke="#00ffc8" stroke-width="1.6" stroke-opacity="0.85" stroke-linejoin="round"/>
-      <polygon points="140.0,100.0 223.1,148.0 140.0,196.0 56.9,148.0" fill="#080808" fill-opacity="0.85" stroke="#00ffc8" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round"/>
+      <polygon points="140.0,100.0 223.1,148.0 140.0,196.0 56.9,148.0" fill={`url(#${glassId('bp-glass-app')})`} stroke="#00ffc8" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round"/>
       <polyline points="77.6,136.0 98.4,148.0" fill="none" stroke="#00ffc8" stroke-width="1.3" stroke-opacity="0.9" stroke-linejoin="round"/>
       <polyline points="202.4,136.0 181.6,148.0" fill="none" stroke="#00ffc8" stroke-width="1.3" stroke-opacity="0.9" stroke-linejoin="round"/>
       <polygon points="140.0,100.0 56.9,148.0 56.9,56.0 140.0,8.0" fill="#080808" fill-opacity="0.62" stroke="#00ffc8" stroke-width="2" stroke-opacity="1" stroke-linejoin="round"/>
@@ -433,9 +485,14 @@ const ariaLabel =
       <circle cx="140.0" cy="396.0" r="3.2" fill="#080808" stroke="#00ffc8" stroke-width="1.3"/>
       <circle cx="98.4" cy="396.0" r="3.2" fill="#080808" stroke="#00ffc8" stroke-width="1.3"/>
       <circle cx="181.6" cy="396.0" r="3.2" fill="#080808" stroke="#00ffc8" stroke-width="1.3"/>
+      <circle class="bp-anchor bp-anchor--corner" data-mesh-anchor cx="56.9" cy="148.0" r="2.2" fill="#00ffc8" fill-opacity="0.6" style="--i:0"/>
+      <circle class="bp-anchor bp-anchor--corner" data-mesh-anchor cx="223.1" cy="148.0" r="2.2" fill="#00ffc8" fill-opacity="0.6" style="--i:1"/>
+      <circle class="bp-anchor bp-anchor--corner" data-mesh-anchor cx="56.9" cy="448.0" r="2.2" fill="#00ffc8" fill-opacity="0.6" style="--i:2"/>
+      <circle class="bp-anchor bp-anchor--corner" data-mesh-anchor cx="223.1" cy="448.0" r="2.2" fill="#00ffc8" fill-opacity="0.6" style="--i:3"/>
       </g>
     </Fragment>
   )}
+  <circle class="bp-cursor-glow" r="120" fill={`url(#${glassId('bp-cursor-glow')})`} opacity="0" pointer-events="none"/>
 </svg>
 
 <style>
@@ -449,6 +506,139 @@ const ariaLabel =
   }
   .bp-root--full [stroke-opacity='0.1'] {
     stroke-opacity: 0.065;
+  }
+  .bp-grid {
+    -webkit-mask-image: radial-gradient(ellipse 76% 80% at 50% 50%, #000 42%, transparent 88%);
+    mask-image: radial-gradient(ellipse 76% 80% at 50% 50%, #000 42%, transparent 88%);
+  }
+  .bp-cursor-glow {
+    mix-blend-mode: screen;
+    transition: opacity 280ms ease;
+  }
+  .bp-anchor--corner {
+    animation: bp-anchor-breathe 5.4s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 0.7s);
+  }
+  .bp-anchor--a {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bp-anchor-glow 4.8s ease-in-out infinite;
+  }
+  .bp-bevel {
+    transition: opacity 420ms ease;
+  }
+  .bp-flow-dot {
+    opacity: 0;
+  }
+  @supports (offset-path: path('M 0 0 L 0 1')) {
+    .bp-flow-dot {
+      offset-path: var(--flow-path);
+      offset-rotate: 0deg;
+      animation: bp-flow calc(5.2s * var(--bp-speed, 1)) linear infinite;
+      animation-delay: calc(var(--i, 0) * -1.7s);
+    }
+  }
+  .bp-svc-cube {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bp-breathe calc(6.4s * var(--bp-speed, 1)) ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 0.62s);
+  }
+  .bp-monitor-sweep {
+    animation: bp-sweep calc(5.8s * var(--bp-speed, 1)) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .bp-monitor-live {
+    animation: bp-live calc(2.9s * var(--bp-speed, 1)) ease-in-out infinite;
+  }
+  .bp-led {
+    animation: bp-led calc(3.6s * var(--bp-speed, 1)) ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 0.45s);
+  }
+  .bp-layer {
+    --bp-speed: 1;
+  }
+  .bp-layer:hover {
+    --bp-speed: 0.55;
+  }
+  .bp-layer:hover .bp-bevel {
+    opacity: 1;
+  }
+  @keyframes bp-anchor-breathe {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes bp-anchor-glow {
+    0%,
+    100% {
+      filter: drop-shadow(0 0 2px rgba(0, 255, 200, 0.25));
+    }
+    50% {
+      filter: drop-shadow(0 0 7px rgba(0, 255, 200, 0.55));
+    }
+  }
+  @keyframes bp-flow {
+    0% {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    7% {
+      opacity: 0.9;
+    }
+    88% {
+      opacity: 0.55;
+    }
+    100% {
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+  @keyframes bp-breathe {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-1.1px);
+    }
+  }
+  @keyframes bp-sweep {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.5;
+    }
+    78% {
+      opacity: 0.4;
+    }
+    100% {
+      transform: translateX(64px);
+      opacity: 0;
+    }
+  }
+  @keyframes bp-live {
+    0%,
+    100% {
+      opacity: 0.3;
+    }
+    45% {
+      opacity: 1;
+    }
+  }
+  @keyframes bp-led {
+    0%,
+    100% {
+      opacity: 0.18;
+    }
+    50% {
+      opacity: 1;
+    }
   }
   .bp-layer {
     transform-box: fill-box;
@@ -534,5 +724,80 @@ const ariaLabel =
     .bp-detail-motion {
       transition: none;
     }
+    .bp-flow-dot {
+      animation: none;
+      opacity: 0;
+    }
+    .bp-svc-cube,
+    .bp-monitor-sweep,
+    .bp-monitor-live,
+    .bp-led,
+    .bp-anchor--a,
+    .bp-anchor--corner {
+      animation: none;
+    }
+    .bp-cursor-glow {
+      display: none;
+    }
+    .bp-layer:hover {
+      --bp-speed: 1;
+    }
   }
 </style>
+
+<script>
+  /**
+   * The blueprint's strokes light up under the pointer. The circle is painted
+   * with a soft mint radial gradient in screen mode, so it brightens whatever
+   * wireframe sits underneath without covering the drawing.
+   */
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(pointer: fine)');
+
+  function attachGlow(root: SVGSVGElement) {
+    if (root.dataset.glowReady === 'true') return;
+    const glow = root.querySelector<SVGCircleElement>('.bp-cursor-glow');
+    if (!glow || !finePointer.matches) return;
+
+    let frame = 0;
+    let clientX = 0;
+    let clientY = 0;
+
+    function apply() {
+      frame = 0;
+      if (reducedMotion.matches) return;
+      const screen = root.getScreenCTM();
+      if (!screen) return;
+      const point = root.createSVGPoint();
+      point.x = clientX;
+      point.y = clientY;
+      const local = point.matrixTransform(screen.inverse());
+      glow!.setAttribute('cx', String(local.x));
+      glow!.setAttribute('cy', String(local.y));
+      glow!.style.opacity = '0.9';
+      root.classList.add('is-proximity');
+    }
+
+    function queue(event: PointerEvent) {
+      clientX = event.clientX;
+      clientY = event.clientY;
+      if (!frame) frame = requestAnimationFrame(apply);
+    }
+
+    root.addEventListener('pointerenter', queue);
+    root.addEventListener('pointermove', queue);
+    root.addEventListener('pointerleave', () => {
+      root.classList.remove('is-proximity');
+      glow!.style.opacity = '0';
+    });
+
+    root.dataset.glowReady = 'true';
+  }
+
+  function boot() {
+    document.querySelectorAll<SVGSVGElement>('svg.bp-root').forEach(attachGlow);
+  }
+
+  boot();
+  document.addEventListener('astro:page-load', boot);
+</script>

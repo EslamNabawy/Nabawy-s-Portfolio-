@@ -3,10 +3,14 @@
  * Drifting node-and-edge field behind the page, read as a service mesh graph.
  * Nodes near the pointer light up and their edges brighten with them.
  *
- * Replaces an earlier plain particle canvas: same drifting teal dots, but with
- * the edges and the pointer reaction that made it worth looking at.
+ * Hero pages can add `data-mesh-anchor` to SVG elements inside the blueprint.
+ * Nearby nodes then draw a soft mint link toward those anchors, so the
+ * illustration and the background read as one system.
  *
  * Decorative only, so the canvas is aria-hidden and never takes the pointer.
+ * The page root must establish a stacking context (`isolation: isolate`) and
+ * keep an opaque background; the canvas paints above that background and
+ * behind every piece of content.
  */
 ---
 
@@ -15,7 +19,7 @@
 <style>
   .v2-mesh {
     position: fixed;
-    z-index: 0;
+    z-index: -1;
     inset: 0;
     pointer-events: none;
   }
@@ -23,6 +27,7 @@
 
 <script>
   type Node = { x: number; y: number; vx: number; vy: number; r: number };
+  type Point = { x: number; y: number };
 
   const canvas = document.querySelector<HTMLCanvasElement>('canvas.v2-mesh');
   const ctx = canvas?.getContext('2d');
@@ -32,6 +37,8 @@
     const LINK = 168;
     /** Radius around the pointer that lights nodes up. */
     const REACH = 200;
+    /** Reach between a node and a blueprint anchor. */
+    const ANCHOR_LINK = 190;
     const BASE = '122, 138, 170';
     const LIT = '0, 255, 200';
 
@@ -39,9 +46,11 @@
     const finePointer = window.matchMedia('(pointer: fine)');
 
     let nodes: Node[] = [];
+    let anchors: Point[] = [];
     let w = 0;
     let h = 0;
     let raf = 0;
+    let nextAnchorRead = 0;
     const pointer = { x: 0, y: 0, active: false };
 
     function build() {
@@ -64,6 +73,25 @@
         vy: (Math.random() - 0.5) * 0.16,
         r: 1.1 + Math.random() * 1.3,
       }));
+
+      readAnchors();
+    }
+
+    /**
+     * Blueprint anchors are SVG shapes, so their client rect already accounts
+     * for the current scale and scroll position. Hidden variants (the mobile
+     * art on desktop, and the reverse) collapse to a zero rect and are skipped.
+     */
+    function readAnchors() {
+      const elements = document.querySelectorAll<SVGElement>('[data-mesh-anchor]');
+      const next: Point[] = [];
+      elements.forEach((element) => {
+        const rect = element.getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) return;
+        next.push({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+      });
+      anchors = next;
+      nextAnchorRead = performance.now() + 320;
     }
 
     /** How strongly the pointer lights this node, 0 to 1. */
@@ -73,8 +101,25 @@
       return d > REACH ? 0 : 1 - d / REACH;
     }
 
-    function draw() {
+    function draw(staticFrame = false) {
+      const now = performance.now();
+      if (now > nextAnchorRead) readAnchors();
+
       ctx!.clearRect(0, 0, w, h);
+
+      if (anchors.length) {
+        for (const a of anchors) {
+          const pulse = staticFrame ? 0 : Math.sin(now / 900 + anchors.indexOf(a)) * 0.5 + 0.5;
+          const proximity = pointer.active
+            ? Math.max(0, 1 - Math.hypot(a.x - pointer.x, a.y - pointer.y) / 260)
+            : 0;
+          ctx!.strokeStyle = `rgba(${LIT}, ${0.1 + proximity * 0.26 + pulse * 0.05})`;
+          ctx!.lineWidth = 1;
+          ctx!.beginPath();
+          ctx!.arc(a.x, a.y, 3.4 + pulse * 1.4 + proximity * 2.2, 0, Math.PI * 2);
+          ctx!.stroke();
+        }
+      }
 
       for (let i = 0; i < nodes.length; i += 1) {
         const a = nodes[i];
@@ -93,6 +138,41 @@
           ctx!.moveTo(a.x, a.y);
           ctx!.lineTo(b.x, b.y);
           ctx!.stroke();
+        }
+
+        // Bridge up to two nearby anchors: the visible seam between the
+        // constellation and the hero blueprint.
+        if (anchors.length) {
+          let first: Point | null = null;
+          let firstDistance = ANCHOR_LINK;
+          let second: Point | null = null;
+          let secondDistance = ANCHOR_LINK;
+          for (const anchor of anchors) {
+            const d = Math.hypot(a.x - anchor.x, a.y - anchor.y);
+            if (d < firstDistance) {
+              second = first;
+              secondDistance = firstDistance;
+              first = anchor;
+              firstDistance = d;
+            } else if (d < secondDistance) {
+              second = anchor;
+              secondDistance = d;
+            }
+          }
+
+          for (const [anchor, d] of [
+            [first, firstDistance],
+            [second, secondDistance],
+          ] as const) {
+            if (!anchor) continue;
+            const alpha = (1 - d / ANCHOR_LINK) * 0.2;
+            ctx!.strokeStyle = `rgba(${LIT}, ${alpha})`;
+            ctx!.lineWidth = 0.9;
+            ctx!.beginPath();
+            ctx!.moveTo(a.x, a.y);
+            ctx!.lineTo(anchor.x, anchor.y);
+            ctx!.stroke();
+          }
         }
 
         ctx!.fillStyle = `rgba(${la > 0.05 ? LIT : BASE}, ${0.3 + la * 0.65})`;
@@ -126,7 +206,7 @@
 
     function rebuild() {
       build();
-      if (reduced.matches) draw();
+      if (reduced.matches) draw(true);
     }
 
     document.addEventListener('visibilitychange', () => {
@@ -142,6 +222,17 @@
         start();
       }, 180);
     });
+
+    // The canvas is fixed to the viewport, so scroll only moves the anchors.
+    // Reading them every few hundred milliseconds keeps the seam aligned
+    // without measuring layout on every frame.
+    window.addEventListener(
+      'scroll',
+      () => {
+        nextAnchorRead = 0;
+      },
+      { passive: true },
+    );
 
     if (finePointer.matches) {
       // The canvas is fixed to the viewport, so client coordinates are already
@@ -161,7 +252,7 @@
     reduced.addEventListener('change', () => {
       stop();
       pointer.active = false;
-      if (reduced.matches) draw();
+      if (reduced.matches) draw(true);
       else start();
     });
 

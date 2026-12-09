@@ -16,6 +16,17 @@ const base = import.meta.env.BASE_URL.endsWith('/')
   : `${import.meta.env.BASE_URL}/`;
 const orderedProjects = orderProjects(projects);
 const total = String(orderedProjects.length).padStart(2, '0');
+
+// The long-form status strings explain roadmap stage on the case study page;
+// cards only need a one-word signal so the meta row stays on one line.
+const shortStatus = (status?: string) => {
+  if (!status) return null;
+  const value = status.toLowerCase();
+  if (value.includes('progress') || value.includes('working')) return 'In progress';
+  if (value.includes('published')) return 'Published';
+  if (value.includes('live')) return 'Live';
+  return status;
+};
 ---
 
 <section class="v2-section v2-carousel-section" id="projects" aria-labelledby="projects-title">
@@ -71,8 +82,11 @@ const total = String(orderedProjects.length).padStart(2, '0');
 
                 <div class="v2-slide-body">
                   <div class="v2-project-meta">
-                    <span>{detail?.category ?? 'Software Product'}</span>
-                    {detail?.timeline && <small>{detail.timeline}</small>}
+                    <span class="v2-meta-type">{detail?.category ?? 'Software Product'}</span>
+                    {shortStatus(detail?.status) && (
+                      <span class="v2-meta-status">{shortStatus(detail?.status)}</span>
+                    )}
+                    {detail?.timeline && <span class="v2-meta-timeline">{detail.timeline}</span>}
                   </div>
                   <h3>{project.title}</h3>
                   <p class="v2-slide-summary">{summary}</p>
@@ -116,6 +130,17 @@ const total = String(orderedProjects.length).padStart(2, '0');
 
       <span class="v2-carousel-count" data-carousel-count aria-live="polite">01 / {total}</span>
 
+      <button
+        class="v2-carousel-btn v2-carousel-pause"
+        type="button"
+        data-carousel-pause
+        aria-label="Pause automatic slideshow"
+        hidden
+      >
+        <svg class="v2-icon-pause" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+        <svg class="v2-icon-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+      </button>
+
       <button class="v2-carousel-btn" type="button" data-carousel-next aria-label="Next project">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </button>
@@ -147,7 +172,58 @@ const total = String(orderedProjects.length).padStart(2, '0');
       let index = 0;
       let suppressClick = false;
 
+      const pauseButton = root.querySelector<HTMLButtonElement>('[data-carousel-pause]');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const AUTOPLAY_MS = 5000;
+
+      let autoplayTimer = 0;
+      let userPaused = false;
+      let hovering = false;
+      let focused = false;
+      let dragging = false;
+
       const pad = (value: number) => String(value).padStart(2, '0');
+
+      const canAutoplay = () => slides.length > 1 && !reduceMotion.matches && !userPaused;
+      const isHeld = () => hovering || focused || dragging || document.hidden;
+
+      const syncAutoplayChrome = () => {
+        if (pauseButton) {
+          const available = slides.length > 1 && !reduceMotion.matches;
+          pauseButton.hidden = !available;
+          pauseButton.dataset.paused = String(userPaused);
+          pauseButton.setAttribute(
+            'aria-label',
+            userPaused ? 'Play automatic slideshow' : 'Pause automatic slideshow',
+          );
+        }
+
+        // Auto-advances should not interrupt a screen reader every few seconds.
+        // Manual interaction (hover, focus, drag) re-enables announcements.
+        if (counter) counter.setAttribute('aria-live', canAutoplay() && !isHeld() ? 'off' : 'polite');
+      };
+
+      const stopAutoplay = () => {
+        if (autoplayTimer) window.clearTimeout(autoplayTimer);
+        autoplayTimer = 0;
+      };
+
+      const scheduleAutoplay = () => {
+        stopAutoplay();
+        syncAutoplayChrome();
+        if (!canAutoplay() || isHeld()) return;
+
+        autoplayTimer = window.setTimeout(() => {
+          autoplayTimer = 0;
+          update(index + 1);
+          scheduleAutoplay();
+        }, AUTOPLAY_MS);
+      };
+
+      const restartAutoplay = () => {
+        stopAutoplay();
+        scheduleAutoplay();
+      };
 
       const update = (target: number) => {
         index = ((target % slides.length) + slides.length) % slides.length;
@@ -167,19 +243,71 @@ const total = String(orderedProjects.length).padStart(2, '0');
         if (counter) counter.textContent = `${pad(index + 1)} / ${pad(slides.length)}`;
       };
 
-      prev?.addEventListener('click', () => update(index - 1));
-      next?.addEventListener('click', () => update(index + 1));
-      dots.forEach((dot) => {
-        dot.addEventListener('click', () => update(Number(dot.dataset.index ?? 0)));
+      prev?.addEventListener('click', () => {
+        update(index - 1);
+        restartAutoplay();
       });
+
+      next?.addEventListener('click', () => {
+        update(index + 1);
+        restartAutoplay();
+      });
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          update(Number(dot.dataset.index ?? 0));
+          restartAutoplay();
+        });
+      });
+
+      pauseButton?.addEventListener('click', () => {
+        userPaused = !userPaused;
+        syncAutoplayChrome();
+        if (userPaused) stopAutoplay();
+        else restartAutoplay();
+      });
+
+      root.addEventListener('pointerenter', () => {
+        hovering = true;
+        scheduleAutoplay();
+      });
+
+      root.addEventListener('pointerleave', () => {
+        hovering = false;
+        scheduleAutoplay();
+      });
+
+      root.addEventListener('focusin', (event) => {
+        // The pause/play toggle is the explicit way to drive the slideshow, so
+        // it must not put autoplay back into a held state.
+        focused = event.target !== pauseButton;
+        scheduleAutoplay();
+      });
+
+      root.addEventListener('focusout', (event) => {
+        const nextTarget = event.relatedTarget as Node | null;
+        if (nextTarget && root.contains(nextTarget)) {
+          focused = nextTarget !== pauseButton;
+          scheduleAutoplay();
+          return;
+        }
+        focused = false;
+        scheduleAutoplay();
+      });
+
+      document.addEventListener('visibilitychange', scheduleAutoplay);
+
+      reduceMotion.addEventListener('change', scheduleAutoplay);
 
       viewport.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowLeft') {
           event.preventDefault();
           update(index - 1);
+          restartAutoplay();
         } else if (event.key === 'ArrowRight') {
           event.preventDefault();
           update(index + 1);
+          restartAutoplay();
         }
       });
 
@@ -188,12 +316,19 @@ const total = String(orderedProjects.length).padStart(2, '0');
 
       viewport.addEventListener('pointerdown', (event) => {
         if (event.pointerType === 'mouse' && event.button !== 0) return;
+        dragging = true;
+        stopAutoplay();
+        syncAutoplayChrome();
         pointerStartX = event.clientX;
         pointerStartY = event.clientY;
       });
 
       viewport.addEventListener('pointerup', (event) => {
-        if (pointerStartX === null) return;
+        dragging = false;
+        if (pointerStartX === null) {
+          scheduleAutoplay();
+          return;
+        }
         const deltaX = event.clientX - pointerStartX;
         const deltaY = event.clientY - pointerStartY;
         pointerStartX = null;
@@ -205,10 +340,14 @@ const total = String(orderedProjects.length).padStart(2, '0');
             suppressClick = false;
           }, 350);
         }
+
+        restartAutoplay();
       });
 
       viewport.addEventListener('pointercancel', () => {
+        dragging = false;
         pointerStartX = null;
+        scheduleAutoplay();
       });
 
       viewport.addEventListener(
@@ -222,6 +361,8 @@ const total = String(orderedProjects.length).padStart(2, '0');
       );
 
       update(0);
+      syncAutoplayChrome();
+      scheduleAutoplay();
     });
   };
 

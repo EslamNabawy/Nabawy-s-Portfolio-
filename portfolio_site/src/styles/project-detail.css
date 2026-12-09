@@ -15,6 +15,7 @@
   --pd-dim: #3a4560;
   --pd-ease: cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
+  isolation: isolate;
   min-height: 100vh;
   overflow-x: hidden;
   background: var(--pd-ink);
@@ -40,14 +41,6 @@
 .pd-project img {
   display: block;
   max-width: 100%;
-}
-
-#pd-bg-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  opacity: 0.32;
-  pointer-events: none;
 }
 
 .pd-progress {

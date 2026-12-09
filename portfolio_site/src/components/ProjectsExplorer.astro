@@ -19,6 +19,16 @@ const countFor = (category: string) =>
     ? orderedProjects.length
     : orderedProjects.filter((project) => projectCategory(project.slug) === category).length;
 
+// Keep the card row scannable; the full status lives on the case study page.
+const shortStatus = (status?: string) => {
+  if (!status) return null;
+  const value = status.toLowerCase();
+  if (value.includes('progress') || value.includes('working')) return 'In progress';
+  if (value.includes('published')) return 'Published';
+  if (value.includes('live')) return 'Live';
+  return status;
+};
+
 const filters = [
   { id: 'all', label: 'All Work' },
   { id: 'devops-aiops', label: 'DevOps & AIOps' },
@@ -71,8 +81,11 @@ const filters = [
           </div>
           <div class="v2-project-body">
             <div class="v2-project-meta">
-              <span>{detail?.category ?? 'Software Product'}</span>
-              {detail?.timeline && <small>{detail.timeline}</small>}
+              <span class="v2-meta-type">{detail?.category ?? 'Software Product'}</span>
+              {shortStatus(detail?.status) && (
+                <span class="v2-meta-status">{shortStatus(detail?.status)}</span>
+              )}
+              {detail?.timeline && <span class="v2-meta-timeline">{detail.timeline}</span>}
             </div>
             <h3>{project.title}</h3>
             <p class="v2-project-role">{project.role ?? 'Software Engineer'}</p>

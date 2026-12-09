@@ -5,6 +5,7 @@
   --site-nav-h: 68px;
   --site-nav-pad: clamp(20px, 4vw, 80px);
   --site-green: #00ffc8;
+  --site-cta-fg: #05080c;
   --site-muted: #7a8aaa;
   --site-text: #e4eaf6;
   --site-border: rgba(255, 255, 255, 0.075);
@@ -113,7 +114,7 @@
   transform: scaleX(1);
 }
 
-.site-nav-cta {
+.site-nav a.site-nav-cta {
   grid-area: cta;
   justify-self: end;
   display: inline-flex;
@@ -122,7 +123,7 @@
   justify-content: center;
   border-radius: 8px;
   background: var(--site-green);
-  color: #090d16;
+  color: var(--site-cta-fg);
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.73rem;
   font-weight: 800;
@@ -135,8 +136,15 @@
     transform 180ms ease;
 }
 
-.site-nav-cta:hover,
-.site-nav-cta:focus-visible {
+.site-nav a.site-nav-cta:visited,
+.site-nav a.site-nav-cta:hover,
+.site-nav a.site-nav-cta:focus-visible,
+.site-nav a.site-nav-cta:active {
+  color: var(--site-cta-fg);
+}
+
+.site-nav a.site-nav-cta:hover,
+.site-nav a.site-nav-cta:focus-visible {
   box-shadow: 0 0 28px rgba(0, 255, 200, 0.38);
   outline: none;
   transform: translateY(-1px);
