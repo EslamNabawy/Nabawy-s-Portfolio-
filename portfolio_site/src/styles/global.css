@@ -1812,7 +1812,7 @@ picture {
   border-radius: 5px;
   background: var(--chip-surface);
   color: var(--chip-fg);
-  cursor: pointer;
+  cursor: default;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.66rem;
   font-weight: 700;
@@ -1828,17 +1828,25 @@ picture {
 .v2-skill-tag:hover,
 .v2-tech-tag:hover,
 .pd-project .pd-stack-tag:hover {
-  border-color: rgba(0, 255, 200, 0.4);
-  background: rgba(0, 255, 200, 0.08);
+  border-color: rgba(0, 255, 200, 0.24);
+  background: rgba(0, 255, 200, 0.07);
   color: var(--chip-accent);
-  transform: translateY(-1px);
+  transform: none;
 }
 
 /* Faint accent: this chip matches whatever is currently selected. */
 .v2-skill-tag-hot,
 .pd-project .pd-stack-tag.is-hot {
-  border-color: rgba(0, 255, 200, 0.22);
-  background: rgba(0, 255, 200, 0.05);
+  border-color: rgba(0, 255, 200, 0.24);
+  background: rgba(0, 255, 200, 0.07);
+  color: var(--chip-accent);
+}
+
+/* Capability tags are intentionally uniform at rest. Interaction provides the
+   emphasis, so the grid never looks like it contains disabled skills. */
+.v2-skill-tag {
+  border-color: rgba(0, 255, 200, 0.24);
+  background: rgba(0, 255, 200, 0.07);
   color: var(--chip-accent);
 }
 

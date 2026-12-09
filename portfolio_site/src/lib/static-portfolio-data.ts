@@ -120,7 +120,8 @@ export const staticPortfolioData: StaticPortfolioData = {
     skill('observability-aiops', 'Observability & AIOps', ['Prometheus', 'Grafana', 'Loki', 'Tempo', 'OpenTelemetry', 'Alerting', 'Alert Correlation', 'Root Cause Analysis', 'Anomaly Detection', 'Chaos Engineering', 'Chaos Mesh', 'Incident Remediation'], 20),
     skill('ai-automation', 'AI & Automation', ['Python', 'FastAPI', 'scikit-learn', 'LightGBM', 'LLM Integration', 'Ollama', 'RAG (Retrieval-Augmented Generation)', 'ChromaDB', 'LangGraph', 'n8n', 'Webhooks', 'OpenAI', 'Claude', 'Groq', 'Gemini', 'OpenRouter'], 30),
     skill('backend-data', 'Backend & Data', ['PostgreSQL', 'Supabase Edge Functions', 'Redis', 'Firebase', 'REST APIs', 'SQL', 'SQLite', 'Drift', 'Hive', 'NoSQL', 'Google Sheets API', 'Data Modeling'], 40),
-    skill('software-engineering', 'Software Engineering', ['JavaScript', 'Dart', 'Flutter', 'React', 'WebRTC', 'Software Architecture', 'Clean Code', 'OOP', 'Design Patterns', 'Data Structures & Algorithms', 'Melos Monorepo'], 50),
+    skill('product-frontend', 'Product & Frontend Engineering', ['JavaScript', 'Dart', 'Flutter', 'React', 'WebRTC', 'Responsive UI'], 50),
+    skill('software-engineering', 'Software Engineering', ['Software Architecture', 'Clean Code', 'OOP', 'Design Patterns', 'Data Structures & Algorithms', 'Melos Monorepo'], 60),
   ],
   projects: [
     project({
@@ -314,6 +315,36 @@ export const staticPortfolioData: StaticPortfolioData = {
       display_order: 1,
     }),
     project({
+      id: 'spellcast',
+      title: 'SpellCast',
+      slug: 'spellcast',
+      description:
+        'A gamified spelling trainer that turns see, memorize, type, and check into a focused practice loop. Spaced repetition brings missed words back at the right time while progress stays private in the browser.',
+      short_description:
+        'A local-first spelling trainer with spaced repetition, custom word lists, and focused practice sessions.',
+      role: 'Product Engineer',
+      impact:
+        'Built a dependency-free learning tool that makes spelling practice measurable, repeatable, and easy to resume.',
+      architecture_notes:
+        'A plain HTML, CSS, and JavaScript app keeps the learning loop fast and portable. Browser localStorage holds the review deck, custom words, streaks, and preferences with no account or backend required.',
+      case_study_markdown:
+        'SpellCast combines a short memory challenge with a lightweight spaced-repetition scheduler, so the interface stays calm while the review system handles what should return next.',
+      tech_stack: ['HTML', 'CSS', 'JavaScript', 'localStorage', 'GitHub Pages'],
+      project_images: [
+        projectImage('spellcast-cover', 'spellcast', 'project-assets/spellcast/cover.png', 'SpellCast project cover', 0),
+        projectImage('spellcast-themes', 'spellcast', 'project-assets/spellcast/screens/01_themes.png', 'SpellCast theme and streak settings', 10),
+        projectImage('spellcast-feedback', 'spellcast', 'project-assets/spellcast/screens/02_feedback.png', 'SpellCast answer feedback and review state', 20),
+        projectImage('spellcast-setup', 'spellcast', 'project-assets/spellcast/screens/03_setup.png', 'SpellCast session setup', 30),
+        projectImage('spellcast-progress', 'spellcast', 'project-assets/spellcast/screens/04_progress.png', 'SpellCast progress and category performance', 40),
+      ],
+      github_url: 'https://github.com/EslamNabawy/SpellCast',
+      live_url: 'https://eslamnabawy.github.io/SpellCast/',
+      image_url: 'project-assets/spellcast/cover.png',
+      card_image_url: 'project-assets/spellcast/card.png',
+      featured: true,
+      display_order: 4,
+    }),
+    project({
       id: 'ai-workflow-automation',
       title: 'Omnichannel AI Support',
       slug: 'ai-workflow-automation',
@@ -362,7 +393,13 @@ export const staticPortfolioData: StaticPortfolioData = {
         ),
       ],
       github_url: null,
-      live_url: 'https://eslamnabawy.github.io/DevOps-By-Nabawy',
+      live_url: 'https://eslamnabawy.github.io/DevOps-By-Nabawy/tracks/linux',
+      live_links: [
+        { label: 'Linux track', href: 'https://eslamnabawy.github.io/DevOps-By-Nabawy/tracks/linux' },
+        { label: 'Linux 101', href: 'https://eslamnabawy.github.io/linux101/#home/home' },
+        { label: 'Terraform foundations', href: 'https://eslamnabawy.github.io/TerraForm-By-Nabawy/books/vol1-foundations.html' },
+        { label: 'CI/CD guide', href: 'https://eslamnabawy.github.io/cicd-by-nabawy/' },
+      ],
       image_url: 'project-assets/devops-library/cover.png',
       featured: false,
       display_order: 50,

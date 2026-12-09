@@ -182,7 +182,7 @@
 
 .v2-hero {
   display: flex;
-  min-height: 100svh;
+  min-height: min(100svh, 1080px);
   align-items: flex-start;
   overflow: hidden;
   padding: clamp(76px, calc(68px + 2.5svh), 92px) clamp(20px, 4vw, 80px) clamp(24px, 4svh, 44px);
@@ -316,9 +316,8 @@
   display: inline-block;
   padding-bottom: 0.14em;
   padding-right: 0.04em;
-  background: linear-gradient(100deg, var(--v2-green), var(--v2-blue) 50%, var(--v2-purple));
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
 }
 
 .v2-hero-description {
@@ -1334,10 +1333,9 @@
 }
 
 .v2-contact h2 em {
-  background: linear-gradient(100deg, var(--v2-green), var(--v2-blue) 50%, var(--v2-purple));
-  background-clip: text;
+  color: #fff;
   font-style: normal;
-  -webkit-text-fill-color: transparent;
+  -webkit-text-fill-color: #fff;
 }
 
 .v2-contact-inner > span {
@@ -1456,6 +1454,13 @@
 @media (width >= 900px) {
   .v2-skill-groups {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1200px) {
+  .v2-skill-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
   }
 }
 
@@ -1661,6 +1666,82 @@
 
   .v2-float-tag {
     animation: none;
+  }
+}
+
+/* Skills are compact reference labels, not filters. Keep every label at the
+   same visual weight and remove the old hover affordance now that project
+   cards no longer dim or cross-highlight from this section. */
+.v2-skill-tag,
+.v2-tech-tag {
+  cursor: default;
+}
+
+.v2-skill-tag {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--v2-text);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+  padding: 0;
+  opacity: 1;
+}
+
+.v2-skill-tag:not(:last-child)::after {
+  margin-left: 14px;
+  color: var(--v2-green);
+  content: '·';
+}
+
+.v2-skill-tag:hover,
+.v2-tech-tag:hover {
+  color: var(--v2-green);
+  transform: none;
+}
+
+@media screen and (min-width: 2400px) {
+  .v2-portfolio {
+    --v2-content-max: 2560px;
+    --v2-content-pad: clamp(80px, 4vw, 160px);
+    --v2-section-pad: clamp(96px, 6vw, 160px);
+  }
+
+  .v2-hero {
+    min-height: min(100svh, 1080px);
+    padding-top: 120px;
+    padding-bottom: 72px;
+  }
+
+  .v2-hero-inner {
+    max-width: 2560px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(48px, 5vw, 160px);
+  }
+
+  .v2-hero-copy {
+    max-width: 1200px;
+  }
+
+  .v2-hero-title {
+    font-size: clamp(5.85rem, 6vw, 8rem);
+  }
+
+  .v2-hero-description {
+    max-width: 48rem;
+    font-size: 1.2rem;
+  }
+
+  .v2-hero-art--desktop {
+    width: min(100%, 520px);
+    max-height: calc(100svh - 240px);
+  }
+
+  .v2-project-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -1894,5 +1975,22 @@
   .v2-project-card:hover .v2-project-media img,
   .v2-project-card:hover .v2-project-cta i {
     transform: none;
+  }
+}
+
+/* Final 4K overrides: this must remain after the legacy 1440px desktop rule. */
+@media screen and (min-width: 2400px) {
+  .v2-hero-inner,
+  .v2-section-inner {
+    max-width: 2560px;
+  }
+
+  .v2-hero-inner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(48px, 5vw, 160px);
+  }
+
+  .v2-project-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

@@ -28,6 +28,54 @@ export type ProjectDetailContent = {
 };
 
 export const projectDetails: Record<string, ProjectDetailContent> = {
+  spellcast: {
+    category: 'Learning Tool',
+    subtitle: 'A focused spelling loop built for memory, feedback, and return visits',
+    type: 'Open-source web app',
+    platform: 'HTML, CSS, JavaScript, GitHub Pages',
+    timeline: '2026',
+    status: 'Live project',
+    highlights: [
+      {
+        title: 'Practice follows a memorable loop',
+        description:
+          'Show the word, let it disappear, type from memory, and check the answer. Each step has one job, so the session feels quick instead of instructional.',
+      },
+      {
+        title: 'Review timing adapts to the learner',
+        description:
+          'Every word gets its own interval and ease. Missed words return sooner, while mastered words move toward longer intervals and a 21-day mastery target.',
+      },
+      {
+        title: 'Progress stays local and portable',
+        description:
+          'Scores, custom words, review cards, and preferences live in localStorage. Import and export make the deck portable without an account or a backend.',
+      },
+    ],
+    decisions: [
+      {
+        title: 'No backend in the critical path',
+        description:
+          'A browser-only architecture keeps the trainer instant, deployable as static files, and private by default.',
+      },
+      {
+        title: 'Anti-cheat without making practice hostile',
+        description:
+          'Paste, autocomplete, and keyboard suggestions are suppressed during the answer step while visible focus and keyboard controls keep the interaction usable.',
+      },
+      {
+        title: 'Accessibility is part of the game loop',
+        description:
+          'AA contrast, aria-live feedback, clear focus states, and reduced-motion support are built into both light and dark themes.',
+      },
+    ],
+    layers: [
+      { name: 'Experience', items: ['Show → memorize → type → check', 'Keyboard-first controls', 'Light and dark themes'] },
+      { name: 'Learning engine', items: ['Spaced repetition', 'Per-word intervals', 'Streak and bucket feedback'] },
+      { name: 'Local state', items: ['Custom words', 'Import/export JSON', 'Browser localStorage'] },
+      { name: 'Delivery', items: ['Static HTML/CSS/JS', 'GitHub Pages', 'No runtime dependencies'] },
+    ],
+  },
   'sentinels': {
     category: 'AIOps Platform',
     subtitle: 'Autonomous AIOps platform: detect, diagnose, fix, notify',

@@ -78,20 +78,6 @@ const skillGroups =
         },
       ];
 
-const highlightedSkills = new Set([
-  'Kubernetes',
-  'Docker',
-  'Linux',
-  'Python',
-  'Prometheus',
-  'Grafana',
-  'Ollama',
-  'n8n',
-  'GitHub Actions',
-  'Flutter',
-  'Terraform',
-]);
-
 const skillId = (category: string) => `skill-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
 const projectTone = (project: Project) =>
@@ -121,6 +107,7 @@ const skillCode = (category: string) => {
   if (normalized.includes('mobile')) return 'UI';
   if (normalized.includes('backend')) return 'DB';
   if (normalized.includes('automation') || normalized.includes('ai')) return 'AI';
+  if (normalized.includes('frontend') || normalized.includes('product')) return 'UI';
   if (normalized.includes('engineering')) return 'CS';
   return category.slice(0, 2).toUpperCase();
 };
@@ -334,7 +321,7 @@ const icon = (name: string) => name;
       <div class="v2-section-head">
         <p class="v2-section-tag">Skills</p>
         <h2>Capabilities, grouped for delivery</h2>
-        <span>Resume-backed skills grouped the way the work happens: infrastructure and CI/CD, observability and AIOps, AI automation, backend and data, and software engineering practice.</span>
+        <span>Resume-backed skills grouped across infrastructure, observability, AI automation, data, product engineering, and software engineering practice.</span>
       </div>
 
       <div class="v2-skills-layout">
@@ -349,15 +336,9 @@ const icon = (name: string) => name;
               </div>
               <div class="v2-skill-tags">
                 {group.items.map((item) => (
-                  <button
-                    type="button"
-                    class:list={['v2-skill-tag', highlightedSkills.has(item) && 'v2-skill-tag-hot']}
-                    data-skill={item.toLowerCase()}
-                    aria-pressed="false"
-                    title={`Click to highlight projects built with ${item}`}
-                  >
+                  <span class="v2-skill-tag">
                     {item}
-                  </button>
+                  </span>
                 ))}
               </div>
             </article>
@@ -433,14 +414,9 @@ const icon = (name: string) => name;
                   <p class="v2-project-description">{project.short_description ?? project.description}</p>
                   <div class="v2-project-stack">
                     {project.tech_stack.slice(0, 4).map((item) => (
-                      <button
-                        type="button"
-                        class="v2-tech-tag"
-                        data-tech={item.toLowerCase()}
-                        title={`Find ${item} in Capabilities`}
-                      >
+                      <span class="v2-tech-tag">
                         {item}
-                      </button>
+                      </span>
                     ))}
                     {project.tech_stack.length > 4 && (
                       <span
@@ -697,83 +673,6 @@ const icon = (name: string) => name;
         });
       });
     }
-
-    // ── Skill-to-Project Cross-Highlighting System ──────────────────────
-    const skillButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.v2-skill-tag'));
-    const techButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.v2-tech-tag'));
-
-    let activeSkill: string | null = null;
-
-    function setSkillHighlight(skill: string | null) {
-      if (activeSkill === skill) skill = null; // Toggle off on second click
-      activeSkill = skill;
-
-      skillButtons.forEach((btn) => {
-        const isCurrent = btn.dataset.skill === skill;
-        btn.classList.toggle('is-active', isCurrent);
-        btn.setAttribute('aria-pressed', String(isCurrent));
-      });
-
-      projectCards.forEach((card) => {
-        const stackText = card.dataset.techStack || '[]';
-        let stack: string[] = [];
-        try { stack = JSON.parse(stackText); } catch { /* ignore */ }
-        const matchBadge = card.querySelector<HTMLElement>('.v2-project-match-badge');
-
-        if (!skill) {
-          card.classList.remove('is-skill-matched', 'is-skill-dimmed');
-          if (matchBadge) matchBadge.hidden = true;
-          return;
-        }
-
-        const isMatched = stack.some((tech) => tech.includes(skill!) || skill!.includes(tech));
-
-        if (isMatched) {
-          card.classList.add('is-skill-matched');
-          card.classList.remove('is-skill-dimmed');
-          if (matchBadge) {
-            matchBadge.textContent = `✨ Uses ${skill}`;
-            matchBadge.hidden = false;
-          }
-        } else {
-          card.classList.remove('is-skill-matched');
-          card.classList.add('is-skill-dimmed');
-          if (matchBadge) matchBadge.hidden = true;
-        }
-      });
-    }
-
-    skillButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const skill = btn.dataset.skill || null;
-        setSkillHighlight(skill);
-      });
-    });
-
-    techButtons.forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const tech = btn.dataset.tech;
-        if (!tech) return;
-
-        const skillsSection = document.getElementById('skills');
-        skillsSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-        const matchingBtn = skillButtons.find(
-          (sBtn) => sBtn.dataset.skill === tech || sBtn.dataset.skill?.includes(tech) || tech.includes(sBtn.dataset.skill || '')
-        );
-
-        if (matchingBtn) {
-          setSkillHighlight(matchingBtn.dataset.skill || null);
-          const group = matchingBtn.closest<HTMLElement>('.v2-skill-group');
-          if (group) {
-            group.classList.add('v2-skill-group-flash');
-            window.setTimeout(() => group.classList.remove('v2-skill-group-flash'), 1200);
-          }
-        }
-      });
-    });
 
     // ── Interactive Timeline Explorer Handlers ──────────────────────────────
     const expPills = Array.from(document.querySelectorAll<HTMLButtonElement>('.v2-exp-pill'));

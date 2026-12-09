@@ -4,7 +4,7 @@ import SmartImage from '../../components/SmartImage.astro';
 import ProjectHighlightIcon from '../../components/ProjectHighlightIcon.astro';
 import imageVariants from '../../lib/image-variants.json';
 import { getPortfolioData, getProjectHeroImage } from '../../lib/portfolio-data';
-import type { Project, SiteConfig } from '../../lib/types';
+import type { Project, ProjectImage, SiteConfig } from '../../lib/types';
 import '../../styles/project-detail.css';
 
 import { projectDetails } from '../../lib/project-details';
@@ -13,6 +13,7 @@ export async function getStaticPaths() {
   const { config, projects } = await getPortfolioData();
   const preferredProjectOrder = [
     'brox',
+    'spellcast',
     'rain-p2p-messenger',
     'campus-suit',
     'silvator',
@@ -55,23 +56,34 @@ const base = import.meta.env.BASE_URL.endsWith('/')
   : `${import.meta.env.BASE_URL}/`;
 const heroImage = getProjectHeroImage(project);
 const allImages = project.project_images ?? [];
-const heroAlt =
-  allImages.find((image) => image.image_url === heroImage)?.alt_text ??
-  `${project.title} project preview`;
-const galleryImages = allImages.filter((image) => image.image_url !== heroImage);
+const galleryCoverUrl =
+  project.image_url?.trim() || project.card_image_url?.trim() || heroImage.trim();
+const galleryCover = galleryCoverUrl
+  ? allImages.find((image) => image.image_url === galleryCoverUrl) ??
+    ({
+      id: `${project.id}-cover`,
+      project_id: project.id,
+      image_url: galleryCoverUrl,
+      alt_text: `${project.title} project cover`,
+      display_order: -1,
+      created_at: null,
+      updated_at: null,
+    } satisfies ProjectImage)
+  : null;
+const heroAlt = galleryCover?.alt_text ?? `${project.title} project preview`;
+const galleryImages = [
+  ...(galleryCover ? [galleryCover] : []),
+  ...allImages.filter((image) => image.image_url !== galleryCoverUrl),
+];
 const isSilvator = project.slug === 'silvator';
 const screenImages = isSilvator
-  ? galleryImages.filter((image) => /\/(?:mobile|desktop)\//i.test(image.image_url))
+  ? galleryImages.filter(
+      (image, index) => index === 0 || /\/(?:mobile|desktop)\//i.test(image.image_url),
+    )
   : galleryImages;
 const mascotImages = isSilvator
   ? galleryImages.filter((image) => !screenImages.includes(image))
   : [];
-const primaryScreen = screenImages[0] ?? null;
-const thumbImages = screenImages.slice(1);
-const galleryCount = screenImages.length + mascotImages.length;
-const mediaLabel = isSilvator
-  ? `${screenImages.length} app screens · ${mascotImages.length} mascots`
-  : `${galleryCount} screenshots`;
 
 const fullSizeSrc = (url: string) => {
   const key = url.startsWith(base) ? url.slice(base.length) : url.replace(/^\/+/, '');
@@ -101,11 +113,6 @@ const content = projectDetails[project.slug] ?? {
   layers: [{ name: 'Stack', items: project.tech_stack }],
 };
 
-const displayDate = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  year: 'numeric',
-});
-const updatedLabel = project.updated_at ? displayDate.format(new Date(project.updated_at)) : 'Current';
 const nextHref = `${base}projects/${nextProject.slug}/`;
 const nextSummary = nextProject.short_description ?? nextProject.description;
 const phoneHref = config.phone ? `tel:${config.phone.replace(/[^\d+]/g, '')}` : null;
@@ -143,6 +150,24 @@ const caseStudyBlocks: CaseStudyBlock[] = (project.case_study_markdown ?? '')
       .join(' ');
     return { quote, html: inlineHtml(text) };
   });
+
+const normalizeCopy = (value: string) =>
+  value
+    .replace(/<[^>]*>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+const overviewCopySeen = new Set([normalizeCopy(project.description)]);
+const uniqueImpact = project.impact && !overviewCopySeen.has(normalizeCopy(project.impact))
+  ? project.impact
+  : null;
+if (uniqueImpact) overviewCopySeen.add(normalizeCopy(uniqueImpact));
+const uniqueCaseStudyBlocks = caseStudyBlocks.filter((block) => {
+  const key = normalizeCopy(block.html);
+  if (!key || overviewCopySeen.has(key)) return false;
+  overviewCopySeen.add(key);
+  return true;
+});
 
 // Describe the project itself, not just its author, so a case study can appear
 // as a work rather than an anonymous page.
@@ -191,131 +216,149 @@ const projectSchema = {
       </nav>
     </header>
 
-    <section class="pd-hero" id="project-hero">
-      <div class:list={['pd-hero-media', `pd-tint-${project.slug}`]}>
-        {heroImage && (
-          <SmartImage src={heroImage} alt={heroAlt} sizes="100vw" loading="eager" fetchpriority="high" />
-        )}
-      </div>
-      <div class="pd-hero-overlay"></div>
+    <section class:list={['pd-hero', `pd-tint-${project.slug}`]} id="project-hero">
+      <div class="pd-hero-shell">
+        <div class="pd-hero-content">
+          <div class="pd-hero-head">
+            <div class="pd-hero-copy">
+              <p class="pd-eyebrow pd-reveal"><span></span>{content.category}</p>
+              <h1 class="pd-title pd-reveal">{project.title}</h1>
+              <p class="pd-subtitle pd-reveal">{content.subtitle}</p>
+            </div>
 
-      <div class="pd-hero-content">
-        <p class="pd-eyebrow pd-reveal"><span></span>{content.category}</p>
-        <h1 class="pd-title pd-reveal">{project.title}</h1>
-        <p class="pd-subtitle pd-reveal">{content.subtitle}</p>
-
-        <div class="pd-meta-row pd-reveal">
-          <span class="pd-tag">{content.platform}</span>
-          <span class="pd-dot"></span>
-          <span>{updatedLabel}</span>
-          <span class="pd-dot"></span>
-          <span>{project.featured ? 'Featured project' : 'Project case study'}</span>
-        </div>
-
-        <div class="pd-ctas pd-reveal">
-          {project.github_url && (
-            <a class="pd-btn pd-btn-fill" href={project.github_url} target="_blank" rel="noreferrer">
-              Source
-            </a>
-          )}
-          {project.live_url && (
-            <a class="pd-btn pd-btn-fill" href={project.live_url} target="_blank" rel="noreferrer">
-              Live Build
-            </a>
-          )}
-          {project.slug === 'fairmatch' && (
-            <a
-              class="pd-btn pd-btn-fill"
-              href={`${base}fairmatch-explainer.pdf`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Team Explainer (PDF)
-            </a>
-          )}
-          {screenImages.length > 0 && <a class="pd-btn pd-btn-line" href="#screens">Screenshots</a>}
-          <a class="pd-btn pd-btn-line" href="#details">Details</a>
-        </div>
-
-        <div class="pd-facts pd-reveal" aria-label="Project quick facts">
-          <div>
-            <span>Role</span>
-            <strong>{project.role ?? 'Software Engineer'}</strong>
+            <div class="pd-facts pd-reveal" aria-label="Project quick facts">
+              <div>
+                <span><svg class="pd-icon pd-icon--small" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2M8 13h8"/></svg>Role</span>
+                <strong>{project.role ?? 'Software Engineer'}</strong>
+              </div>
+              <div>
+                <span><svg class="pd-icon pd-icon--small" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="15" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/></svg>Type</span>
+                <strong>{content.type}</strong>
+              </div>
+              <div>
+                <span><svg class="pd-icon pd-icon--small" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg>Status</span>
+                <strong>{content.status}</strong>
+              </div>
+            </div>
           </div>
-          <div>
-            <span>Type</span>
-            <strong>{content.type}</strong>
-          </div>
-          <div>
-            <span>Media</span>
-            <strong>{mediaLabel}</strong>
-          </div>
+
+          {(project.github_url || project.live_url || project.slug === 'fairmatch') && (
+            <div class="pd-ctas pd-reveal">
+              {project.github_url && (
+                <a class="pd-btn pd-btn-fill pd-btn-source" href={project.github_url} target="_blank" rel="noreferrer">
+                  <svg class="pd-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.9c0-1.1.4-1.8 1-2.3-3.3-.4-6.8-1.6-6.8-7A5.4 5.4 0 0 1 10.7 4 5 5 0 0 1 15 4a5.4 5.4 0 0 1 1.5 3.8c0 5.4-3.5 6.6-6.8 7 .6.5 1 1.3 1 2.3V21"/></svg>
+                  Source
+                </a>
+              )}
+              {project.live_links?.length ? (
+                project.live_links.map((link) => (
+                  <a class="pd-btn pd-btn-live" href={link.href} target="_blank" rel="noreferrer">
+                    <svg class="pd-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
+                    {link.label}
+                  </a>
+                ))
+              ) : project.live_url ? (
+                <a class="pd-btn pd-btn-live" href={project.live_url} target="_blank" rel="noreferrer">
+                  <svg class="pd-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
+                  Live Build
+                </a>
+              ) : null}
+              {project.slug === 'fairmatch' && (
+                <a
+                  class="pd-btn pd-btn-fill"
+                  href={`${base}fairmatch-explainer.pdf`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Team Explainer (PDF)
+                </a>
+              )}
+            </div>
+          )}
+
         </div>
       </div>
     </section>
 
     <div class="pd-body" id="details">
       <div class="pd-main-col">
-        <section class="pd-section" id="overview">
-          <p class="pd-section-tag pd-reveal">Overview</p>
-          <h2 class="pd-section-title pd-reveal">What I built</h2>
-          <p class="pd-overview pd-reveal">{project.description}</p>
-          {project.impact && <p class="pd-overview pd-reveal">{project.impact}</p>}
-          {caseStudyBlocks.map((block) =>
-            block.quote ? (
-              <blockquote class="pd-overview pd-quote pd-reveal" set:html={block.html} />
-            ) : (
-              <p class="pd-overview pd-reveal" set:html={block.html} />
-            ),
-          )}
-        </section>
-
-        {screenImages.length > 0 && (
-          <section class="pd-section pd-screens-section" id="screens">
-            <p class="pd-section-tag pd-reveal">Screens</p>
-            <h2 class="pd-section-title pd-reveal">Product screenshots</h2>
-
-            {primaryScreen && (
-              <button
-                class="pd-screen-primary pd-reveal"
-                type="button"
-                data-full={fullSizeSrc(primaryScreen.image_url)}
-                data-alt={primaryScreen.alt_text ?? `${project.title} primary screenshot`}
-                aria-label={`Open ${primaryScreen.alt_text ?? `${project.title} primary screenshot`} in full screen`}
-              >
-                <SmartImage
-                  src={primaryScreen.image_url}
-                  alt={primaryScreen.alt_text ?? `${project.title} primary screenshot`}
-                  sizes="(min-width: 960px) 62vw, 92vw"
-                  loading="eager"
-                />
-                <span>{primaryScreen.alt_text ?? `${project.title} screen`}</span>
-              </button>
-            )}
-
-            {thumbImages.length > 0 && (
-              <div class="pd-screens-grid pd-reveal">
-                {thumbImages.map((image, index) => (
-                  <button
-                    class="pd-screen-thumb"
-                    type="button"
-                    data-full={fullSizeSrc(image.image_url)}
-                    data-alt={image.alt_text ?? `${project.title} screenshot ${index + 1}`}
-                    aria-label={`Open ${image.alt_text ?? `${project.title} screenshot ${index + 1}`} in full screen`}
-                  >
-                    <SmartImage
-                      src={image.image_url}
-                      alt={image.alt_text ?? `${project.title} screenshot ${index + 1}`}
-                      sizes="(min-width: 960px) 20vw, (min-width: 760px) 30vw, 92vw"
-                      loading="lazy"
-                    />
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                  </button>
-                ))}
-              </div>
+        <div class="pd-overview-row">
+          <section class="pd-section pd-overview-copy" id="overview">
+            <p class="pd-section-tag pd-reveal">Overview</p>
+            <h2 class="pd-section-title pd-reveal">What I built</h2>
+            <p class="pd-overview pd-reveal">{project.description}</p>
+            {uniqueImpact && <p class="pd-overview pd-reveal">{uniqueImpact}</p>}
+            {uniqueCaseStudyBlocks.map((block) =>
+              block.quote ? (
+                <blockquote class="pd-overview pd-quote pd-reveal" set:html={block.html} />
+              ) : (
+                <p class="pd-overview pd-reveal" set:html={block.html} />
+              ),
             )}
           </section>
-        )}
+
+          {screenImages.length > 0 && (
+            <section class="pd-gallery-inline" id="screens" aria-labelledby="screens-title">
+              <div class="pd-gallery-heading">
+                <p class="pd-section-tag pd-reveal">Product tour</p>
+                <h2 class="pd-gallery-title pd-reveal" id="screens-title">Product screenshots</h2>
+              </div>
+
+              <div class="pd-gallery" data-gallery-root role="region" aria-roledescription="carousel" aria-label={`${project.title} screenshots`}>
+                <div class="pd-gallery-stage" data-gallery-stage>
+                  <button
+                    class="pd-gallery-main"
+                    type="button"
+                    data-gallery-open
+                    aria-label={`Open ${screenImages[0]?.alt_text ?? `${project.title} screenshot 1`} in full screen`}
+                  >
+                    <img
+                      src={screenImages[0] ? fullSizeSrc(screenImages[0].image_url) : ''}
+                      alt={screenImages[0]?.alt_text ?? `${project.title} screenshot 1`}
+                      data-gallery-main-image
+                      draggable="false"
+                      loading="eager"
+                      decoding="async"
+                    />
+                    <span class="pd-gallery-hint">Click to expand</span>
+                  </button>
+                  <button class="pd-gallery-nav pd-gallery-nav--prev" type="button" data-gallery-prev aria-label="Previous screenshot">&larr;</button>
+                  <button class="pd-gallery-nav pd-gallery-nav--next" type="button" data-gallery-next aria-label="Next screenshot">&rarr;</button>
+                  <span class="pd-gallery-counter" data-gallery-counter aria-live="polite">01 / {String(screenImages.length).padStart(2, '0')}</span>
+                </div>
+
+                <div class="pd-gallery-thumbs" data-gallery-thumbs role="list" aria-label="Screenshot previews">
+                  {screenImages.map((image, index) => (
+                    <button
+                      class:list={[
+                        'pd-gallery-thumb',
+                        index === 0 && 'is-active',
+                        'pd-reveal',
+                      ]}
+                      type="button"
+                      role="listitem"
+                      data-gallery-thumb
+                      data-index={index}
+                      data-full={fullSizeSrc(image.image_url)}
+                      data-alt={image.alt_text ?? `${project.title} screenshot ${index + 1}`}
+                      aria-label={`Show screenshot ${index + 1} of ${screenImages.length}`}
+                      aria-current={index === 0 ? 'true' : undefined}
+                    >
+                      <SmartImage
+                        src={image.image_url}
+                        alt={image.alt_text ?? `${project.title} screenshot ${index + 1}`}
+                        class="pd-gallery-thumb-image"
+                        sizes="6rem"
+                        loading="lazy"
+                      />
+                      <span>{String(index + 1).padStart(2, '0')}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+        </div>
 
         {mascotImages.length > 0 && (
           <section class="pd-section pd-mascot-section" id="mascots">
@@ -374,8 +417,22 @@ const projectSchema = {
         </section>
 
         <section class="pd-section" id="architecture">
-          <p class="pd-section-tag pd-reveal">Architecture</p>
-          <h2 class="pd-section-title pd-reveal">How it is structured</h2>
+          <div class="pd-architecture-heading">
+            <div>
+              <p class="pd-section-tag pd-reveal">Architecture</p>
+              <h2 class="pd-section-title pd-reveal">How it is structured</h2>
+            </div>
+            {project.tech_stack.length > 0 && (
+              <div class="pd-arch-stack pd-reveal" aria-label="Technology stack">
+                <p class="pd-sidebar-label">Tech stack</p>
+                <div class="pd-stack">
+                  {project.tech_stack.map((item) => (
+                    <span class="pd-stack-tag is-hot">{item}</span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
 
           <div class="pd-arch-viz pd-reveal" role="region" aria-label="Interactive architecture diagram">
             <div class="pd-arch-flow">
@@ -415,64 +472,6 @@ const projectSchema = {
         </section>
       </div>
 
-      <aside class="pd-sidebar" aria-label="Project sidebar">
-        <div class="pd-sidebar-card pd-reveal-r">
-          <p class="pd-sidebar-label">Jump to</p>
-          <div class="pd-side-nav">
-            <a href="#overview" class="active">Overview</a>
-            {screenImages.length > 0 && <a href="#screens">Screenshots</a>}
-            {mascotImages.length > 0 && <a href="#mascots">Mascots</a>}
-            <a href="#highlights">Highlights</a>
-            <a href="#engineering">Engineering</a>
-            <a href="#architecture">Architecture</a>
-          </div>
-        </div>
-
-        <div class="pd-sidebar-card pd-reveal-r">
-          <p class="pd-sidebar-label">Project info</p>
-          <dl class="pd-info-list">
-            <div>
-              <dt>Type</dt>
-              <dd>{content.type}</dd>
-            </div>
-            <div>
-              <dt>Platform</dt>
-              <dd>{content.platform}</dd>
-            </div>
-            <div>
-              <dt>Timeline</dt>
-              <dd>{content.timeline}</dd>
-            </div>
-            <div>
-              <dt>Role</dt>
-              <dd>{project.role ?? 'Software Engineer'}</dd>
-            </div>
-            <div>
-              <dt>Status</dt>
-              <dd>{content.status}</dd>
-            </div>
-            <div>
-              <dt>Updated</dt>
-              <dd>{updatedLabel}</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="pd-sidebar-card pd-reveal-r">
-          <p class="pd-sidebar-label">Tech stack</p>
-          <div class="pd-stack">
-            {project.tech_stack.map((item) => (
-              <button class:list={['pd-stack-tag', 'is-hot']} type="button" aria-pressed="true">{item}</button>
-            ))}
-          </div>
-        </div>
-
-        <div class="pd-sidebar-card pd-sidebar-cta pd-reveal-r">
-          <p>Interested in similar work?</p>
-          {config.email && <a class="pd-btn pd-btn-fill" href={`${base}#contact`}>Get In Touch</a>}
-          <a class="pd-btn pd-btn-line" href={base}>Back to Portfolio</a>
-        </div>
-      </aside>
     </div>
 
     <section class="pd-next-project" id="next-project">
@@ -511,7 +510,7 @@ const projectSchema = {
       <button class="pd-lightbox-nav pd-lightbox-prev" type="button" aria-label="Previous screenshot" hidden>&larr;</button>
       {/* Hidden until opened, and lazy so the browser does not fetch it on load;
           the script swaps in the chosen screenshot. */}
-      {heroImage && <img src={fullSizeSrc(heroImage)} alt={heroAlt} loading="lazy" decoding="async" />}
+      {heroImage && <img data-lightbox-image src={fullSizeSrc(heroImage)} alt={heroAlt} loading="lazy" decoding="async" />}
       <button class="pd-lightbox-nav pd-lightbox-next" type="button" aria-label="Next screenshot" hidden>&rarr;</button>
       <p class="pd-lightbox-caption" id="pd-lightbox-title"></p>
     </div>
@@ -594,6 +593,114 @@ const projectSchema = {
     { threshold: 0.1 },
   );
   revealElements.forEach((element) => revealObserver.observe(element));
+
+  const lightbox = document.getElementById('pd-lightbox') as HTMLDivElement | null;
+  const lightboxImage = lightbox?.querySelector<HTMLImageElement>('[data-lightbox-image]');
+  const closeButton = lightbox?.querySelector<HTMLButtonElement>('.pd-lightbox-close');
+  const prevButton = lightbox?.querySelector<HTMLButtonElement>('.pd-lightbox-prev');
+  const nextButton = lightbox?.querySelector<HTMLButtonElement>('.pd-lightbox-next');
+  const lightboxCaption = lightbox?.querySelector<HTMLParagraphElement>('.pd-lightbox-caption');
+  const lightboxCounter = lightbox?.querySelector<HTMLParagraphElement>('.pd-lightbox-counter');
+
+  const gallery = document.querySelector<HTMLElement>('[data-gallery-root]');
+  const galleryItems = gallery
+    ? Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]'))
+    : [];
+  const galleryMain = gallery?.querySelector<HTMLImageElement>('[data-gallery-main-image]');
+  const galleryMainButton = gallery?.querySelector<HTMLButtonElement>('[data-gallery-open]');
+  const galleryCounter = gallery?.querySelector<HTMLElement>('[data-gallery-counter]');
+  const galleryPrev = gallery?.querySelector<HTMLButtonElement>('[data-gallery-prev]');
+  const galleryNext = gallery?.querySelector<HTMLButtonElement>('[data-gallery-next]');
+  const galleryThumbs = gallery?.querySelector<HTMLElement>('[data-gallery-thumbs]');
+  const mediaButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-full]'));
+  let activeIndex = 0;
+  let isFullscreen = false;
+  let pointerStartX: number | null = null;
+  let pointerDragged = false;
+
+  const updateGallery = (index: number, scrollThumb = true) => {
+    if (!galleryMain || galleryItems.length === 0) return;
+    activeIndex = ((index % galleryItems.length) + galleryItems.length) % galleryItems.length;
+    const item = galleryItems[activeIndex];
+    const src = item.dataset.full ?? '';
+    const alt = item.dataset.alt ?? 'Project screenshot';
+    galleryMain.src = src;
+    galleryMain.alt = alt;
+    galleryMainButton?.setAttribute('aria-label', `Open ${alt} in full screen`);
+    if (galleryCounter) {
+      galleryCounter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(galleryItems.length).padStart(2, '0')}`;
+    }
+    galleryItems.forEach((thumb, thumbIndex) => {
+      const active = thumbIndex === activeIndex;
+      thumb.classList.toggle('is-active', active);
+      if (active) thumb.setAttribute('aria-current', 'true');
+      else thumb.removeAttribute('aria-current');
+    });
+    if (scrollThumb) {
+      galleryItems[activeIndex]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  };
+
+  const openFullscreen = (index = activeIndex) => {
+    if (!lightbox || !lightboxImage || mediaButtons.length === 0) return;
+    const wrapped = ((index % mediaButtons.length) + mediaButtons.length) % mediaButtons.length;
+    const button = mediaButtons[wrapped];
+    const alt = button?.dataset.alt ?? 'Project screenshot';
+    activeIndex = wrapped;
+    isFullscreen = true;
+    lightboxImage.src = button?.dataset.full ?? '';
+    lightboxImage.alt = alt;
+    if (lightboxCaption) lightboxCaption.textContent = alt;
+    if (lightboxCounter) lightboxCounter.textContent = `${String(wrapped + 1).padStart(2, '0')} / ${String(mediaButtons.length).padStart(2, '0')}`;
+    if (prevButton) prevButton.hidden = mediaButtons.length < 2;
+    if (nextButton) nextButton.hidden = mediaButtons.length < 2;
+    lightbox.hidden = false;
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('pd-lightbox-open');
+    window.requestAnimationFrame(() => closeButton?.focus());
+  };
+
+  const closeFullscreen = () => {
+    if (!lightbox) return;
+    isFullscreen = false;
+    lightbox.hidden = true;
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('pd-lightbox-open');
+    if (activeIndex >= galleryItems.length) updateGallery(0, false);
+    galleryMainButton?.focus();
+  };
+
+  galleryPrev?.addEventListener('click', () => updateGallery(activeIndex - 1));
+  galleryNext?.addEventListener('click', () => updateGallery(activeIndex + 1));
+  galleryItems.forEach((thumb, index) => thumb.addEventListener('click', () => updateGallery(index)));
+  galleryMainButton?.addEventListener('pointerdown', (event) => {
+    pointerStartX = event.clientX;
+    pointerDragged = false;
+  });
+  galleryMainButton?.addEventListener('pointerup', (event) => {
+    if (pointerStartX === null) return;
+    const deltaX = event.clientX - pointerStartX;
+    if (Math.abs(deltaX) > 50) {
+      pointerDragged = true;
+      updateGallery(activeIndex + (deltaX < 0 ? 1 : -1));
+    }
+    pointerStartX = null;
+  });
+  galleryMainButton?.addEventListener('click', (event) => {
+    if (pointerDragged) {
+      event.preventDefault();
+      pointerDragged = false;
+      return;
+    }
+    openFullscreen(activeIndex);
+  });
+  galleryThumbs?.querySelectorAll('img').forEach((image) => { image.draggable = false; });
+  gallery?.querySelectorAll('img').forEach((image) => { image.draggable = false; });
+  gallery?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); updateGallery(activeIndex - 1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); updateGallery(activeIndex + 1); }
+  });
+  updateGallery(0, false);
 
   const sideLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.pd-side-nav a'));
   const observedSections = sideLinks
@@ -688,86 +795,31 @@ const projectSchema = {
   })();
 
 
-  const lightbox = document.getElementById('pd-lightbox') as HTMLDivElement | null;
-  const lightboxImage = lightbox?.querySelector('img');
-  const closeButton = lightbox?.querySelector<HTMLButtonElement>('.pd-lightbox-close');
-  const prevButton = lightbox?.querySelector<HTMLButtonElement>('.pd-lightbox-prev');
-  const nextButton = lightbox?.querySelector<HTMLButtonElement>('.pd-lightbox-next');
-  const lightboxCaption = lightbox?.querySelector<HTMLParagraphElement>('.pd-lightbox-caption');
-  const lightboxCounter = lightbox?.querySelector<HTMLParagraphElement>('.pd-lightbox-counter');
-  const screenButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-full]'));
-  let lightboxIndex = -1;
-  let lightboxTrigger: HTMLButtonElement | null = null;
-
-  // Step through every screenshot without leaving the lightbox; wraps at both ends.
-  const showScreen = (index: number) => {
-    const total = screenButtons.length;
-    if (!lightbox || !lightboxImage || total === 0) return;
-    const wrapped = ((index % total) + total) % total;
-    const button = screenButtons[wrapped];
-    if (!button) return;
-    const label = button.dataset.alt ?? 'Project screenshot';
-    lightboxIndex = wrapped;
-    lightboxTrigger = button;
-    lightboxImage.src = button.dataset.full ?? '';
-    lightboxImage.alt = label;
-    if (lightboxCaption) lightboxCaption.textContent = label;
-    if (lightboxCounter) {
-      lightboxCounter.textContent = `${String(wrapped + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
-    }
-    if (prevButton) prevButton.hidden = total < 2;
-    if (nextButton) nextButton.hidden = total < 2;
-    // Warm the neighbours so stepping through the gallery does not flash an empty frame.
-    [wrapped - 1, wrapped + 1].forEach((neighbour) => {
-      const url = screenButtons[((neighbour % total) + total) % total]?.dataset.full;
-      if (url) new Image().src = url;
-    });
-  };
-
-  const closeLightbox = () => {
-    if (!lightbox || !lightboxImage) return;
-    lightbox.hidden = true;
-    lightbox.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('pd-lightbox-open');
-    lightboxTrigger?.focus();
-    lightboxTrigger = null;
-    lightboxIndex = -1;
-    if (lightboxCaption) lightboxCaption.textContent = '';
-    if (lightboxCounter) lightboxCounter.textContent = '';
-  };
-
-  screenButtons.forEach((button, index) => {
-    button.addEventListener('click', () => {
-      if (!lightbox || !lightboxImage) return;
-      showScreen(index);
-      lightbox.hidden = false;
-      lightbox.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('pd-lightbox-open');
-      window.requestAnimationFrame(() => closeButton?.focus());
-    });
+  mediaButtons.forEach((button, index) => {
+    if (button.hasAttribute('data-gallery-thumb')) return;
+    button.addEventListener('click', () => openFullscreen(index));
   });
-
-  prevButton?.addEventListener('click', () => showScreen(lightboxIndex - 1));
-  nextButton?.addEventListener('click', () => showScreen(lightboxIndex + 1));
-  closeButton?.addEventListener('click', closeLightbox);
+  prevButton?.addEventListener('click', () => openFullscreen(activeIndex - 1));
+  nextButton?.addEventListener('click', () => openFullscreen(activeIndex + 1));
+  closeButton?.addEventListener('click', closeFullscreen);
   lightbox?.addEventListener('click', (event) => {
-    if (event.target === lightbox) closeLightbox();
+    if (event.target === lightbox) closeFullscreen();
   });
   window.addEventListener('keydown', (event) => {
-    if (!lightbox || lightbox.hidden) return;
+    if (!isFullscreen) return;
     if (event.key === 'Escape') {
       event.preventDefault();
-      closeLightbox();
+      closeFullscreen();
       return;
     }
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      showScreen(lightboxIndex - 1);
+      openFullscreen(activeIndex - 1);
       return;
     }
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      showScreen(lightboxIndex + 1);
+      openFullscreen(activeIndex + 1);
       return;
     }
     if (event.key === 'Tab') {
@@ -775,12 +827,12 @@ const projectSchema = {
         (element): element is HTMLButtonElement => element instanceof HTMLButtonElement && !element.hidden,
       );
       if (focusable.length === 0) return;
-      const currentIndex = focusable.indexOf(document.activeElement as HTMLButtonElement);
-      const nextIndex = event.shiftKey
-        ? (currentIndex <= 0 ? focusable.length - 1 : currentIndex - 1)
-        : (currentIndex + 1) % focusable.length;
+      const currentFocusIndex = focusable.indexOf(document.activeElement as HTMLButtonElement);
+      const nextFocusIndex = event.shiftKey
+        ? (currentFocusIndex <= 0 ? focusable.length - 1 : currentFocusIndex - 1)
+        : (currentFocusIndex + 1) % focusable.length;
       event.preventDefault();
-      focusable[nextIndex]?.focus();
+      focusable[nextFocusIndex]?.focus();
     }
   });
 </script>

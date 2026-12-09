@@ -8,6 +8,11 @@ export type ProjectImage = {
   updated_at: string | null;
 };
 
+export type ProjectLiveLink = {
+  label: string;
+  href: string;
+};
+
 export type Project = {
   id: string;
   title: string;
@@ -22,6 +27,7 @@ export type Project = {
   project_images: ProjectImage[] | null;
   github_url: string | null;
   live_url: string | null;
+  live_links?: ProjectLiveLink[];
   image_url: string | null;
   card_image_url?: string | null;
   is_published: boolean;
