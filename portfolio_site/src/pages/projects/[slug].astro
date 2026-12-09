@@ -20,6 +20,7 @@ export async function getStaticPaths() {
     params: { slug: project.slug },
     props: {
       config,
+      prevProject: orderedProjects[(index - 1 + orderedProjects.length) % orderedProjects.length],
       nextProject: orderedProjects[(index + 1) % orderedProjects.length],
       project,
     },
@@ -28,11 +29,12 @@ export async function getStaticPaths() {
 
 interface Props {
   config: SiteConfig;
+  prevProject: Project;
   nextProject: Project;
   project: Project;
 }
 
-const { config, nextProject, project } = Astro.props as Props;
+const { config, prevProject, nextProject, project } = Astro.props as Props;
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -263,18 +265,6 @@ const projectSchema = {
       </div>
     </section>
 
-    <nav class="pd-section-nav" aria-label="Project sections">
-      <div class="pd-section-nav-inner">
-        <a class="pd-section-nav-back" href={`${base}projects/`}>← All Projects</a>
-        <div class="pd-section-nav-links">
-          <a href="#overview">Overview</a>
-          <a href="#highlights">Highlights</a>
-          <a href="#engineering">Engineering</a>
-          <a href="#architecture">Architecture</a>
-        </div>
-      </div>
-    </nav>
-
     <div class="pd-body" id="details">
       <div class="pd-main-col">
         <div class="pd-overview-row">
@@ -493,6 +483,18 @@ const projectSchema = {
             <p class="pd-architecture-note pd-reveal">{project.architecture_notes}</p>
           )}
         </section>
+
+        <nav class="pd-project-pager" aria-label="Project navigation">
+          <a class="pd-pager-link" href={`${base}projects/${prevProject.slug}/`}>
+            <span class="pd-pager-label">← Previous</span>
+            <span class="pd-pager-title">{prevProject.title}</span>
+          </a>
+          <a class="pd-pager-all" href={`${base}projects/`}>All Projects</a>
+          <a class="pd-pager-link pd-pager-link--next" href={`${base}projects/${nextProject.slug}/`}>
+            <span class="pd-pager-label">Next →</span>
+            <span class="pd-pager-title">{nextProject.title}</span>
+          </a>
+        </nav>
       </div>
 
     </div>
