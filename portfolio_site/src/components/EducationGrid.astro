@@ -1,33 +1,55 @@
 ---
-const cards = [
+type CardIcon = 'education' | 'certification' | 'community' | 'problem-solving' | 'languages';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const cards: {
+  tag: string;
+  title: string;
+  detail: string;
+  icon: CardIcon;
+  link?: { label: string; href: string };
+}[] = [
   {
     tag: 'Education',
     title: 'Bachelor of Computer Science',
     detail:
       'Akhbar El-Yom Academy · Oct 2020 - Jul 2024 · Grade 90.40%, ranked 9th in class. Graduation project: CampusSuit (Excellent).',
+    icon: 'education',
+    link: {
+      label: 'CampusSuit · View Project',
+      href: `${base}projects/campus-suit/`,
+    },
   },
   {
     tag: 'Certification',
     title: 'AIOps Engineer Track (I021)',
     detail:
-      'National Telecommunication Institute · 420 hours · Jul 2026 - Present. AIOps, Kubernetes observability, ML anomaly detection, SRE practices.',
+      'National Telecommunication Institute · 420 hours · Jul 2026 - Oct 2026 · Completed. AIOps, Kubernetes observability, ML anomaly detection, SRE practices.',
+    icon: 'certification',
   },
   {
     tag: 'Community',
     title: 'GDSC Flutter Head',
     detail:
       'Led the Flutter team from Oct 2022 - Oct 2023; organized workshops and supported NextGen and Google I/O Extended.',
+    icon: 'community',
   },
   {
     tag: 'Problem Solving',
     title: 'ICPC Core Team',
     detail:
       'Core team member from Jun 2020 - Oct 2023; supported contests and competitive-programming training.',
+    icon: 'problem-solving',
   },
   {
     tag: 'Languages & Status',
     title: 'Arabic · English',
-    detail: 'Arabic (Native) · English (Upper-Intermediate) · Military service completed.',
+    detail:
+      'Arabic (Native) · English (Upper-Intermediate) · Military service: Egyptian Armed Forces · Completed (Jan 2025 – Mar 2026).',
+    icon: 'languages',
   },
 ];
 ---
@@ -35,9 +57,51 @@ const cards = [
 <div class="v2-more-grid">
   {cards.map((card) => (
     <article>
-      <p>{card.tag}</p>
+      <div class="v2-more-card-head">
+        <p>{card.tag}</p>
+        <div class="v2-more-icon" aria-hidden="true">
+          {card.icon === 'education' && (
+            <svg viewBox="0 0 24 24">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          )}
+          {card.icon === 'certification' && (
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="6" />
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+            </svg>
+          )}
+          {card.icon === 'community' && (
+            <svg viewBox="0 0 24 24">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          )}
+          {card.icon === 'problem-solving' && (
+            <svg viewBox="0 0 24 24">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" x2="20" y1="19" y2="19" />
+            </svg>
+          )}
+          {card.icon === 'languages' && (
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+              <path d="M2 12h20" />
+            </svg>
+          )}
+        </div>
+      </div>
       <h3>{card.title}</h3>
       <span>{card.detail}</span>
+      {card.link && (
+        <a class="v2-more-link" href={card.link.href}>
+          {card.link.label} <i aria-hidden="true">→</i>
+        </a>
+      )}
     </article>
   ))}
 </div>

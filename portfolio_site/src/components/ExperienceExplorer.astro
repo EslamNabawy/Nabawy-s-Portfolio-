@@ -1,9 +1,14 @@
 ---
-import { timelineRoles } from '../lib/timeline-roles';
+import { timelinePhases, timelineRoles } from '../lib/timeline-roles';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 
 const filters = [
-  { id: 'all', label: 'All Roles' },
+  { id: 'all', label: 'All Phases' },
   { id: 'engineering', label: 'Engineering' },
+  { id: 'training', label: 'Training & Education' },
   { id: 'teaching', label: 'Teaching' },
   { id: 'community', label: 'Leadership' },
 ];
@@ -27,73 +32,112 @@ const countFor = (category: string) =>
   ))}
 </div>
 
-<div class="v2-timeline" role="region" aria-label="Career and Leadership Timeline">
-  {timelineRoles.map((role) => (
-    <article class="v2-timeline-item" data-exp-category={role.category}>
-      <div class="v2-timeline-left">
-        <span class="v2-timeline-category">{role.categoryLabel}</span>
-        <span class="v2-timeline-period">{role.period}</span>
-        <small class="v2-timeline-location">{role.location}</small>
-      </div>
-      <div class="v2-timeline-content">
-        <div class="v2-timeline-header">
-          <div>
-            <h3>{role.title}</h3>
-            <p class="v2-timeline-org">{role.organization}</p>
-          </div>
-          <div class="v2-timeline-badges">
-            <span class="v2-timeline-status">{role.statusLabel}</span>
-            <span class="v2-timeline-metric">{role.metricsBadge}</span>
-          </div>
+<div class="v2-phases" role="region" aria-label="Phased Career and Education Timeline">
+  {timelinePhases.map((phase) => (
+    <section class="v2-phase" data-exp-phase aria-labelledby={`${phase.id}-title`}>
+      <header class="v2-phase-head">
+        <div class="v2-phase-meta">
+          <span class="v2-phase-number">{phase.phaseNumber}</span>
+          <span class="v2-phase-period">{phase.period}</span>
         </div>
-        <p class="v2-timeline-summary">{role.summary}</p>
+        <h2 class="v2-phase-title" id={`${phase.id}-title`}>{phase.title}</h2>
+      </header>
 
-        <button
-          type="button"
-          class="v2-timeline-toggle"
-          aria-expanded="false"
-          aria-controls={`exp-drawer-${role.id}`}
-        >
-          <span class="v2-toggle-text">Show Details &amp; Stack</span>
-          <svg class="v2-toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </button>
-
-        <div class="v2-timeline-drawer" id={`exp-drawer-${role.id}`} hidden>
-          <div class="v2-drawer-inner">
-            <div class="v2-drawer-section">
-              <span class="v2-drawer-title">Key Responsibilities &amp; Delivery</span>
-              <ul class="v2-drawer-list">
-                {role.highlights.map((highlight) => (
-                  <li>{highlight}</li>
-                ))}
-              </ul>
+      <div class="v2-timeline">
+        {phase.roles.map((role) => (
+          <article class="v2-timeline-item" data-exp-category={role.category}>
+            <div class="v2-timeline-left">
+              <span class="v2-timeline-category">{role.categoryLabel}</span>
+              <span class="v2-timeline-period">{role.period}</span>
+              <small class="v2-timeline-location">{role.location}</small>
+              {role.metricsBadge && <span class="v2-timeline-metric">{role.metricsBadge}</span>}
             </div>
-            <div class="v2-drawer-section">
-              <span class="v2-drawer-title">Technologies &amp; Tools</span>
-              <div class="v2-drawer-tags">
-                {role.techStack.map((tech) => (
-                  <span class="v2-drawer-tag">{tech}</span>
-                ))}
+
+            <div class="v2-timeline-card">
+              <div class="v2-timeline-header">
+                <div>
+                  <h3>{role.title}</h3>
+                  <p class="v2-timeline-org">{role.organization}</p>
+                </div>
+                <span class="v2-timeline-status">{role.statusLabel}</span>
               </div>
+
+              <p class="v2-timeline-summary">{role.summary}</p>
+
+              {role.highlights.length > 0 && (
+                <ul class="v2-timeline-list">
+                  {role.highlights.map((highlight) => (
+                    <li>{highlight}</li>
+                  ))}
+                </ul>
+              )}
+
+              {role.techStack.length > 0 && (
+                <div class="v2-drawer-tags" aria-label="Technologies and focus areas">
+                  {role.techStack.map((tech) => (
+                    <span class="v2-drawer-tag">{tech}</span>
+                  ))}
+                </div>
+              )}
+
+              {role.action && (
+                <div class="v2-timeline-actions">
+                  <a
+                    class="v2-timeline-project-btn"
+                    href={role.action.href}
+                    target={role.action.external ? '_blank' : undefined}
+                    rel={role.action.external ? 'noopener noreferrer' : undefined}
+                  >
+                    {role.action.label} <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              )}
+
+              {role.linkedProjects && role.linkedProjects.length > 0 && (
+                <div class="v2-linked-projects" aria-label={`Projects built during ${role.title}`}>
+                  <p class="v2-linked-projects-label">Linked Projects</p>
+                  <div class="v2-linked-projects-grid">
+                    {role.linkedProjects.map((project) => (
+                      <div class="v2-linked-project-item">
+                        <div class="v2-linked-project-info">
+                          <strong>{project.title}</strong>
+                          <span>
+                            {project.period}
+                            {project.note ? ` · ${project.note}` : ''}
+                          </span>
+                        </div>
+                        <a class="v2-timeline-project-btn" href={`${base}projects/${project.slug}/`}>
+                          View Project <span aria-hidden="true">→</span>
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
-          </div>
-        </div>
+          </article>
+        ))}
       </div>
-    </article>
+    </section>
   ))}
 </div>
 
 <script>
   const setupExperience = () => {
     const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-exp-filter]'));
+    const phases = Array.from(document.querySelectorAll<HTMLElement>('[data-exp-phase]'));
     const items = Array.from(document.querySelectorAll<HTMLElement>('.v2-timeline-item'));
     if (pills.length === 0 || items.length === 0) return;
 
     const apply = (category: string) => {
       items.forEach((item) => {
         item.hidden = category !== 'all' && item.dataset.expCategory !== category;
+      });
+      phases.forEach((phase) => {
+        const hasVisible = Array.from(phase.querySelectorAll<HTMLElement>('.v2-timeline-item')).some(
+          (item) => !item.hidden,
+        );
+        phase.hidden = !hasVisible;
       });
       pills.forEach((pill) => {
         const active = pill.dataset.expFilter === category;
@@ -103,6 +147,8 @@ const countFor = (category: string) =>
     };
 
     pills.forEach((pill, index) => {
+      if (pill.dataset.ready === 'true') return;
+      pill.dataset.ready = 'true';
       pill.addEventListener('click', () => apply(pill.dataset.expFilter ?? 'all'));
       pill.addEventListener('keydown', (event) => {
         if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
@@ -116,21 +162,6 @@ const countFor = (category: string) =>
     });
 
     apply('all');
-
-    document.querySelectorAll<HTMLButtonElement>('.v2-timeline-toggle').forEach((toggle) => {
-      if (toggle.dataset.ready === 'true') return;
-      toggle.dataset.ready = 'true';
-
-      toggle.addEventListener('click', () => {
-        const drawer = document.getElementById(toggle.getAttribute('aria-controls') ?? '');
-        if (!drawer) return;
-        const expanded = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!expanded));
-        drawer.hidden = expanded;
-        const label = toggle.querySelector('.v2-toggle-text');
-        if (label) label.textContent = expanded ? 'Show Details & Stack' : 'Hide Details & Stack';
-      });
-    });
   };
 
   setupExperience();

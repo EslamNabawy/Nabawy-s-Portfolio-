@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MeshBackground from '../components/MeshBackground.astro';
 import SiteNav from '../components/SiteNav.astro';
+import SubpageHeader from '../components/SubpageHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { getPortfolioData } from '../lib/portfolio-data';
 import '../styles/portfolio-v2.css';
@@ -16,12 +17,12 @@ const skillDetails: Record<string, { code: string; focus: string; proof: string 
   'DevOps & Infrastructure': {
     code: 'OPS',
     focus: 'Reliable delivery systems, infrastructure automation, and repeatable environments.',
-    proof: 'Kubernetes · Docker · Terraform · CI/CD',
+    proof: 'Kubernetes · kind · Calico · Docker · Jenkins · Argo CD · Trivy · Terraform · Ansible',
   },
   'Observability & AIOps': {
     code: 'OBS',
     focus: 'Telemetry, incident intelligence, and feedback loops that make systems explainable.',
-    proof: 'Prometheus · Grafana · OpenTelemetry · RCA',
+    proof: 'Prometheus · Alertmanager · Grafana · Loki · Tempo · OpenTelemetry · Chaos Mesh',
   },
   'AI & Automation': {
     code: 'AI',
@@ -54,51 +55,45 @@ const skillGroups = skills.length > 0 ? skills : fallbackSkills;
 ---
 
 <BaseLayout title={`${config.name} | Skills`} description="A detailed map of Eslam Tarek Nabawy's engineering capabilities.">
-  <a class="skip-link" href="#skills-content">Skip to skills</a>
-  <main id="skills-content" class="v2-portfolio skills-page" tabindex="-1">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" class="v2-portfolio v2-page skills-page" tabindex="-1">
     <MeshBackground />
     <SiteNav />
 
-    <section class="skills-page-hero" aria-labelledby="skills-title">
-      <div class="skills-page-kicker"><span></span> Capability map / 2026</div>
-      <div class="skills-page-heading">
-        <div>
-          <h1 id="skills-title">The tools behind<br /><em>the shipped work.</em></h1>
-          <p>Six working systems, not a keyword wall. Explore the technologies, practices, and operating instincts I bring to production software.</p>
-        </div>
-        <div class="skills-page-index" aria-label={`${skillGroups.length} capability groups`}>
-          <strong>{String(skillGroups.length).padStart(2, '0')}</strong>
-          <span>capability<br />groups</span>
-        </div>
-      </div>
-    </section>
+    <section class="v2-section" id="skills" aria-labelledby="skills-title">
+      <SubpageHeader
+        eyebrow="Skills"
+        title="The tools behind the shipped work"
+        headingId="skills-title"
+      />
 
-    <section class="skills-page-grid" aria-label="Engineering capability groups">
-      {skillGroups.map((group, index) => {
-        const detail = skillDetails[group.category] ?? { code: `0${index + 1}`, focus: 'Tools and practices used to take ideas from brief to dependable delivery.', proof: group.items.slice(0, 4).join(' · ') };
-        return (
-          <article class="skills-page-card">
-            <div class="skills-page-card-top">
-              <span class="skills-page-code">{detail.code}</span>
-              <span class="skills-page-number">{String(index + 1).padStart(2, '0')} / {String(skillGroups.length).padStart(2, '0')}</span>
-            </div>
-            <h2>{group.category}</h2>
-            <p class="skills-page-focus">{detail.focus}</p>
-            <div class="skills-page-rule"></div>
-            <p class="skills-page-label">Core practice</p>
-            <p class="skills-page-proof">{detail.proof}</p>
-            <ul>
-              {group.items.map((item) => <li>{item}</li>)}
-            </ul>
-          </article>
-        );
-      })}
+      <div class="skills-page-grid" aria-label="Engineering capability groups">
+        {skillGroups.map((group, index) => {
+          const detail = skillDetails[group.category] ?? { code: `0${index + 1}`, focus: 'Tools and practices used to take ideas from brief to dependable delivery.', proof: group.items.slice(0, 4).join(' · ') };
+          return (
+            <article class="skills-page-card">
+              <div class="skills-page-card-top">
+                <span class="skills-page-code">{detail.code}</span>
+                <span class="skills-page-number">{String(index + 1).padStart(2, '0')} / {String(skillGroups.length).padStart(2, '0')}</span>
+              </div>
+              <h2>{group.category}</h2>
+              <p class="skills-page-focus">{detail.focus}</p>
+              <div class="skills-page-rule"></div>
+              <p class="skills-page-label">Core practice</p>
+              <p class="skills-page-proof">{detail.proof}</p>
+              <ul>
+                {group.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </article>
+          );
+        })}
+      </div>
     </section>
 
     <section class="skills-page-footer">
       <p class="v2-section-tag">How I use the stack</p>
       <p>Start with the operational constraint, choose the smallest dependable toolchain, then leave behind documentation and feedback loops that make the next release easier.</p>
-      <a class="v2-btn v2-btn-fill" href={`${base}#projects`}>See the work <span aria-hidden="true">↗</span></a>
+      <a class="v2-btn v2-btn-fill" href={`${base}projects/`}>See the work <span aria-hidden="true">↗</span></a>
     </section>
 
     <SiteFooter />

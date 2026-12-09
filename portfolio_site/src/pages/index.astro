@@ -33,19 +33,14 @@ const resumeHref = config.resume_url ?? `${base}Eslam's%20Resume.pdf`;
               Eslam Tarek
               <span>Nabawy</span>
             </h1>
-            <button
-              class="v2-hero-art v2-hero-art--mobile v2-blueprint-control"
-              type="button"
-              data-blueprint-toggle
-              aria-label="Bring the blueprint layers together"
-              aria-pressed="false"
-            >
-              <HeroBlueprint variant="compact" aria-hidden="true" />
-            </button>
+            <div class="v2-hero-art v2-hero-art--mobile">
+              <HeroBlueprint variant="compact" />
+            </div>
           </div>
           <p class="v2-hero-description">
-            I build operations workflows and production software: Kubernetes, Docker, CI/CD,
-            observability, Python, n8n, and multi-provider LLMs — from architecture to deployment.
+            Software engineer focused on DevOps and AIOps. I build automated, observable systems on
+            Kubernetes, Docker, Jenkins, Terraform, Ansible, and CI/CD — from monitoring and
+            ML-based anomaly detection to approval-gated remediation and n8n workflows.
           </p>
           <div class="v2-hero-actions" aria-label="Primary actions">
             <a
@@ -61,15 +56,9 @@ const resumeHref = config.resume_url ?? `${base}Eslam's%20Resume.pdf`;
           </div>
         </div>
 
-        <button
-          class="v2-hero-art v2-hero-art--desktop v2-blueprint-control v2-reveal-r"
-          type="button"
-          data-blueprint-toggle
-          aria-label="Bring the blueprint layers together"
-          aria-pressed="false"
-        >
-          <HeroBlueprint aria-hidden="true" />
-        </button>
+        <div class="v2-hero-art v2-hero-art--desktop v2-reveal-r">
+          <HeroBlueprint />
+        </div>
       </div>
     </section>
 
@@ -82,19 +71,6 @@ const resumeHref = config.resume_url ?? `${base}Eslam's%20Resume.pdf`;
 </BaseLayout>
 
 <script>
-  const setupBlueprintControls = () => {
-    document.querySelectorAll<HTMLButtonElement>('[data-blueprint-toggle]').forEach((control) => {
-      if (control.dataset.ready === 'true') return;
-
-      control.addEventListener('click', () => {
-        const isPressed = control.getAttribute('aria-pressed') === 'true';
-        control.setAttribute('aria-pressed', String(!isPressed));
-      });
-
-      control.dataset.ready = 'true';
-    });
-  };
-
   const setupProgress = () => {
     const bar = document.getElementById('v2-progress');
     if (!bar) return;
@@ -110,10 +86,6 @@ const resumeHref = config.resume_url ?? `${base}Eslam's%20Resume.pdf`;
     update();
   };
 
-  setupBlueprintControls();
   setupProgress();
-  document.addEventListener('astro:page-load', () => {
-    setupBlueprintControls();
-    setupProgress();
-  });
+  document.addEventListener('astro:page-load', setupProgress);
 </script>

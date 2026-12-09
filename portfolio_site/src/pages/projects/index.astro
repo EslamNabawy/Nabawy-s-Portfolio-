@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MeshBackground from '../../components/MeshBackground.astro';
 import SiteNav from '../../components/SiteNav.astro';
+import SubpageHeader from '../../components/SubpageHeader.astro';
 import ProjectsExplorer from '../../components/ProjectsExplorer.astro';
 import ContactSection from '../../components/ContactSection.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
@@ -21,10 +22,11 @@ const { config, projects } = await getPortfolioData();
     <SiteNav />
 
     <section class="v2-section" id="projects" aria-labelledby="projects-title">
-      <div class="v2-section-head">
-        <p class="v2-section-tag">Projects</p>
-        <h1 id="projects-title">Selected Projects</h1>
-      </div>
+      <SubpageHeader
+        eyebrow="Projects"
+        title="Selected Projects"
+        headingId="projects-title"
+      />
 
       <ProjectsExplorer projects={projects} />
     </section>

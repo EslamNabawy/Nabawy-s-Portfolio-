@@ -114,6 +114,10 @@
   transform: scaleX(1);
 }
 
+.site-nav-projects {
+  display: none;
+}
+
 .site-nav a.site-nav-cta {
   grid-area: cta;
   justify-self: end;
@@ -191,9 +195,50 @@
 
 @media (width < 900px) {
   .site-nav {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-areas: 'logo cta toggle';
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-areas: 'logo projects cta toggle';
     gap: 10px;
+  }
+
+  .site-nav-projects {
+    grid-area: projects;
+    justify-self: end;
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(0, 255, 200, 0.32);
+    border-radius: 8px;
+    background: rgba(0, 255, 200, 0.08);
+    color: var(--site-green);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 8px 14px;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+
+  .site-nav-projects:hover,
+  .site-nav-projects:focus-visible,
+  .site-nav-projects[aria-current] {
+    border-color: var(--site-green);
+    background: rgba(0, 255, 200, 0.16);
+    box-shadow: 0 0 18px rgba(0, 255, 200, 0.22);
+    color: var(--site-green);
+    outline: none;
+    transform: translateY(-1px);
+  }
+
+  .site-nav a.site-nav-cta {
+    min-height: 40px;
   }
 
   .site-nav-toggle {
@@ -253,16 +298,71 @@
 
 @media (width < 560px) {
   .site-nav {
-    --site-nav-pad: 16px;
-    gap: 8px;
+    --site-nav-pad: 14px;
+    gap: 6px;
   }
 
-  .site-nav-cta {
-    padding: 8px 12px;
-    font-size: 0.66rem;
+  .site-nav-projects {
+    min-height: 38px;
+    padding: 8px 10px;
+    font-size: 0.64rem;
+  }
+
+  .site-nav a.site-nav-cta {
+    min-height: 38px;
+    padding: 8px 11px;
+    font-size: 0.64rem;
+  }
+
+  .site-nav-toggle {
+    width: 38px;
+    height: 38px;
   }
 
   .site-nav-logo {
-    font-size: 0.76rem;
+    font-size: 0.74rem;
+  }
+}
+
+@media (width < 380px) {
+  .site-nav {
+    --site-nav-pad: 12px;
+    gap: 5px;
+  }
+
+  .site-nav-projects,
+  .site-nav a.site-nav-cta {
+    padding: 7px 9px;
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+
+  .site-nav-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .site-nav-logo {
+    font-size: 0.7rem;
+  }
+}
+
+@media screen and (min-width: 2200px) {
+  .site-nav {
+    --site-nav-h: 76px;
+    --site-nav-pad: clamp(72px, 4.5vw, 180px);
+  }
+
+  .site-nav-logo {
+    font-size: 0.94rem;
+  }
+
+  .site-nav-link {
+    font-size: 0.78rem;
+  }
+
+  .site-nav a.site-nav-cta {
+    font-size: 0.8rem;
+    padding: 10px 24px;
   }
 }

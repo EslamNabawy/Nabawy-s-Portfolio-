@@ -4,8 +4,7 @@
  * (Skills included) and the contact CTA stays isolated on the right.
  *
  * Route links are marked active on the server with aria-current; on the
- * homepage the inline script replaces that with a scroll-spy state for
- * Home / Projects / Contact.
+ * homepage the inline script updates scroll-spy state for Home / Contact.
  */
 import '../styles/site-nav.css';
 
@@ -35,9 +34,8 @@ const links = [
   {
     id: 'projects',
     label: 'Projects',
-    href: isHome ? '#projects' : `${base}projects/`,
+    href: `${base}projects/`,
     active: isProjects,
-    spy: isHome ? 'projects' : undefined,
   },
   {
     id: 'experience',
@@ -97,6 +95,14 @@ const contactHref = isHome ? '#contact' : `${base}#contact`;
     ))}
   </nav>
 
+  <a
+    class="site-nav-projects"
+    href={`${base}projects/`}
+    aria-current={isProjects ? 'location' : undefined}
+  >
+    Projects
+  </a>
+
   <a class="site-nav-cta" href={contactHref}>Get In Touch</a>
 </header>
 
@@ -134,7 +140,7 @@ const contactHref = isHome ? '#contact' : `${base}#contact`;
     nav.toggleAttribute('data-scrolled', window.scrollY > 12);
   }
 
-  // Scroll-spy only applies on the homepage, where Home / Projects / Contact
+  // Scroll-spy only applies on the homepage, where Home / Contact
   // point at sections instead of routes.
   const spyLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.site-nav-link[data-spy]'));
   if (spyLinks.length > 0) {

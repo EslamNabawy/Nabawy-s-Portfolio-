@@ -17,7 +17,7 @@
   position: relative;
   isolation: isolate;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--pd-ink);
   color: var(--pd-text);
   font-family: 'Space Grotesk', system-ui, sans-serif;
@@ -1171,9 +1171,20 @@
 }
 
 .pd-contact-links span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--pd-green);
-  font-size: 0.68rem;
-  text-transform: uppercase;
+}
+
+.pd-contact-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .pd-footer {
@@ -2151,9 +2162,9 @@ body.pd-lightbox-open {
 
 .pd-hero-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: clamp(28px, 6vw, 96px);
+  gap: clamp(20px, 4vw, 48px);
 }
 
 .pd-hero-copy {
@@ -2656,4 +2667,64 @@ body.pd-lightbox-open {
   .pd-overview-row {
     gap: clamp(64px, 5vw, 128px);
   }
+}
+
+.pd-overview-extra[hidden] {
+  display: none;
+}
+
+.pd-overview-extra {
+  animation: pdOverviewIn 240ms var(--pd-ease) both;
+}
+
+@keyframes pdOverviewIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pd-overview-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-top: 20px;
+  padding: 8px 16px;
+  border: 1px solid rgba(0, 255, 200, 0.32) !important;
+  border-radius: 8px;
+  background: rgba(0, 255, 200, 0.08);
+  color: var(--pd-green) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.pd-overview-toggle:hover,
+.pd-overview-toggle:focus-visible {
+  border-color: var(--pd-green) !important;
+  background: rgba(0, 255, 200, 0.16);
+  box-shadow: 0 0 18px rgba(0, 255, 200, 0.2);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.pd-overview-toggle svg {
+  transition: transform 200ms var(--pd-ease);
+}
+
+.pd-overview-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
 }

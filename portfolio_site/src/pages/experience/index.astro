@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MeshBackground from '../../components/MeshBackground.astro';
 import SiteNav from '../../components/SiteNav.astro';
+import SubpageHeader from '../../components/SubpageHeader.astro';
 import ExperienceExplorer from '../../components/ExperienceExplorer.astro';
 import ContactSection from '../../components/ContactSection.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
@@ -20,12 +21,12 @@ const { config } = await getPortfolioData();
     <MeshBackground />
     <SiteNav />
 
-    <section class="v2-section v2-experience" id="experience" aria-labelledby="experience-title">
-      <div class="v2-section-head">
-        <p class="v2-section-tag">Experience, Training &amp; Leadership</p>
-        <h1 id="experience-title">Where the work happened</h1>
-        <span>AIOps training, freelance delivery, teaching, mentoring, and community leadership that back the engineering.</span>
-      </div>
+    <section class="v2-section" id="experience" aria-labelledby="experience-title">
+      <SubpageHeader
+        eyebrow="Experience"
+        title="Where the work happened"
+        headingId="experience-title"
+      />
 
       <ExperienceExplorer />
     </section>
