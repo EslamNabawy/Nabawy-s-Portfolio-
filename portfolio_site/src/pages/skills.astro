@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MeshBackground from '../components/MeshBackground.astro';
+import { getPortfolioData } from '../lib/portfolio-data';
+import '../styles/portfolio-v2.css';
+import '../styles/skills-page.css';
+
+const { config, skills } = await getPortfolioData();
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const skillDetails: Record<string, { code: string; focus: string; proof: string }> = {
+  'DevOps & Infrastructure': {
+    code: 'OPS',
+    focus: 'Reliable delivery systems, infrastructure automation, and repeatable environments.',
+    proof: 'Kubernetes · Docker · Terraform · CI/CD',
+  },
+  'Observability & AIOps': {
+    code: 'OBS',
+    focus: 'Telemetry, incident intelligence, and feedback loops that make systems explainable.',
+    proof: 'Prometheus · Grafana · OpenTelemetry · RCA',
+  },
+  'AI & Automation': {
+    code: 'AI',
+    focus: 'Practical AI workflows that connect models to useful tools, data, and guardrails.',
+    proof: 'Python · n8n · RAG · LLM integrations',
+  },
+  'Backend & Data': {
+    code: 'DB',
+    focus: 'Durable data flows, local-first persistence, APIs, and operationally safe services.',
+    proof: 'PostgreSQL · Supabase · Redis · SQLite',
+  },
+  'Product & Frontend Engineering': {
+    code: 'UI',
+    focus: 'Clear product surfaces across desktop, mobile, and responsive web experiences.',
+    proof: 'Flutter · Dart · React · WebRTC',
+  },
+  'Software Engineering': {
+    code: 'CS',
+    focus: 'Architecture and engineering practices that keep software understandable as it grows.',
+    proof: 'Clean code · OOP · Design patterns · Algorithms',
+  },
+};
+
+const fallbackSkills = [
+  { category: 'Product Engineering', items: ['Flutter', 'Dart', 'Responsive UI', 'State Management'] },
+  { category: 'Data And Integrations', items: ['REST APIs', 'Realtime Data', 'Local Storage', 'Auth Flows'] },
+  { category: 'Automation', items: ['n8n', 'LLM APIs', 'Webhooks', 'Workflow Design'] },
+];
+const skillGroups = skills.length > 0 ? skills : fallbackSkills;
+---
+
+<BaseLayout title={`${config.name} | Skills`} description="A detailed map of Eslam Tarek Nabawy's engineering capabilities.">
+  <a class="skip-link" href="#skills-content">Skip to skills</a>
+  <main id="skills-content" class="v2-portfolio skills-page" tabindex="-1">
+    <MeshBackground />
+    <header class="v2-header">
+      <nav class="v2-nav" aria-label="Primary navigation">
+        <a class="v2-nav-logo" href={base}>eslam<em>.dev</em></a>
+        <button class="v2-nav-toggle" type="button" aria-expanded="false" aria-controls="skills-nav-links" aria-label="Open navigation">
+          <span aria-hidden="true">Menu</span><span class="sr-only">Toggle navigation</span>
+        </button>
+        <div class="v2-nav-links" id="skills-nav-links">
+          <a href={base}>Home</a>
+          <a href={`${base}#projects`}>Projects</a>
+          <a href={`${base}#experience`}>Experience</a>
+          <a href={`${base}#contact`}>Contact</a>
+        </div>
+        <a class="v2-nav-skills" href={`${base}skills/`} aria-current="page">Skills</a>
+        {config.email && <a class="v2-nav-hire" href={`${base}#contact`}>Get In Touch</a>}
+      </nav>
+    </header>
+
+    <section class="skills-page-hero" aria-labelledby="skills-title">
+      <div class="skills-page-kicker"><span></span> Capability map / 2026</div>
+      <div class="skills-page-heading">
+        <div>
+          <h1 id="skills-title">The tools behind<br /><em>the shipped work.</em></h1>
+          <p>Six working systems, not a keyword wall. Explore the technologies, practices, and operating instincts I bring to production software.</p>
+        </div>
+        <div class="skills-page-index" aria-label={`${skillGroups.length} capability groups`}>
+          <strong>{String(skillGroups.length).padStart(2, '0')}</strong>
+          <span>capability<br />groups</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-page-grid" aria-label="Engineering capability groups">
+      {skillGroups.map((group, index) => {
+        const detail = skillDetails[group.category] ?? { code: `0${index + 1}`, focus: 'Tools and practices used to take ideas from brief to dependable delivery.', proof: group.items.slice(0, 4).join(' · ') };
+        return (
+          <article class="skills-page-card">
+            <div class="skills-page-card-top">
+              <span class="skills-page-code">{detail.code}</span>
+              <span class="skills-page-number">{String(index + 1).padStart(2, '0')} / {String(skillGroups.length).padStart(2, '0')}</span>
+            </div>
+            <h2>{group.category}</h2>
+            <p class="skills-page-focus">{detail.focus}</p>
+            <div class="skills-page-rule"></div>
+            <p class="skills-page-label">Core practice</p>
+            <p class="skills-page-proof">{detail.proof}</p>
+            <ul>
+              {group.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        );
+      })}
+    </section>
+
+    <section class="skills-page-footer">
+      <p class="v2-section-tag">How I use the stack</p>
+      <p>Start with the operational constraint, choose the smallest dependable toolchain, then leave behind documentation and feedback loops that make the next release easier.</p>
+      <a class="v2-btn v2-btn-fill" href={`${base}#projects`}>See the work <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <footer class="v2-footer">
+      <p>© 2026 <em>Eslam Tarek Nabawy</em></p>
+      <p>Software Engineer · DevOps &amp; AIOps · Egypt · <em>Built with intent</em></p>
+    </footer>
+  </main>
+</BaseLayout>
+
+<script>
+  const nav = document.querySelector('.skills-page .v2-nav') as HTMLElement | null;
+  const toggle = document.querySelector('.skills-page .v2-nav-toggle') as HTMLButtonElement | null;
+  const links = document.querySelector('#skills-nav-links') as HTMLElement | null;
+  if (nav && toggle && links) {
+    nav.dataset.ready = 'true';
+    const setOpen = (open: boolean) => {
+      nav.dataset.open = String(open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    };
+    toggle.addEventListener('click', () => setOpen(nav.dataset.open !== 'true'));
+    links.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+  }
+</script>

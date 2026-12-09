@@ -172,6 +172,25 @@
   transform: translateY(-1px);
 }
 
+.v2-nav-skills {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid var(--v2-border);
+  color: var(--v2-green);
+  font: 800 0.72rem/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.1em;
+  padding-left: 22px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.v2-nav-skills:hover,
+.v2-nav-skills[aria-current='page'] {
+  color: #fff;
+}
+
 .v2-hero,
 .v2-section,
 .v2-contact,
@@ -1574,6 +1593,13 @@
 
   .v2-nav-hire {
     padding-inline: 14px;
+  }
+
+  .v2-nav-skills {
+    order: 2;
+    margin-left: auto;
+    border-left: 0;
+    padding-left: 0;
   }
 
   .v2-hero {

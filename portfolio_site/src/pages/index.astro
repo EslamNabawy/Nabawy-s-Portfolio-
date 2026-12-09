@@ -8,7 +8,7 @@ import { getPortfolioData, getProjectCardImage } from '../lib/portfolio-data';
 import type { Project } from '../lib/types';
 import '../styles/portfolio-v2.css';
 
-const { config, projects, skills } = await getPortfolioData();
+const { config, projects } = await getPortfolioData();
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -60,26 +60,6 @@ const orderedProjects = [...projects].sort((left, right) => {
   return left.display_order - right.display_order;
 });
 
-const skillGroups =
-  skills.length > 0
-    ? skills
-    : [
-        {
-          category: 'Product Engineering',
-          items: ['Flutter', 'Dart', 'Responsive UI', 'State Management'],
-        },
-        {
-          category: 'Data And Integrations',
-          items: ['REST APIs', 'Realtime Data', 'Local Storage', 'Auth Flows'],
-        },
-        {
-          category: 'Automation',
-          items: ['n8n', 'LLM APIs', 'Webhooks', 'Workflow Design'],
-        },
-      ];
-
-const skillId = (category: string) => `skill-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-
 const projectTone = (project: Project) =>
   ({
     'sentinels': 'aiops',
@@ -99,18 +79,6 @@ const projectMeta = (project: Project) =>
 // Every project carried the same updated_at, so every card showed the same
 // month. The project page already states a real timeline; reuse it.
 const projectTimeline = (project: Project) => projectDetails[project.slug]?.timeline ?? null;
-
-const skillCode = (category: string) => {
-  const normalized = category.toLowerCase();
-  if (normalized.includes('devops')) return 'OPS';
-  if (normalized.includes('observability')) return 'OBS';
-  if (normalized.includes('mobile')) return 'UI';
-  if (normalized.includes('backend')) return 'DB';
-  if (normalized.includes('automation') || normalized.includes('ai')) return 'AI';
-  if (normalized.includes('frontend') || normalized.includes('product')) return 'UI';
-  if (normalized.includes('engineering')) return 'CS';
-  return category.slice(0, 2).toUpperCase();
-};
 
 const projectCategory = (slug: string) => {
   if (['brox', 'rain-p2p-messenger', 'silvator'].includes(slug)) return 'cross-platform';
@@ -239,10 +207,10 @@ const icon = (name: string) => name;
         <div class="v2-nav-links" id="primary-links">
           <a href="#hero">Home</a>
           <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
           <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </div>
+        <a class="v2-nav-skills" href={`${base}skills/`}>Skills</a>
         {config.email && (
           <a class="v2-nav-hire" href="#contact">Get In Touch</a>
         )}
@@ -316,36 +284,6 @@ const icon = (name: string) => name;
       document.addEventListener('astro:page-load', setupBlueprintControls);
     </script>
 
-
-    <section class="v2-section v2-skills" id="skills">
-      <div class="v2-section-head">
-        <p class="v2-section-tag">Skills</p>
-        <h2>Capabilities, grouped for delivery</h2>
-        <span>Resume-backed skills grouped across infrastructure, observability, AI automation, data, product engineering, and software engineering practice.</span>
-      </div>
-
-      <div class="v2-skills-layout">
-        <div class="v2-skill-groups">
-          {skillGroups.map((group) => (
-            <article class="v2-skill-group" aria-labelledby={skillId(group.category)}>
-              <div class="v2-skill-top">
-                <span>{skillCode(group.category)}</span>
-                <div>
-                  <h3 id={skillId(group.category)}>{group.category}</h3>
-                </div>
-              </div>
-              <div class="v2-skill-tags">
-                {group.items.map((item) => (
-                  <span class="v2-skill-tag">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
 
     <section class="v2-section" id="projects">
       <div class="v2-section-head">

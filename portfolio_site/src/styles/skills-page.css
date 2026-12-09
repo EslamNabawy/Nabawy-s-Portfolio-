@@ -1,0 +1,258 @@
+.skills-page {
+  --skills-line: rgba(255, 255, 255, 0.1);
+  --skills-muted: #8a9abb;
+}
+
+.skills-page .v2-nav-skills {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid var(--v2-border);
+  color: var(--v2-green);
+  font: 800 0.72rem/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.1em;
+  padding-left: 22px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.skills-page-hero,
+.skills-page-grid,
+.skills-page-footer {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1920px);
+  margin-inline: auto;
+  padding-inline: var(--v2-content-pad);
+}
+
+.skills-page-hero {
+  padding-top: clamp(128px, 15vw, 220px);
+  padding-bottom: clamp(64px, 8vw, 120px);
+}
+
+.skills-page-kicker,
+.skills-page-label {
+  color: var(--v2-green);
+  font: 700 0.7rem/1.2 'JetBrains Mono', monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.skills-page-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.skills-page-kicker span {
+  width: 42px;
+  height: 1px;
+  background: var(--v2-green);
+}
+
+.skills-page-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(28px, 8vw, 160px);
+  align-items: end;
+  margin-top: 28px;
+}
+
+.skills-page-heading h1 {
+  max-width: 980px;
+  color: #fff;
+  font-size: clamp(3.2rem, 7vw, 7.5rem);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 0.92;
+}
+
+.skills-page-heading h1 em {
+  color: #fff;
+  font-style: normal;
+}
+
+.skills-page-heading p {
+  max-width: 620px;
+  margin-top: 30px;
+  color: var(--skills-muted);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.65;
+}
+
+.skills-page-index {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 8px;
+  color: var(--skills-muted);
+  font: 700 0.7rem/1.35 'JetBrains Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.skills-page-index strong {
+  color: var(--v2-green);
+  font: 700 clamp(3rem, 6vw, 6rem)/0.9 'Space Grotesk', sans-serif;
+  letter-spacing: -0.08em;
+}
+
+.skills-page-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--skills-line);
+  background: var(--skills-line);
+}
+
+.skills-page-card {
+  min-width: 0;
+  min-height: 420px;
+  padding: clamp(22px, 3vw, 42px);
+  background: rgba(16, 18, 26, 0.92);
+  transition: background-color 220ms ease, transform 220ms ease;
+}
+
+.skills-page-card:hover {
+  background: rgba(24, 28, 40, 0.96);
+  transform: translateY(-3px);
+}
+
+.skills-page-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.skills-page-code {
+  color: var(--v2-green);
+  font: 800 0.78rem/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.1em;
+}
+
+.skills-page-number {
+  color: var(--v2-dim);
+  font: 700 0.66rem/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.08em;
+}
+
+.skills-page-card h2 {
+  max-width: 360px;
+  margin-top: 54px;
+  color: #fff;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.skills-page-focus {
+  max-width: 34rem;
+  margin-top: 18px;
+  color: var(--skills-muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.skills-page-rule {
+  height: 1px;
+  margin-block: 30px 20px;
+  background: var(--skills-line);
+}
+
+.skills-page-proof {
+  margin-top: 10px;
+  color: #fff;
+  font: 600 0.82rem/1.5 'JetBrains Mono', monospace;
+}
+
+.skills-page-card ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 24px;
+}
+
+.skills-page-card li {
+  position: relative;
+  color: var(--skills-muted);
+  font: 600 0.76rem/1.45 'JetBrains Mono', monospace;
+}
+
+.skills-page-card li::before {
+  margin-right: 8px;
+  color: var(--v2-green);
+  content: '·';
+}
+
+.skills-page-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr) auto;
+  gap: 32px;
+  align-items: center;
+  padding-top: clamp(72px, 10vw, 140px);
+  padding-bottom: clamp(88px, 12vw, 180px);
+}
+
+.skills-page-footer > p:nth-child(2) {
+  max-width: 600px;
+  color: var(--skills-muted);
+  line-height: 1.7;
+}
+
+.skills-page-footer .v2-btn {
+  white-space: nowrap;
+}
+
+@media screen and (min-width: 2400px) {
+  .skills-page-hero,
+  .skills-page-grid,
+  .skills-page-footer {
+    width: min(100%, 2560px);
+    padding-inline: clamp(80px, 4vw, 160px);
+  }
+
+  .skills-page-card {
+    min-height: 460px;
+  }
+}
+
+@media (max-width: 900px) {
+  .skills-page-heading,
+  .skills-page-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-page-index {
+    padding-bottom: 0;
+  }
+
+  .skills-page-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .skills-page .v2-nav-skills {
+    order: 2;
+    margin-left: auto;
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .skills-page-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-page-card {
+    min-height: 0;
+  }
+
+  .skills-page-card h2 {
+    margin-top: 38px;
+  }
+}
