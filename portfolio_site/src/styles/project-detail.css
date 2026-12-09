@@ -2572,33 +2572,36 @@ body.pd-lightbox-open {
 
 .pd-architecture-heading {
   display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 28px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .pd-arch-stack {
-  width: min(100%, 360px);
-  margin-bottom: 2px;
-  padding: 14px 16px;
-  border: 1px solid var(--pd-border);
-  border-radius: 12px;
-  background: rgba(16, 18, 26, 0.72);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.pd-arch-stack .pd-sidebar-label {
+  display: none;
 }
 
 .pd-arch-stack .pd-stack {
-  margin-top: 10px;
+  margin-top: 0;
+  gap: 6px;
 }
 
-@media (width < 760px) {
-  .pd-architecture-heading {
-    display: block;
-  }
+.pd-arch-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+}
 
-  .pd-arch-stack {
-    width: 100%;
-    margin-top: 18px;
-  }
+.pd-arch-connector {
+  display: none;
 }
 
 /* Chromium builds used for the offline preview may not evaluate the newer
